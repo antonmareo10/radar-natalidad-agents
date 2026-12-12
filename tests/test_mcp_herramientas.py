@@ -1,4 +1,4 @@
-"""Herramientas del servidor MCP (mcp_server/herramientas.py), sin transporte, contra los JSON locales de web/api/v1."""
+"""Herramientas del servidor MCP (mcp_server/herramientas.py), sin transporte, contra los JSON locales de web/open-data/v1."""
 import json
 import re
 

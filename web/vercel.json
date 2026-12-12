@@ -1,27 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {"source": "/api/v1/:path*", "destination": "/open-data/v1/:path*"}
+  ],
   "headers": [
-    { "source": "/agent-manifest.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/radar_guide.network.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/radar_guide.hocon", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/links.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/agent-mcp.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/llms.txt", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/skills/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/api/v1/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/.well-known/nsdeploy.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/.well-known/nsdeploy-agent.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    {
-      "source": "/runtime/sandbox-worker.js",
-      "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'" }]
-    },
-    {
-      "source": "/((?!bridge/|runtime/sandbox-worker\\.js|api/).*)",
-      "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; frame-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    }
+    {"source": "/agent-manifest.json", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/radar_guide.network.json", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/radar_guide.hocon", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/links.json", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/agent-mcp.json", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/llms.txt", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/skills/(.*)", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/api/v1/(.*)", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/open-data/(.*)", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/.well-known/nsdeploy.json", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/.well-known/nsdeploy-agent.json", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/runtime/sandbox-worker.js", "headers": [{"key": "Content-Security-Policy", "value": "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"}]},
+    {"source": "/((?!bridge/|runtime/sandbox-worker\\.js|api/|open-data/).*)", "headers": [{"key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; frame-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"}, {"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}]}
   ]
 }

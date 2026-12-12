@@ -78,7 +78,7 @@ def test_json_compacto_es_json_valido():
     assert '{"x": 1, "y": null}' in txt and '"d": [1, 2]' in txt
 
 
-# ------------------------------------------------------------------ los JSON generados (web/api/v1)
+# ------------------------------------------------------------------ los JSON generados (web/open-data/v1)
 hay_api = pytest.mark.skipif(not (WEB_API / "index.json").exists(), reason="sin API generada: python -m radar web")
 
 

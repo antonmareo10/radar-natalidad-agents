@@ -1,7 +1,7 @@
 // The radar's MCP server (web/mcp-server.js): the protocol handshake, the tool list, and calls
 // validated by the runtime's own validator. Run: node --test "tests/agentic/*.test.mjs"
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { McpServer, PROTOCOL_VERSION } from "../../web/mcp-server.js";
 import { diskFetch } from "./support/fake_browser.mjs";
@@ -78,7 +78,11 @@ test("the Vercel function answers OPTIONS, refuses GET and batches, and serves a
 
 test("the open API and the agent files are readable from other origins, and the page forbids inline scripts", async () => {
   const vercel = JSON.parse(await readFile(new URL("vercel.json", SITE), "utf8"));
-  for (const file of ["/agent-manifest.json", "/radar_guide.network.json", "/links.json", "/agent-mcp.json", "/skills/(.*)", "/api/v1/(.*)", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"]) {
+  // Vercel serves only functions from /api, so the data lives in open-data/ and a rewrite keeps its public address.
+  assert.deepEqual(vercel.rewrites, [{ source: "/api/v1/:path*", destination: "/open-data/v1/:path*" }]);
+  assert.deepEqual(await readdir(new URL("api/", SITE)), ["mcp.js"]);
+  assert.ok(JSON.parse(await readFile(new URL("open-data/v1/index.json", SITE), "utf8")).municipios.length > 100);
+  for (const file of ["/agent-manifest.json", "/radar_guide.network.json", "/links.json", "/agent-mcp.json", "/skills/(.*)", "/api/v1/(.*)", "/open-data/(.*)", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"]) {
     const rule = vercel.headers.find(h => h.source === file);
     assert.ok(rule && rule.headers.some(h => h.key === "Access-Control-Allow-Origin" && h.value === "*"), file);
   }

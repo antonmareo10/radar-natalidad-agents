@@ -1,4 +1,4 @@
-"""API abierta estática: escribe en web/api/v1/ los mismos datos que enseña la web, en JSON.
+"""API abierta estática: escribe en web/open-data/v1/ los mismos datos que enseña la web, en JSON.
 
 Sin servidor: son ficheros que se publican junto a la web. Se generan a la vez que
 web/datos/radar.js (`python -m radar web`) y a partir del mismo diccionario, así que la web, la API

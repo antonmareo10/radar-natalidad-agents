@@ -1,4 +1,4 @@
-// The agents' read tools on the radar's real open data (web/api/v1). No network, no model.
+// The agents' read tools on the radar's real open data (web/open-data/v1, published as /api/v1/). No network, no model.
 // Run: node --test "tests/agentic/*.test.mjs"
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -13,7 +13,7 @@ const { METHOD, METHOD_TOPICS } = await import("../../web/method.js");
 const WEB = new URL("../../web/", import.meta.url);
 const SITE = "https://radar-natalidad-agents.vercel.app/";
 const tools = new AgentTools(new RadarData(WEB.href), SITE);
-const api = async p => JSON.parse(await readFile(new URL(`api/v1/${p}`, WEB), "utf8"));
+const api = async p => JSON.parse(await readFile(new URL(`open-data/v1/${p}`, WEB), "utf8"));
 
 test("find_forecast gives the page's own figures for Fuenlabrada, with interval, base, link and a pointer to the track record", async () => {
   const file = await api("municipios/28058.json");

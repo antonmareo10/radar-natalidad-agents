@@ -47,7 +47,7 @@ async function run(actions, name, args) {
 const FUENLABRADA = { town: "Fuenlabrada", school_year: "2030/31", town_last_published_pupils: 1560, town_forecast_pupils: 1150, interval_low: 1075, interval_high: 1277 };
 
 test("the sheet's arithmetic: the school keeps its share of the town, and groups are counted at the most pupils per group", async () => {
-  const row = SchoolPlan.radarRow(await json("api/v1/municipios/28058.json", WEB), "2030/31");
+  const row = SchoolPlan.radarRow(await json("open-data/v1/municipios/28058.json", WEB), "2030/31");
   assert.deepEqual([row.last_published.pupils, row.forecast, ...row.interval_80], [1560, 1150, 1075, 1277]);
   const s = SchoolPlan.compute(52, 25, row);
   assert.equal(s.share_percent, 3.3);
@@ -62,7 +62,7 @@ test("the sheet's arithmetic: the school keeps its share of the town, and groups
   assert.equal(SchoolPlan.course("2030"), "2030/31");
   assert.equal(SchoolPlan.course("2030-2031"), "2030/31");
   assert.equal(SchoolPlan.course("2030/32"), null);
-  const index = await json("api/v1/index.json", WEB);
+  const index = await json("open-data/v1/index.json", WEB);
   assert.equal(SchoolPlan.town(index, "alcala de henares").cmun, "28005");
   assert.equal(SchoolPlan.town(index, "el alamo").municipio, "El Álamo");
   assert.equal(SchoolPlan.town(index, "Barcelona"), null);

@@ -1,9 +1,9 @@
 """Las previsiones de 1.º de primaria en el estándar Smart Data Models (FIWARE): modelo SDMX «Observation».
 
-Escribe web/api/v1/sdm/observaciones_1o.json: una entidad NGSI-LD por municipio con colegio y curso
+Escribe web/open-data/v1/sdm/observaciones_1o.json: una entidad NGSI-LD por municipio con colegio y curso
 previsto, en la representación keyValues que describe el JSON Schema oficial del modelo
 (https://github.com/smart-data-models/dataModel.SDMX/tree/master/Observation). Las cifras salen de los
-mismos diccionarios que web/api/v1/municipios/{cmun}.json. Por qué este modelo y qué queda fuera de
+mismos diccionarios que web/open-data/v1/municipios/{cmun}.json. Por qué este modelo y qué queda fuera de
 él: docs/SMART_DATA_MODELS.md.
 """
 from __future__ import annotations

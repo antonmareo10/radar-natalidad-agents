@@ -110,7 +110,7 @@ Node 22 or later. No dependencies to install for the sites or the tests.
 ```bash
 npm test                 # 64 tests: tools, the check, the agents, section 6, the second site, MCP, the skill
 npm run check:agents     # validates both networks against their manifests
-npm run serve            # the Radar on http://127.0.0.1:8471/
+npm run serve            # the Radar on http://127.0.0.1:8471/ (same paths and headers as vercel.json)
 npm run serve:companion  # Mi cole en 2030 on http://localhost:8472/
 python -m pytest -q      # the forecast's own 69 tests (pip install -r requirements.txt)
 ```

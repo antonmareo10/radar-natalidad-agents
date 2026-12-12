@@ -11,7 +11,7 @@
     "test": "node --test \"tests/agentic/*.test.mjs\"",
     "build:agents": "node tools/agentify/scripts/build_network.mjs web/radar_guide.hocon --manifest web/agent-manifest.json && node tools/agentify/scripts/build_network.mjs companion/mi-cole-2030/school_planner.hocon --manifest companion/mi-cole-2030/agent-manifest.json",
     "check:agents": "node tools/agentify/scripts/build_network.mjs web/radar_guide.hocon --manifest web/agent-manifest.json --check && node tools/agentify/scripts/build_network.mjs companion/mi-cole-2030/school_planner.hocon --manifest companion/mi-cole-2030/agent-manifest.json --check",
-    "serve": "node tools/agentify/scripts/serve_site.mjs web --port 8471",
+    "serve": "node tools/serve.mjs web 8471",
     "serve:companion": "node tools/agentify/scripts/serve_site.mjs companion/mi-cole-2030 --port 8472 --open-as localhost"
   }
 }

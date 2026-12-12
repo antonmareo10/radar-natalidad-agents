@@ -1,6 +1,6 @@
 """Demostración sin asistente ni conexión: llama a las cuatro herramientas del servidor MCP e imprime la respuesta.
 
-    python mcp_server/demo.py                 # con los JSON locales de web/api/v1 (no necesita internet)
+    python mcp_server/demo.py                 # con los JSON locales de web/open-data/v1 (no necesita internet)
     python mcp_server/demo.py --url URL       # contra una copia publicada de la API, p. ej. https://.../api/v1/
     python mcp_server/demo.py --municipio Getafe
 
@@ -21,7 +21,7 @@ from mcp_server import herramientas as H
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--url", help="URL base de la API (por defecto, los JSON locales de web/api/v1)")
+    ap.add_argument("--url", help="URL base de la API (por defecto, los JSON locales de web/open-data/v1)")
     ap.add_argument("--municipio", default="Fuenlabrada", help="municipio de ejemplo (por defecto, Fuenlabrada)")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):

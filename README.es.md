@@ -23,9 +23,9 @@ Proyecto para DATAMAD 2026 de Antonio González Fernández. Código con licencia
 - Calcula, para los 136 municipios con colegio de primaria, los alumnos previstos de 1.º hasta el curso 2030/31 y los de infantil de 2.º ciclo hasta 2027/28, con intervalos del 80 %.
 - Pone a prueba el método con un backtest de origen móvil (se prevé como si estuviéramos en un curso pasado, solo con lo que se sabía entonces) y publica el error por tamaño de municipio y por antelación, incluido dónde falla.
 - Genera una web estática (carpeta [`web/`](web/)) con un mapa por municipio, una ficha con la serie, la previsión y cómo habría acertado el método en ese municipio, y las tablas de error. Funciona sin servidor y sin conexión: basta abrir `web/index.html`.
-- Publica las mismas cifras como API abierta: ficheros JSON estáticos en [`web/api/v1/`](web/api/v1/), sin claves ni servidor. Un índice con las fuentes y las licencias, los totales de la región y un fichero por municipio con la serie, la previsión de 1.º y de infantil con sus intervalos, el error del backtest en ese municipio y los avisos de fiabilidad de su ficha. Se generan junto con la web y a partir de los mismos datos; el esquema está en [`docs/API.md`](docs/API.md).
+- Publica las mismas cifras como API abierta: ficheros JSON estáticos en [`web/open-data/v1/`](web/open-data/v1/), sin claves ni servidor. Un índice con las fuentes y las licencias, los totales de la región y un fichero por municipio con la serie, la previsión de 1.º y de infantil con sus intervalos, el error del backtest en ese municipio y los avisos de fiabilidad de su ficha. Se generan junto con la web y a partir de los mismos datos; el esquema está en [`docs/API.md`](docs/API.md).
 - Incluye un servidor MCP de solo lectura ([`mcp_server/`](mcp_server/)) para que un asistente de IA consulte el radar con cuatro herramientas: `buscar_municipio`, `prevision_municipio`, `fiabilidad_municipio` y `mayores_cambios`. Lee la API publicada (o los JSON locales, sin conexión) y responde siempre con el intervalo del 80 %.
-- Publica también las previsiones de 1.º en el estándar Smart Data Models de FIWARE, como observaciones estadísticas del modelo SDMX `Observation` ([`web/api/v1/sdm/observaciones_1o.json`](web/api/v1/sdm/observaciones_1o.json)), validadas contra su JSON Schema oficial. Qué modelo y por qué, en [`docs/SMART_DATA_MODELS.md`](docs/SMART_DATA_MODELS.md).
+- Publica también las previsiones de 1.º en el estándar Smart Data Models de FIWARE, como observaciones estadísticas del modelo SDMX `Observation` ([`web/open-data/v1/sdm/observaciones_1o.json`](web/open-data/v1/sdm/observaciones_1o.json)), validadas contra su JSON Schema oficial. Qué modelo y por qué, en [`docs/SMART_DATA_MODELS.md`](docs/SMART_DATA_MODELS.md).
 
 ## Resultados (versión del 5-nov-2026)
 
@@ -149,7 +149,7 @@ mcp_server/       servidor MCP de solo lectura (opcional) y demo sin conexión
 tests/            tests con datos sintéticos de resultado conocido
 fuentes/          manifiesto de la última descarga (URL, fecha, SHA-256, licencia)
 resultados/       tablas del backtest, proyecciones y resumen.json
-web/              web estática (index.html, app.js, estilo.css, favicon, og.png; datos/radar.js y api/v1/ generados)
+web/              web estática (index.html, app.js, estilo.css, favicon, og.png; datos/radar.js y open-data/v1/ generados; se publica como /api/v1/)
 docs/             esquema de la API (API.md), Smart Data Models (SMART_DATA_MODELS.md), captura y logotipo (docs/marca/)
 ```
 
@@ -161,5 +161,5 @@ docs/             esquema de la API (API.md), Smart Data Models (SMART_DATA_MODE
 ## Licencias
 
 - Código: MIT (ver [`LICENSE`](LICENSE)).
-- Tablas derivadas (`resultados/`, `web/datos/radar.js`, `web/api/v1/`): CC BY 4.0, citando como fuente original a la Comunidad de Madrid (datos.comunidad.madrid).
+- Tablas derivadas (`resultados/`, `web/datos/radar.js`, `web/open-data/v1/`): CC BY 4.0, citando como fuente original a la Comunidad de Madrid (datos.comunidad.madrid).
 - Datos de origen: Comunidad de Madrid, licencia Creative Commons Attribution, según los metadatos de cada dataset.

@@ -6,7 +6,7 @@ buscar_municipio, prevision_municipio, fiabilidad_municipio y mayores_cambios.
 
 Uso:
     python mcp_server/server.py                  # lee la API publicada (por defecto)
-    python mcp_server/server.py --local          # lee los JSON de web/api/v1 (sin conexión)
+    python mcp_server/server.py --local          # lee los JSON de web/open-data/v1 (sin conexión)
     python mcp_server/server.py --url URL        # otra copia de la API (por ejemplo, una preview)
 
 También se puede fijar el origen con la variable RADAR_API (URL o carpeta).

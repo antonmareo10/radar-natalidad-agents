@@ -1,5 +1,5 @@
 """Exporta lo que necesita la web estática a web/datos/radar.js (un único fichero, sin servidor) y la API
-abierta en JSON a web/api/v1/ (radar/api.py), las dos a partir del mismo diccionario.
+abierta en JSON a web/open-data/v1/ (radar/api.py), las dos a partir del mismo diccionario.
 
 Se usa un .js con `window.RADAR = {...}` y no un .json para que la página funcione abriéndola
 directamente desde la carpeta (file://), donde los navegadores bloquean fetch().

@@ -8,6 +8,8 @@ import { readFile } from "node:fs/promises";
 export function diskFetch(fallback = null) {
   return async (input, init) => {
     const url = new URL(String(input));
+    // The host's one rewrite (vercel.json): the open data is published under /api/v1/.
+    url.pathname = url.pathname.replace("/api/v1/", "/open-data/v1/");
     if (url.protocol === "file:") {
       try {
         const body = await readFile(url);

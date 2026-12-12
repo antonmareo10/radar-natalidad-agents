@@ -1,6 +1,6 @@
 """Lógica de las cuatro herramientas del servidor MCP del radar. Sin dependencias: solo la biblioteca estándar.
 
-Lee la API abierta estática (web/api/v1, esquema en docs/API.md), por defecto la publicada en
+Lee la API abierta estática (web/open-data/v1, esquema en docs/API.md), por defecto la publicada en
 https://radar-natalidad-agents.vercel.app/api/v1/, o una carpeta local con los mismos JSON.
 Cada función devuelve un texto en español; toda previsión va con su intervalo del 80 %.
 """
@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 URL_API = "https://radar-natalidad-agents.vercel.app/api/v1/"
-API_LOCAL = pathlib.Path(__file__).resolve().parent.parent / "web" / "api" / "v1"
+API_LOCAL = pathlib.Path(__file__).resolve().parent.parent / "web" / "open-data" / "v1"
 UA = "radar-natalidad-mcp/1.0 (+https://github.com/antonmareo10/radar-natalidad-agents)"
 NIVELES = {"1o": "1o", "1": "1o", "primero": "1o", "primaria": "1o", "1oprimaria": "1o",
            "infantil": "infantil", "inf": "infantil", "35": "infantil", "3-5": "infantil"}

@@ -6,7 +6,7 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 MANIFIESTO = RAIZ / "fuentes" / "manifiesto.json"
 RESULTADOS = RAIZ / "resultados"
 WEB_DATOS = RAIZ / "web" / "datos"
-WEB_API = RAIZ / "web" / "api" / "v1"   # API abierta estática (radar/api.py)
+WEB_API = RAIZ / "web" / "open-data" / "v1"   # API abierta estática (radar/api.py)
 URL_WEB = "https://radar-natalidad-agents.vercel.app"
 REPO = "https://github.com/antonmareo10/radar-natalidad-agents"
 
