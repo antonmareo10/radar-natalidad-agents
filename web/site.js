@@ -27,6 +27,8 @@ const TEXT = {
     pass: "aprobado",
     fail: "no aprobado",
     draft2: "2.º borrador",
+    draft1: "1.er borrador",
+    sentBack: "Devuelto a los agentes con estos motivos. Están escribiendo el segundo borrador.",
     second: "El primer borrador no pasó la comprobación y volvió a los agentes con estos motivos:",
     r_figures: (t, n) => n ? `${t} de ${n} cifras están en los datos leídos` : "sin cifras",
     r_interval: ["previsión con los dos extremos del intervalo", "previsión sin su intervalo"],
@@ -59,6 +61,8 @@ const TEXT = {
     pass: "pass",
     fail: "fail",
     draft2: "2nd draft",
+    draft1: "1st draft",
+    sentBack: "Sent back to the agents with these reasons. They are writing the second draft.",
     second: "The first draft failed the check and went back to the agents with these reasons:",
     r_figures: (t, n) => n ? `${t} of ${n} figures are in the data that was read` : "no figures",
     r_interval: ["forecast with both ends of its interval", "forecast without its interval"],
@@ -117,7 +121,7 @@ export class Stamp {
     head.className = "sello-cab";
     head.innerHTML = `<b></b><i></i>`;
     head.querySelector("b").textContent = t.check;
-    head.querySelector("i").textContent = (report.ok ? t.pass : t.fail) + (report.second_draft ? ` · ${t.draft2}` : "");
+    head.querySelector("i").textContent = (report.ok ? t.pass : t.fail) + (report.second_draft ? ` · ${t.draft2}` : report.first_draft ? ` · ${t.draft1}` : "");
     const list = document.createElement("span");
     list.className = "sello-filas";
     for (const [ok, text] of Stamp.rows(report, t)) {
@@ -128,6 +132,17 @@ export class Stamp {
     }
     summary.append(head, list);
     el.append(summary);
+    if (report.first_draft) {
+      // The first draft is not shown, only why it failed, while the agents write the second.
+      const sent = document.createElement("div");
+      const p = document.createElement("p");
+      p.textContent = t.sentBack;
+      sent.append(p);
+      el.append(sent);
+      el.classList.add("primer-borrador");
+      el.open = true;
+      return el;
+    }
     const body = document.createElement("div");
     if (report.figures.untraced.length) {
       const p = document.createElement("p");
@@ -334,8 +349,16 @@ export class AssistantMount {
         let report = Stamp.report(result?.text || "", userText, SESSION.results.slice(from));
         if (report && !report.ok) {
           trace?.note("forecast_check", { verdict: "fail", draft: 1, figures: report.figures, problems: report.problems });
-          const second = await run(AssistantMount.repairRequest(report, SESSION.results.slice(from)), { ...options, _turnControl: undefined });
-          const again = Stamp.report(second?.text || "", userText, SESSION.results.slice(from));
+          // If the second try cannot run (the provider is down, the visitor stopped it), the first
+          // draft stays, with its failed check.
+          let second = null;
+          try { AssistantMount.showFirstDraft(report); } catch (error) { console.error("First draft note failed", error); }
+          try {
+            second = await run(AssistantMount.repairRequest(report, SESSION.results.slice(from)), { ...options, _turnControl: undefined });
+          } catch (error) {
+            console.error("Second draft failed", error);
+          }
+          const again = second ? Stamp.report(second.text || "", userText, SESSION.results.slice(from)) : null;
           if (again) {
             again.second_draft = { first_problems: report.problems };
             result = second;
@@ -371,6 +394,16 @@ export class AssistantMount {
    * Put the stamp under the answer's bubble once the chat has drawn it: the first answer
    * bubble after the visitor's last message.
    */
+  /** While the second draft is written: what the code found wrong in the first, in the chat. */
+  static showFirstDraft(report) {
+    const msgs = document.querySelector("#ns-msgs");
+    if (!msgs) return;
+    const note = Stamp.element({ ...report, first_draft: true });
+    const status = msgs.querySelector(".ns-turn-status");
+    if (status) status.before(note); else msgs.append(note);
+    note.scrollIntoView?.({ block: "nearest" });
+  }
+
   static attach(report, tries = 0) {
     const all = [...document.querySelectorAll("#ns-msgs .ns-msg")];
     const lastUser = all.map(e => e.classList.contains("user")).lastIndexOf(true);
@@ -454,6 +487,7 @@ export class RecordedRuns {
     el.append(answer);
     try {
       const report = Stamp.report(run.answer, run.question, run.results);
+      if (report && (run.steps || []).some(s => s.kind === "check" && /^draft 2/.test(s.target || ""))) report.second_draft = {};
       if (report) el.append(Stamp.element(report));
     } catch (error) {
       console.error("Recorded run check failed", error);

@@ -48,7 +48,11 @@ export class SchoolPlan {
     const block = file.primero_primaria;
     const p = block && block.prevision.find(x => x.curso === course);
     if (!p) return null;
+    // How far the method was off at this distance, in municipalities of this size: the radar
+    // publishes it next to the forecast, so the sheet's action can quote it without a model.
+    const cell = file.fiabilidad && file.fiabilidad.error_mediano_grupo_pct && file.fiabilidad.error_mediano_grupo_pct[String(p.h)];
     return {
+      past_error: cell ? { years_ahead: p.h, radar: cell.radar, assuming_nothing_changes: cell.ingenuo } : null,
       town: file.municipio, code: file.cmun, course,
       last_published: { course: file.base, pupils: block.alumnos_base },
       forecast: Math.round(p.prevision), interval_80: [Math.round(p.p10), Math.round(p.p90)],

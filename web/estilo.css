@@ -933,6 +933,8 @@ html:not(.demo) .agentes > .contenedor > h2 { max-width: 26ch; }
 #agent-app .ns-consent-actions { flex-wrap: wrap; }
 #agent-app .ns-consent-actions button { white-space: nowrap; }
 #agent-app .sello { max-width: 94%; margin-top: -4px; }
+#agent-app .sello.primer-borrador { margin-top: 2px; }
+.sello.primer-borrador > summary { cursor: default; }
 .assistant-agents { flex: none; font-size: 0.82rem; border: 1px solid var(--linea); background: var(--superficie); border-radius: 8px; }
 .assistant-agents > summary { cursor: pointer; padding: 6px 10px; color: var(--tinta-2); font-weight: 600; }
 .assistant-agents [data-ns-slot="agents"] { max-height: 34vh; overflow: auto; padding: 0 8px 8px; }

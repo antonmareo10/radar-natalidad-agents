@@ -1,12 +1,12 @@
 {
- "site": "http://127.0.0.1:8471/?lang=en",
+ "site": "http://127.0.0.1:8474",
  "router": "llama.cpp server on the same laptop",
  "model": "Qwen3-8B (Q4_K_M, on a laptop)",
- "recorded": "2026-12-12T08:56:39+0100",
+ "recorded": "2026-12-12T09:27:05+0100",
  "question": "How many children will start primary school in Fuenlabrada in 2030?",
- "seconds": 155.3,
- "answer": "The forecast for first-grade pupils in Fuenlabrada in 2030/31 is about 1,150 pupils (80% interval 1,075 to 1,277). This represents a decrease of about 26.3% from the 2024/25 figure of 1,560 pupils. The radar's method had a median error of 3.4% for this forecast, with a bias of -1.3%, indicating slight underestimation. For more details, visit the municipality's page.",
- "check": "CHECKED BY CODE\nPASS · 2ND DRAFT\n✓ 10 of 10 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ states the error measured on closed years\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
+ "seconds": 151.1,
+ "answer": "The forecast for Fuenlabrada in 2030/31 is about 1,150 pupils (80% interval 1,075 to 1,277). This is a 26.3% decrease from the 2024/25 figure of 1,560 pupils. The method has a median error of 6.5% for large municipalities (6 years ahead), with Fuenlabrada itself showing a median error of 3.4%. The 80% interval held the real figure 76.7% of the time. For more details, see Fuenlabrada's page.",
+ "check": "CHECKED BY CODE\nPASS · 2ND DRAFT\n✓ 13 of 13 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ states the error measured on closed years\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
  "verdict": "pass",
  "page": {
   "municipality": "28079",
@@ -15,23 +15,23 @@
  },
  "trace": [
   {
-   "t": 1797062205213,
+   "t": 1797064197070,
    "kind": "agent",
    "agent": "radar_guide",
    "by": null,
    "network": "radar_guide",
-   "origin": "127.0.0.1:8471"
+   "origin": "127.0.0.1:8474"
   },
   {
-   "t": 1797062214348,
+   "t": 1797064201600,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 9131,
+   "ms": 4527,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062214366,
+   "t": 1797064201613,
    "kind": "tool",
    "by": "radar_guide",
    "tool": "website_find_forecast",
@@ -40,66 +40,36 @@
     "course": "2030/31",
     "stage": "first_grade"
    },
-   "ms": 16,
-   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#find_forecast\",\"requestId\":\"05cce86c-ccbc-4b15-9c3d-5fd0ea3a4416:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school ye",
+   "ms": 12,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#find_forecast\",\"requestId\":\"a7d2e247-5b41-4c8a-b8c7-9d5bed8a76ec:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school ye",
    "status": "ok"
   },
   {
-   "t": 1797062233654,
+   "t": 1797064208273,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 19286,
+   "ms": 6659,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062233667,
-   "kind": "forecast_check",
-   "verdict": "fail",
-   "draft": 1,
-   "figures": {
-    "found": 8,
-    "traced": 8,
-    "untraced": []
-   },
-   "problems": [
-    "The forecast comes without its track record, and no track record was read for this answer. Read it and state the measured error."
-   ]
-  },
-  {
-   "t": 1797062233668,
-   "kind": "agent",
-   "agent": "radar_guide",
-   "by": null,
-   "network": "radar_guide",
-   "origin": "127.0.0.1:8471"
-  },
-  {
-   "t": 1797062240265,
-   "kind": "model_call",
-   "by": "radar_guide",
-   "ms": 6596,
-   "status": "ok",
-   "error": null
-  },
-  {
-   "t": 1797062240266,
+   "t": 1797064208275,
    "kind": "agent",
    "agent": "track_record_auditor",
    "by": "radar_guide",
    "network": "radar_guide",
-   "origin": "127.0.0.1:8471"
+   "origin": "127.0.0.1:8474"
   },
   {
-   "t": 1797062245751,
+   "t": 1797064211615,
    "kind": "model_call",
    "by": "track_record_auditor",
-   "ms": 5485,
+   "ms": 3340,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062245754,
+   "t": 1797064211617,
    "kind": "tool",
    "by": "track_record_auditor",
    "tool": "website_get_track_record",
@@ -107,46 +77,133 @@
     "municipality": "Fuenlabrada",
     "course": "2030/31"
    },
-   "ms": 2,
-   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#get_track_record\",\"requestId\":\"d7381166-3777-4b28-a0a4-2459e69cbffd:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
+   "ms": 1,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#get_track_record\",\"requestId\":\"5df8e9d8-10ec-4dbc-aa30-d8059394441b:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
    "status": "ok"
   },
   {
-   "t": 1797062322646,
+   "t": 1797064242477,
    "kind": "model_call",
    "by": "track_record_auditor",
-   "ms": 76888,
+   "ms": 30860,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062322648,
+   "t": 1797064242479,
    "kind": "tool",
    "by": "radar_guide",
    "tool": "track_record_auditor",
    "args": {
     "request": "Fuenlabrada, 2030/31"
    },
-   "ms": 82379,
-   "result": "{\"cruse\":1,\"text\":\"The forecasts for Fuenlabrada for the school year 2030/31, made 6 years ahead, had a median error of 3.4% compared to the real figure. This is for a large municipality (250 or more first-grade pupils in 2018/19) with a po",
+   "ms": 34205,
+   "result": "{\"cruse\":1,\"text\":\"In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Fuenlabrada itself, the 15 past forecasts made ",
    "status": "ok"
   },
   {
-   "t": 1797062355245,
+   "t": 1797064267491,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 32597,
+   "ms": 25010,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062355249,
+   "t": 1797064267495,
+   "kind": "forecast_check",
+   "verdict": "fail",
+   "draft": 1,
+   "figures": {
+    "found": 11,
+    "traced": 11,
+    "untraced": []
+   },
+   "problems": [
+    "The answer quotes an error figure but leaves out the one that applies to this forecast: 6.5%, the median error for large (250 or more first-grade pupils in 2018/19) municipalities, 6 years ahead. State that figure with its condition; the municipality's own past error may follow it, never replace it."
+   ]
+  },
+  {
+   "t": 1797064267505,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8474"
+  },
+  {
+   "t": 1797064274030,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 6523,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797064274032,
+   "kind": "agent",
+   "agent": "track_record_auditor",
+   "by": "radar_guide",
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8474"
+  },
+  {
+   "t": 1797064278965,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 4933,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797064278967,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_track_record",
+   "args": {
+    "municipality": "Fuenlabrada",
+    "course": "2030/31"
+   },
+   "ms": 1,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#get_track_record\",\"requestId\":\"99bd501c-e315-4f75-80b3-50a8d4aa851d:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
+   "status": "ok"
+  },
+  {
+   "t": 1797064318118,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 39150,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797064318121,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "track_record_auditor",
+   "args": {
+    "request": "Fuenlabrada, 2030/31"
+   },
+   "ms": 44089,
+   "result": "{\"cruse\":1,\"text\":\"In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Fuenlabrada itself, the 15 past forecasts made ",
+   "status": "ok"
+  },
+  {
+   "t": 1797064343468,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 25347,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797064343471,
    "kind": "forecast_check",
    "verdict": "pass",
    "draft": 2,
    "figures": {
-    "found": 10,
-    "traced": 10,
+    "found": 13,
+    "traced": 13,
     "untraced": []
    },
    "problems": []
@@ -229,8 +286,79 @@
     }
    ],
    "warnings": [],
-   "page": "http://127.0.0.1:8471/#municipio=28058",
+   "page": "http://127.0.0.1:8474/#municipio=28058",
    "how_to_say_it": "A forecast, not a certainty. Give the pupils with both ends of the 80% interval, and say how far the method was off in past school years."
+  },
+  {
+   "ok": true,
+   "in_one_sentence": "In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Fuenlabrada itself, the 15 past forecasts made two or more years ahead were off by a median of 3.4%.",
+   "municipality": {
+    "code": "28058",
+    "name": "Fuenlabrada",
+    "area": "South",
+    "inhabitants": 190076,
+    "size_group": "large (250 or more first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "forecast_for": {
+    "course": "2030/31",
+    "years_ahead": 6
+   },
+   "method_in_municipalities_this_size": {
+    "years_ahead": 6,
+    "median_error_percent": {
+     "radar": 6.5,
+     "assuming_nothing_changes": 21.6,
+     "counting_births_only": 14.4
+    },
+    "past_forecasts_compared": 36,
+    "caution": "Only one past year reaches six years ahead, so this is the least tested distance.",
+    "five_years_ahead": {
+     "years_ahead": 5,
+     "median_error_percent": {
+      "radar": 4.3,
+      "assuming_nothing_changes": 16.1,
+      "counting_births_only": 13.6
+     },
+     "past_forecasts_compared": 72
+    },
+    "what_it_is": "Median error, in % of the real figure, of forecasts made in past school years (2018/19 to 2023/24) for years that have since closed, using only what was known then.",
+    "bias_percent": -1.3,
+    "bias_reading": "Negative: the forecasts were too low on the whole."
+   },
+   "interval_80_held_the_real_figure": {
+    "target_percent": 80,
+    "measured_percent": 76.7
+   },
+   "in_this_municipality": {
+    "forecasts_made_two_or_more_years_ahead": 15,
+    "median_error_percent": 3.4,
+    "mean_signed_error_percent": 2.4,
+    "examples_at_this_distance": [
+     {
+      "made_in": "2018/19",
+      "for": "2024/25",
+      "forecast": 1585,
+      "real": 1560,
+      "error_percent": 1.6,
+      "error_percent_assuming_nothing_changes": 28.8
+     }
+    ]
+   },
+   "young_families": {
+    "children_aged_0_4_per_100_births": 100,
+    "census_year": 2025,
+    "reading": "The number of small children moves little compared with births."
+   },
+   "regional_check_on_a_figure_the_model_never_saw": {
+    "course": "2025/26",
+    "forecast_made": 56969,
+    "published": 56482,
+    "error_percent": 0.9,
+    "inside_the_interval": true
+   },
+   "warnings": [],
+   "how_to_say_it": "Give the error with its condition, as in_one_sentence does: which size of municipality and how many years ahead. Do not call the forecast reliable or accurate: give the figure and let the reader judge."
   },
   {
    "ok": true,

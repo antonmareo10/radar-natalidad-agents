@@ -80,7 +80,7 @@ test("the open API and the agent files are readable from other origins, and the 
   const vercel = JSON.parse(await readFile(new URL("vercel.json", SITE), "utf8"));
   // Vercel serves only functions from /api, so the data lives in open-data/ and a rewrite keeps its public address.
   assert.deepEqual(vercel.rewrites, [{ source: "/api/v1/:path*", destination: "/open-data/v1/:path*" }]);
-  assert.deepEqual(await readdir(new URL("api/", SITE)), ["mcp.js"]);
+  assert.deepEqual((await readdir(new URL("api/", SITE), { recursive: true })).filter(f => /\.\w+$/.test(f) && !f.endsWith(".js")), [], "only functions under api/");
   assert.ok(JSON.parse(await readFile(new URL("open-data/v1/index.json", SITE), "utf8")).municipios.length > 100);
   for (const file of ["/agent-manifest.json", "/radar_guide.network.json", "/links.json", "/agent-mcp.json", "/skills/(.*)", "/api/v1/(.*)", "/open-data/(.*)", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"]) {
     const rule = vercel.headers.find(h => h.source === file);

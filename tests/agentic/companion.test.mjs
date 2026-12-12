@@ -76,10 +76,18 @@ test("plan_my_school writes the sheet only when the town's figures match the rad
   assert.equal(ok.status, "succeeded");
   assert.equal(ok.result.ok, true, ok.result.reason);
   assert.equal(drawn.length, 1);
-  assert.equal(ok.result.school.expected_pupils, 38);
-  assert.deepEqual(ok.result.school.expected_pupils_range, [36, 43]);
+  // The sheet on the page has the school's figures...
+  assert.equal(drawn[0].sheet.expected_pupils, 38);
+  assert.deepEqual(drawn[0].sheet.expected_pupils_range, [36, 43]);
+  // ...and the result, which goes to the visitor's model provider, has none of them:
+  // not the 52 pupils, not the 3.3% share, not the 38 expected, not the 36 to 43.
+  assert.equal(ok.result.school, undefined);
+  const numbers = JSON.stringify({ ...ok.result, checked: "", radar_page: "" }).match(/\d+(?:\.\d+)?/g).map(Number);
+  for (const own of [52, 3.3, 38, 36, 43]) assert.ok(!numbers.includes(own), `the result carries ${own}`);
   assert.match(ok.result.checked, /match the radar's open data \(https:\/\/radar-natalidad-agents\.vercel\.app\/api\/v1\/municipios\/28058\.json\)/);
   assert.match(ok.result.assumption, /keeps its present share/);
+  // The measured error comes from the radar's open data too, as a sentence to quote.
+  assert.match(ok.result.past_error, /6 years ahead for municipalities of this size were off by a median of 6\.5%, against 21\.6%/);
   // It read only the radar's open files, and sent nothing: no school number is in any URL.
   assert.deepEqual(asked, [`${RADAR}/api/v1/index.json`, `${RADAR}/api/v1/municipios/28058.json`]);
 });
@@ -103,7 +111,13 @@ test("it refuses what it cannot plan: no pupils on the page, more pupils than th
   let drawn = fakePage({ own: null });
   assert.match((await run(actions, "plan_my_school", FUENLABRADA)).result.reason, /not written on the page/);
   drawn = fakePage({ own: 1800 });
-  assert.match((await run(actions, "plan_my_school", FUENLABRADA)).result.reason, /more than the whole town/);
+  const tooMany = (await run(actions, "plan_my_school", FUENLABRADA)).result.reason;
+  assert.match(tooMany, /more first-grade pupils than the whole town/);
+  assert.ok(!tooMany.includes("1800"));
+  // The sheet is for the town and the year on the page, not for another the model asked about.
+  drawn = fakePage({ town: "Getafe" });
+  assert.match((await run(actions, "plan_my_school", FUENLABRADA)).result.reason, /the school is in Getafe, not in Fuenlabrada/);
+  assert.equal(drawn.length, 0);
   drawn = fakePage();
   assert.match((await run(actions, "plan_my_school", { ...FUENLABRADA, town: "Barcelona" })).result.reason, /no single town called "Barcelona"/);
   assert.match((await run(actions, "plan_my_school", { ...FUENLABRADA, town: "La Acebeda" })).result.reason, /no primary school/);

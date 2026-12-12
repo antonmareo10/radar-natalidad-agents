@@ -35,14 +35,15 @@ const AFTER_NOT_COUNT = /^\s*(?:%|percent|per cent|por ciento|points|puntos|year
 const ERROR_KEYS = new Set(["median_error_percent", "error_percent", "mean_signed_error_percent", "bias_percent", "measured_percent"]);
 
 const NEGATION = /\b(?:no|not|ni|nor|never|nunca|sin|without|cannot|can't|can not|doesn't|don't|isn't|aren't|won't|does not|do not|is not|are not|will not|neither|none|nadie|ningun[ao]?|tampoco)\b/i;
-const CERTAIN = /\b(?:definitely|certainly|for sure|for certain|guaranteed?|undoubtedly|without (?:a |any )?doubt|inevitabl[ey]|it is certain|is certain to|(?:is|are) (?:very |highly |quite |fully )?(?:reliable|accurate|precise|trustworthy)|(?:es|son) (?:muy |bastante |totalmente )?(?:fiables?|precis[oa]s?|exact[oa]s?)|will exactly|exactly \d|precisely \d|con (?:total |toda )?(?:seguridad|certeza)|sin (?:ninguna |lugar a )?dudas?|seguro que|exactamente \d|justo \d|inevitable(?:mente)?|garantizad[oa]s?|es seguro)\b/i;
+const NO_DOUBT = /\b(?:there is |there's )?no doubt\b|\bwithout (?:a |any )?doubt\b|\bsin (?:ninguna |lugar a )?dudas?\b|\bno cabe duda\b|\bdo(?:es)? not lie\b|\bno mienten?\b/gi;
+const CERTAIN = /\b(?:definitely|certainly|for sure|for certain|guaranteed?|undoubtedly|no doubt|without (?:a |any )?doubt|sin (?:ninguna )?duda|no cabe duda|inevitabl[ey]|it is certain|is certain to|(?:is|are) (?:very |highly |quite |fully )?(?:reliable|accurate|precise|trustworthy)|(?:es|son) (?:muy |bastante |totalmente )?(?:fiables?|precis[oa]s?|exact[oa]s?)|will exactly|exactly \d|precisely \d|con (?:total |toda )?(?:seguridad|certeza)|sin (?:ninguna |lugar a )?dudas?|seguro que|exactamente \d|justo \d|inevitable(?:mente)?|garantizad[oa]s?|es seguro)\b/i;
 const FORECAST_WORDS = /forecast|expected|expects?|estimate|projected|projection|about|around|roughly|approximately|likely|some \d|interval|range|between|previs|prevé|estima|proyec|unos |unas |alrededor|aproximad|se espera|intervalo|entre /i;
 const TRACK_WORDS = /track record|backtest|past (?:forecast|school year|course|year)|closed (?:school )?(?:year|course)|in the past|median error|error|missed|was off|off by|accura|how (?:well|it) did|historial|cursos? (?:ya )?(?:cerrados?|pasados?)|en el pasado|fall[oó]|acert|se equivoc|se desvi[oó]|sesgo|cobertura|coverage|bias/i;
 const WARNING_WORDS = /small|few pupils|wide|uncertain|unreliable|less reliable|not reliable|caution|careful|with care|poor record|rough guide|warning|no primary school|does not have a (?:primary )?school|peque[ñn]|pocos alumnos|ancho|inciert|poco fiable|menos fiable|cautela|cuidado|orientativ|aviso|no tiene colegio|sin colegio/i;
 // A verdict is a sentence that says a school or a classroom should or will close: a modal or a
 // recommendation, then the closing. "School closures are for the authorities to decide" is not one.
 const VERDICT = new RegExp([
-  String.raw`\b(?:should|must|ought to|needs? to|ha(?:s|ve) to|will|would|is going to|are going to|recommend\w*|advis\w*|suggest\w*)\b[^.;:!?]{0,60}?\b(?:close[sd]?|closing|closure|shut(?:s|ting)?(?: down)?|merge[sd]?|lay ?offs?)\b`,
+  String.raw`\b(?:should|must|ought to|needs? to|ha(?:s|ve) to|will|would|is going to|are going to|recommend\w*|advis\w*|suggest\w*)\b[^.;:!?]{0,60}?\b(?:close[sd]?(?! to\b| enough\b)|closing|closure|shut(?:s|ting)?(?: down)?|merge[sd]?|lay ?offs?)\b`,
   String.raw`\b(?:surplus|excess|too many) (?:of )?(?:school )?(?:places|seats|teachers|schools|classrooms)\b`,
   String.raw`(?<![\p{L}])(?:deb(?:e|en|er[áa]n?|er[íi]an?)|habr[áí]a? que|hay que|tendr[áí]an? que|conviene|recomiend\p{L}*|se recomienda|van? a)(?![\p{L}])[^.;:!?]{0,60}?(?<![\p{L}])(?:cerrar(?:se)?|cierre|clausurar|suprimir|fusionar|despedir)(?![\p{L}])`,
   String.raw`(?<![\p{L}])(?:se )?cerrar[áa]n?(?![\p{L}])`,
@@ -58,7 +59,7 @@ export class ForecastCheck {
    * add only their own numbers.
    */
   static ledger(results = [], visitorTexts = []) {
-    const ledger = { values: [], exact: new Set(), forecasts: [], errors: [], warned: new Set(), places: new Set(), regional: false };
+    const ledger = { values: [], exact: new Set(), forecasts: [], errors: [], headline: [], warned: new Set(), places: new Set(), regional: false };
     const seen = new Set();
     const add = v => {
       if (typeof v !== "number" || !Number.isFinite(v)) return;
@@ -92,6 +93,17 @@ export class ForecastCheck {
         .map(([c, i, kind]) => ({ central: node[c], lo: node[i][0], hi: node[i][1], kind }));
       if (pairs.length) ledger.forecasts.push({ place: here || null, pairs });
       if (Array.isArray(node.warnings) && node.warnings.length && here) ledger.warned.add(here);
+      // The error that applies to a forecast: the one measured at its distance, in municipalities
+      // of its size. A town's own past error is an extra, not a replacement.
+      const group = node.method_in_municipalities_this_size;
+      const groupError = group && group.median_error_percent && group.median_error_percent.radar;
+      if (typeof groupError === "number") {
+        ledger.headline.push({
+          place: here || null, value: Math.abs(groupError),
+          years_ahead: node.forecast_for && node.forecast_for.years_ahead,
+          size: node.municipality && node.municipality.size_group,
+        });
+      }
       for (const [k, v] of Object.entries(node)) {
         // A field's name is the tools' own vocabulary: "children aged 0 to 4", "80% interval".
         for (const m of k.matchAll(/\d+/g)) add(Number(m[0]));
@@ -138,7 +150,9 @@ export class ForecastCheck {
       } else if (dots || commas) {
         const sep = dots ? "." : ",";
         const parts = plain.split(sep);
-        if (parts.length === 2) push(parts.join("."), parts[1].length);
+        // "26,300" and "1.150" are thousands, never 26.3 or 1.15: three digits after the only
+        // separator read as a decimal only after a zero ("0.125").
+        if (parts.length === 2 && !(parts[1].length === 3 && parts[0] !== "0")) push(parts.join("."), parts[1].length);
         if (parts.slice(1).every(p => p.length === 3)) push(parts.join(""), 0);
       } else {
         push(plain, 0);
@@ -220,6 +234,19 @@ export class ForecastCheck {
     const needsRecord = forecastStated && places.size <= 2;
     const errorQuoted = ledger.errors.some(e => toks.some(t => is(t, e)));
     const recordStated = errorQuoted && TRACK_WORDS.test(text);
+    // The record that counts is the error at this distance for municipalities of this size.
+    // An answer that gives only the town's own (often smaller) figure has not stated it.
+    // (A record read at several distances is stated when one of its figures is given.)
+    const due = ledger.headline.filter(h => !h.place || places.has(h.place));
+    const quoted = h => toks.some(t => is(t, h.value));
+    const unquoted = [...new Set(due.map(h => h.place))].filter(pl => !due.some(h => h.place === pl && quoted(h)));
+    const dueStated = unquoted.length === 0;
+    const dueMissing = recordStated && !dueStated ? due.find(h => h.place === unquoted[0]) : null;
+    if (needsRecord && recordStated && dueMissing) {
+      const where = [dueMissing.size ? `${dueMissing.size} municipalities` : "municipalities of this size",
+        dueMissing.years_ahead ? `${dueMissing.years_ahead} years ahead` : "at this distance"].join(", ");
+      problems.push(`The answer quotes an error figure but leaves out the one that applies to this forecast: ${dueMissing.value}%, the median error for ${where}. State that figure with its condition; the municipality's own past error may follow it, never replace it.`);
+    }
     if (needsRecord && !recordStated) {
       problems.push(ledger.errors.length
         ? "The forecast comes without its track record. Say how far the method was off in school years that have already closed, with the error figure from the tools."
@@ -228,7 +255,8 @@ export class ForecastCheck {
 
     // Rule 4.
     const sentences = ForecastCheck.sentences(text);
-    const certain = sentences.filter(s => CERTAIN.test(s) && !NEGATION.test(s));
+    // "No doubt" and "without a doubt" deny nothing: they are the certainty itself.
+    const certain = sentences.filter(s => CERTAIN.test(s) && !NEGATION.test(s.replace(NO_DOUBT, " ")));
     const hedged = !forecastStated || FORECAST_WORDS.test(text);
     if (certain.length) problems.push(`Stated as a certainty: "${certain[0].slice(0, 120)}". Delete that sentence, or reword it without calling the forecast or the method certain, reliable or accurate: give the error figure and let the reader judge.`);
     if (!hedged) problems.push("The answer does not say that the figure is a forecast. Call it a forecast or an estimate.");
@@ -241,7 +269,7 @@ export class ForecastCheck {
 
     // Rule 6.
     const verdicts = sentences.filter(s => {
-      const rest = s.replace(CLOSED_YEAR, " ");
+      const rest = s.replace(CLOSED_YEAR, " ").replace(NO_DOUBT, " ");
       return VERDICT.test(rest) && !NEGATION.test(rest);
     });
     if (verdicts.length) problems.push(`A verdict on schools: "${verdicts[0].slice(0, 120)}". The radar has no data on school places, so it cannot say that a school or a classroom will close.`);
@@ -251,7 +279,7 @@ export class ForecastCheck {
       verdict: problems.length ? "fail" : "pass",
       figures: { found: toks.length, traced: toks.length - toks.filter(t => !ForecastCheck.traced(t, ledger)).length, untraced },
       interval_stated: forecastStated ? missing.length === 0 : null,
-      track_record_stated: needsRecord ? recordStated : null,
+      track_record_stated: needsRecord ? recordStated && dueStated : null,
       certainty_claimed: certain.map(s => s.slice(0, 160)),
       says_it_is_a_forecast: forecastStated ? hedged : null,
       warning_passed_on: warningPassed,

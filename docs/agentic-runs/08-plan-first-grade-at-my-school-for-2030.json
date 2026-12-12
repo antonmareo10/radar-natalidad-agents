@@ -1,17 +1,17 @@
 {
- "site": "http://127.0.0.1:8472/?lang=en",
+ "site": "http://127.0.0.1:8472/",
  "router": "llama.cpp server on the same laptop",
  "model": "Qwen3-8B (Q4_K_M, on a laptop)",
- "recorded": "2026-12-12T08:54:47+0100",
+ "recorded": "2026-12-12T09:36:45+0100",
  "question": "Plan first grade at my school for 2030.",
- "seconds": 106.0,
- "answer": "For the 2030/31 school year, your school is expected to have 38 first-grade pupils, with a range of 36 to 43. Based on the current share of 3.3%, this means 2 groups will be needed, with a range of 2 to 2. This forecast assumes the school maintains its current share of the town's pupils. The radar's method has historically had a median error of 3.4%. Remember, this is a forecast, not a certainty.",
+ "seconds": 115.0,
+ "answer": "The sheet on the page is filled. The town's forecast for first-grade pupils in 2030/31 is 1,150 (80% interval: 1,075 to 1,277). The past error for this type of forecast was a median of 6.5%. The sheet assumes the school keeps its present share of the town's pupils. One school varies more than its town, so the real range is wider than shown. Read the school's expected pupils and groups on the sheet.",
  "check": null,
  "verdict": null,
  "page": null,
  "trace": [
   {
-   "t": 1797062093588,
+   "t": 1797064608560,
    "kind": "agent",
    "agent": "school_planner",
    "by": null,
@@ -19,33 +19,33 @@
    "origin": "127.0.0.1:8472"
   },
   {
-   "t": 1797062095506,
+   "t": 1797064615396,
    "kind": "model_call",
    "by": "school_planner",
-   "ms": 1915,
+   "ms": 6831,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062095511,
+   "t": 1797064615399,
    "kind": "tool",
    "by": "school_planner",
    "tool": "website_get_my_school",
    "args": {},
-   "ms": 3,
-   "result": "{\"action\":\"http://127.0.0.1:8472/school_planner#get_my_school\",\"requestId\":\"247f2711-8f60-44c2-891c-5b59f55dc45f:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"town\":\"Fuenlabrada\",\"school_year\":\"2030/31\",\"pupils_per_group\":25,\"own_pupils_writ",
+   "ms": 1,
+   "result": "{\"action\":\"http://127.0.0.1:8472/school_planner#get_my_school\",\"requestId\":\"d3aa20ef-4544-4416-9b9d-46cb22343cfc:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"town\":\"Fuenlabrada\",\"school_year\":\"2030/31\",\"pupils_per_group\":25,\"own_pupils_writ",
    "status": "ok"
   },
   {
-   "t": 1797062101090,
+   "t": 1797064620166,
    "kind": "model_call",
    "by": "school_planner",
-   "ms": 5578,
+   "ms": 4767,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062103957,
+   "t": 1797064622748,
    "kind": "agent",
    "agent": "radar_guide",
    "by": "school_planner",
@@ -53,15 +53,15 @@
    "origin": "127.0.0.1:8474"
   },
   {
-   "t": 1797062112619,
+   "t": 1797064631708,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 8661,
+   "ms": 8959,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062112677,
+   "t": 1797064631754,
    "kind": "tool",
    "by": "radar_guide",
    "tool": "website_find_forecast",
@@ -70,12 +70,12 @@
     "course": "2030/31",
     "stage": "first_grade"
    },
-   "ms": 58,
-   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#find_forecast\",\"requestId\":\"ae27881a-e02d-4a8c-91b2-32376cca6471:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school ye",
+   "ms": 44,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#find_forecast\",\"requestId\":\"34f4a4d4-faa8-4cba-b524-729669d44229:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school ye",
    "status": "ok"
   },
   {
-   "t": 1797062112678,
+   "t": 1797064631755,
    "kind": "agent",
    "agent": "track_record_auditor",
    "by": "radar_guide",
@@ -83,15 +83,15 @@
    "origin": "127.0.0.1:8474"
   },
   {
-   "t": 1797062116031,
+   "t": 1797064635281,
    "kind": "model_call",
    "by": "track_record_auditor",
-   "ms": 3352,
+   "ms": 3526,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062116077,
+   "t": 1797064635324,
    "kind": "tool",
    "by": "track_record_auditor",
    "tool": "website_get_track_record",
@@ -99,40 +99,40 @@
     "municipality": "Fuenlabrada",
     "course": "2030/31"
    },
-   "ms": 45,
-   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#get_track_record\",\"requestId\":\"23e9201c-6e73-4619-bdad-fa05ee80960b:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
+   "ms": 42,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#get_track_record\",\"requestId\":\"c13e541c-a093-48e6-ac1e-cea9d5066fca:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
    "status": "ok"
   },
   {
-   "t": 1797062145193,
+   "t": 1797064665869,
    "kind": "model_call",
    "by": "track_record_auditor",
-   "ms": 29115,
+   "ms": 30543,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062145196,
+   "t": 1797064665871,
    "kind": "tool",
    "by": "radar_guide",
    "tool": "track_record_auditor",
    "args": {
     "request": "Fuenlabrada and 2030/31"
    },
-   "ms": 32518,
-   "result": "{\"cruse\":1,\"text\":\"The forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Fuenlabrada itself, the 15 past forecasts made two or more years ahead were off by a ",
+   "ms": 34116,
+   "result": "{\"cruse\":1,\"text\":\"In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Fuenlabrada itself, the 15 past forecasts made ",
    "status": "ok"
   },
   {
-   "t": 1797062166208,
+   "t": 1797064689510,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 21010,
+   "ms": 23639,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062166210,
+   "t": 1797064689512,
    "kind": "remote_call",
    "peer": "127.0.0.1:8474",
    "network": "radar_guide",
@@ -141,27 +141,27 @@
    "sly_data_keys": []
   },
   {
-   "t": 1797062166210,
+   "t": 1797064689512,
    "kind": "tool",
    "by": "school_planner",
    "tool": "radar_guide",
    "args": {
     "request": "Forecast of first-grade pupils in Fuenlabrada in 2030/31: last published figure, forecast, 80% interval and past error."
    },
-   "ms": 65118,
-   "result": "{\"cruse\":1,\"text\":\"The forecast for first-grade pupils in Fuenlabrada for the 2030/31 school year is about 1,150 pupils (80% interval 1,075 to 1,277). The last published figure for 2024/25 was 1,560 pupils. The method's past error for Fuenl",
+   "ms": 69344,
+   "result": "{\"cruse\":1,\"text\":\"The forecast for first-grade pupils in Fuenlabrada in 2030/31 is about 1,150 pupils (80% interval 1,075 to 1,277). The last published figure for 2024/25 was 1,560 pupils. The method's past error for large municipalities w",
    "status": "ok"
   },
   {
-   "t": 1797062178786,
+   "t": 1797064702391,
    "kind": "model_call",
    "by": "school_planner",
-   "ms": 12575,
+   "ms": 12879,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062178817,
+   "t": 1797064702411,
    "kind": "tool",
    "by": "school_planner",
    "tool": "website_plan_my_school",
@@ -173,15 +173,15 @@
     "interval_low": 1075,
     "interval_high": 1277
    },
-   "ms": 30,
-   "result": "{\"action\":\"http://127.0.0.1:8472/school_planner#plan_my_school\",\"requestId\":\"743b17d9-bfef-4999-90fa-973a2d256bd6:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"town\":{\"name\":\"Fuenlabrada\",\"school_year\":\"2030/31\",\"last_published\":{\"course\":\"2",
+   "ms": 19,
+   "result": "{\"action\":\"http://127.0.0.1:8472/school_planner#plan_my_school\",\"requestId\":\"51838f58-914e-4c28-8973-eb5a6920fdf9:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"town\":{\"name\":\"Fuenlabrada\",\"school_year\":\"2030/31\",\"last_published\":{\"course\":\"2",
    "status": "ok"
   },
   {
-   "t": 1797062195796,
+   "t": 1797064719837,
    "kind": "model_call",
    "by": "school_planner",
-   "ms": 16979,
+   "ms": 17426,
    "status": "ok",
    "error": null
   }

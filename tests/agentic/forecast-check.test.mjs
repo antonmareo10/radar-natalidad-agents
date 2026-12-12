@@ -76,10 +76,10 @@ test("rule 4: a forecast stated as a certainty fails", () => {
 
 test("rule 5: a warning the tools gave has to be passed on", () => {
   const p = small.forecast;
-  const silent = check(`Anchuelo is forecast to have about ${p.pupils} first-grade pupils in ${p.course} (80% interval ${p.interval_80[0]} to ${p.interval_80[1]}). Past forecasts here were off by a median of ${smallRecord.in_this_municipality.median_error_percent}%.`, [small, smallRecord]);
+  const silent = check(`Anchuelo is forecast to have about ${p.pupils} first-grade pupils in ${p.course} (80% interval ${p.interval_80[0]} to ${p.interval_80[1]}). In past school years, forecasts ${smallRecord.forecast_for.years_ahead} years ahead in municipalities of its size were off by a median of ${smallRecord.method_in_municipalities_this_size.median_error_percent.radar}%; here, by ${smallRecord.in_this_municipality.median_error_percent}%.`, [small, smallRecord]);
   assert.equal(silent.warning_passed_on, false);
   assert.equal(silent.ok, false);
-  const said = check(`Anchuelo is a small municipality, so take this with caution: about ${p.pupils} first-grade pupils are forecast in ${p.course} (80% interval ${p.interval_80[0]} to ${p.interval_80[1]}). Past forecasts here were off by a median of ${smallRecord.in_this_municipality.median_error_percent}%.`, [small, smallRecord]);
+  const said = check(`Anchuelo is a small municipality, so take this with caution: about ${p.pupils} first-grade pupils are forecast in ${p.course} (80% interval ${p.interval_80[0]} to ${p.interval_80[1]}). In past school years, forecasts ${smallRecord.forecast_for.years_ahead} years ahead in small municipalities were off by a median of ${smallRecord.method_in_municipalities_this_size.median_error_percent.radar}%; here, by ${smallRecord.in_this_municipality.median_error_percent}%.`, [small, smallRecord]);
   assert.equal(said.warning_passed_on, true);
   assert.equal(said.ok, true, JSON.stringify(said.problems));
 });
@@ -131,4 +131,33 @@ test("an answer with no figures and no verdict passes with nothing to check", ()
   assert.equal(r.figures.found, 0);
   assert.equal(r.interval_stated, null);
   assert.equal(r.track_record_stated, null);
+});
+
+test("rule 3: the town's own past error does not replace the error that applies, at this distance and for towns of this size", () => {
+  const base = "Fuenlabrada is forecast to have about 1,150 first-grade pupils in 2030/31 (80% interval 1,075 to 1,277).";
+  const own = record.in_this_municipality.median_error_percent, group = record.method_in_municipalities_this_size.median_error_percent.radar;
+  assert.notEqual(own, group);
+  // What a small model wrote in a recorded run: the flattering figure, with the wrong label.
+  const mislabelled = check(`${base} The radar's method had a median error of ${own}% for this forecast.`);
+  assert.equal(mislabelled.ok, false);
+  assert.equal(mislabelled.track_record_stated, false);
+  assert.ok(mislabelled.problems.some(p => p.includes(`${group}%`) && p.includes("never replace it")), JSON.stringify(mislabelled.problems));
+  const both = check(`${base} In past school years, forecasts six years ahead in large municipalities were off by a median of ${group}%; in Fuenlabrada itself, by ${own}%.`);
+  assert.equal(both.ok, true, JSON.stringify(both.problems));
+});
+
+test("thousands are not decimals, and words that only sound like a denial do not excuse a certainty or a verdict", () => {
+  // 26.3 (a percentage in the data) does not make "26,300 pupils" a traced figure.
+  const big = check("Fuenlabrada will have about 26,300 first-grade pupils in 2030/31.");
+  assert.deepEqual(big.figures.untraced, ["26,300"]);
+  assert.equal(ForecastCheck.numbers("0.125")[0].readings[0].value, 0.125);
+  assert.equal(ForecastCheck.numbers("1.150 alumnos")[0].readings.length, 1);
+  const sure = check(`There is no doubt: ${GOOD}`);
+  assert.equal(sure.ok, false);
+  assert.ok(sure.certainty_claimed.length > 0);
+  const lie = check("The numbers do not lie: the council should close two schools.");
+  assert.ok(lie.verdict_on_schools.length > 0);
+  // Honest sentences that used to be flagged.
+  const near = check(`${GOOD} The real figure will probably be close to that range.`);
+  assert.equal(near.ok, true, JSON.stringify(near.problems));
 });

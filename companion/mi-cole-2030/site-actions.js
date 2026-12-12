@@ -84,6 +84,10 @@ export class SiteActions {
       if (!town.tiene_colegio) return { ok: false, reason: `${town.municipio} has no primary school in the radar's data, so there is no forecast to apply.` };
       row = SchoolPlan.radarRow(await SiteActions.json(`municipios/${town.cmun}.json`), course);
       if (!row) return { ok: false, reason: `The radar has no first-grade forecast for ${town.municipio} in ${course}.` };
+      // The sheet is for the town and the year on the page, whatever the model asked about.
+      const onPage = f.town ? SchoolPlan.town(index, f.town) : null;
+      if (onPage && onPage.cmun !== town.cmun) return { ok: false, reason: `The page says the school is in ${onPage.municipio}, not in ${town.municipio}. Ask the radar about ${onPage.municipio} and plan again.` };
+      if (f.course && SchoolPlan.course(f.course) && SchoolPlan.course(f.course) !== course) return { ok: false, reason: `The page asks for ${SchoolPlan.course(f.course)}, not ${course}. Ask the radar about that school year and plan again.` };
     } catch (error) {
       return { ok: false, reason: "The radar's open data could not be read, so the figures could not be checked. Nothing was written on the sheet." };
     }
@@ -95,7 +99,7 @@ export class SiteActions {
       };
     }
     if (f.own > row.last_published.pupils) {
-      return { ok: false, reason: `The page says the school had ${f.own} first-grade pupils, more than the whole town (${row.last_published.pupils} in ${row.last_published.course}). Ask the visitor to check the number or the town.` };
+      return { ok: false, reason: `The page gives the school more first-grade pupils than the whole town had (${row.last_published.pupils} in ${row.last_published.course}). Ask the visitor to check the number or the town.` };
     }
     const sheet = SchoolPlan.compute(f.own, f.perGroup, row);
     const source = `${SiteActions.radar}/api/v1/municipios/${row.code}.json`;
@@ -104,10 +108,13 @@ export class SiteActions {
       ok: true,
       town: { name: row.town, school_year: row.course, last_published: row.last_published, forecast_pupils: row.forecast, interval_80: row.interval_80 },
       checked: `The town's figures match the radar's open data (${source}).`,
-      school: sheet,
-      assumption: `The school keeps its present share of the town's first-grade pupils (${sheet.share_percent}%). One school varies more than its town, so the real range is wider than the one shown.`,
+      ...(row.past_error ? { past_error: `In school years that have already closed, the radar's forecasts made ${row.past_error.years_ahead} ${row.past_error.years_ahead === 1 ? "year" : "years"} ahead for municipalities of this size were off by a median of ${row.past_error.radar}%, against ${row.past_error.assuming_nothing_changes}% when assuming nothing changes.` } : {}),
+      // The school's own pupils, its share and its expected pupils are on the page and stay there:
+      // this result goes to the visitor's model provider, so it carries only the town's open figures.
+      sheet: "Written on the page: the school's expected first-grade pupils with their range, and the groups. You do not have those figures and must not state or estimate them: tell the visitor to read them on the sheet.",
+      assumption: "The sheet assumes the school keeps its present share of the town's first-grade pupils. One school varies more than its town, so the real range is wider than the one shown.",
       radar_page: `${SiteActions.radar}/#municipio=${row.code}`,
-      how_to_say_it: "A forecast, not a certainty. Give the expected pupils with their range and the groups, say the assumption, and never say that a group should open or close.",
+      how_to_say_it: "A forecast, not a certainty. Say that the sheet is filled, give the town's forecast with its interval, quote past_error word for word, say the assumption, and never say that a group should open or close.",
     };
   }
 }

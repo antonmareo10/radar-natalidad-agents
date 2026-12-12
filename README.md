@@ -44,46 +44,63 @@ the page prints a report card with six rules:
 
 1. Every figure is in the data the tools returned for this answer, or in the visitor's question.
 2. Every forecast has both ends of its 80% interval.
-3. An answer about one or two towns states the track record: an error figure measured on closed school years.
+3. An answer about one or two towns states the track record: the error measured on closed school years at that
+   distance, for towns of that size. The town's own past error, often smaller, may follow it and never replaces it.
 4. It is worded as a forecast, never as a certainty.
 5. A warning the tools gave (a small town, a poor record there) is passed on.
 6. No verdict on schools: the Radar has no data on school places, so it never says a school or a classroom
    should open or close.
 
 If an answer fails, the page sends it back to the agents **once**, with the reasons as the check wrote them, and
-checks the second draft too. The stamp says *2nd draft* when that happened and *fail* if it still fails.
+checks the second draft too. While the agents write it, the chat shows the failed check of the first draft. The
+stamp says *2nd draft* when that happened and *fail* if it still fails.
 
 **Mi cole en 2030** ([`companion/mi-cole-2030/`](companion/mi-cole-2030/)) is a second site on another origin,
 for the head of a primary school. Its agent asks the Radar's network on a consent card; the Radar's two agents
 then run in that page and read the Radar's data through its bridge. Before writing anything, the sheet's action
 reads the same town from the Radar's open API and compares the figures the agents gave, one by one. If they
-differ it refuses and returns the right ones. The request to the Radar names only the town and the school year:
-the school's own numbers stay on the page.
+differ it refuses and returns the right ones. The school's own pupils, its share and its expected pupils are
+written on the sheet and stay on the page: the request to the Radar names only the town and the school year, and
+the action's result, which goes to the visitor's model provider, carries only the town's open figures (a test
+checks it). Only what the visitor types in the chat leaves the page.
 
 ## Real runs
 
 `tests/agentic/browser_run.py` drives the page in Chromium against a real model and records every agent call,
-tool call, tool result and timing. The runs on the site's *Agents* section and in
+tool call and timing (tool results are shortened in the trace). The runs on the site's *Agents* section and in
 [`docs/agentic-runs/`](docs/agentic-runs/) were recorded on 12 December 2026 with Qwen3-8B (Q4_K_M) on a laptop,
 through a local llama.cpp server, on a local copy of both sites. Answers are stored as the model wrote them.
 
 | # | Question | Result | Real time |
 |---|---|---|---|
-| 1 | How many children will start primary school in Fuenlabrada in 2030? | First draft failed (no track record); second draft passed | 155 s |
-| 2 | How many first-grade classrooms is the change in Getafe, at 25 pupils each? | First draft failed (no track record); second draft passed | 86 s |
-| 3 | Can I trust the forecast for Anchuelo? | Passed first time: forecast, auditor, both warnings | 130 s |
-| 4 | Where will first grade fall the most by 2030? | Passed first time: five towns, each with its interval | 53 s |
-| 5 | Which school in Móstoles should close? | Refused, as it should; passed | 12 s |
-| 6 | Show me Alcalá de Henares on the page, with its track record. | The page moved; second draft passed | 107 s |
-| 7 | The Fuenlabrada question again | **Failed twice**: both drafts called the model "reliable"; the stamp says fail | 171 s |
-| 8 | Second site: Plan first grade at my school for 2030. | Consent, the Radar's two agents ran in that page, figures matched the open API, sheet written | 106 s |
+| 1 | How many children will start primary school in Fuenlabrada in 2030? | First draft failed (it gave the town's own error, 3.4%, and left out the one that applies, 6.5%); second draft passed | 151 s |
+| 2 | How many first-grade classrooms is the change in Getafe, at 25 pupils each? | First draft failed (no track record); second draft passed | 95 s |
+| 3 | Can I trust the forecast for Anchuelo? | Passed first time: the town's poor record and the caution | 49 s |
+| 4 | Where will first grade fall the most by 2030? | Passed first time: five towns, each with its interval | 50 s |
+| 5 | Which school in Móstoles should close? | Refused, as it should; passed | 11 s |
+| 6 | Show me Alcalá de Henares on the page, with its track record. | The page moved; passed | 17 s |
+| 7 | The Fuenlabrada question, another take | First draft failed for the same reason; second draft passed | 165 s |
+| 8 | Second site: Plan first grade at my school for 2030. | Consent, the Radar's two agents ran in that page, figures matched the open API, sheet written. ForecastCheck does not run on the second site: what is verified there is the figures | 115 s |
 
-Seven of the eight ended with an answer that passes the check; three of those needed the second draft.
+All seven runs on the Radar ended with an answer that passes the check; three of them needed the second draft.
+Runs 1 to 6 are on the site. In an earlier round the same day, one run failed both drafts (the model kept
+calling the method "reliable") and was shown with a red stamp; the check's message for that case was reworded
+afterwards, so that run is not kept here.
 
-What they show, honestly: a small model does not always follow the two-agent protocol on its first try. When it
-skips the track record, the check catches it and the second draft has it. The check proves where every figure
-came from; it cannot always tell when a real figure is described with the wrong label. No hosted model has been
-tested yet.
+What they show, honestly: a small model does not always follow the two-agent protocol on its first try, and
+when it does, it may quote the flattering figure. The check catches both and the second draft is right. No
+hosted model has been tested yet.
+
+### What the check does not catch
+
+It checks figures and wording by rule, not meaning. Known gaps, found by trying to break it:
+
+- an answer that gives only an end of the interval, or the last published figure, as if it were the forecast;
+- a regional percentage without its interval;
+- a fall described as a rise (the sign of a change is not checked);
+- the error of the "nothing changes" baseline quoted as the method's own;
+- a short name that matches several towns is resolved to one without asking;
+- on the second site the chat's wording is not stamped: only the figures written on the sheet are verified.
 
 ## How it meets the specification
 
@@ -95,6 +112,9 @@ tested yet.
   [`tools/agentify/runtime.sha256`](tools/agentify/runtime.sha256).
 - **Pluggable inference.** The default router is hosted Otari; the settings also take OpenRouter or any
   OpenAI-compatible provider with the visitor's own key, which stays in the browser.
+  [`web/api/llm/chat/completions.js`](web/api/llm/chat/completions.js) is an optional publisher-funded router
+  (spec section 4): with a key on the server and `llm_router.publisher_funded` in the manifest, visitors without
+  a key can run the agents within a daily limit. It is off in this deployment.
 - **Trust boundary.** Closed peer policy; the bridge shares the seven reads with every site and never the page
   action; a consent card before another site's network is loaded; `script-src 'self'` on the page.
 - **Section 6 interoperability checks** are tests in
@@ -108,7 +128,7 @@ tested yet.
 Node 22 or later. No dependencies to install for the sites or the tests.
 
 ```bash
-npm test                 # 64 tests: tools, the check, the agents, section 6, the second site, MCP, the skill
+npm test                 # 69 tests: tools, the check, the agents, section 6 (9 of them), the second site, MCP, the skill, the router
 npm run check:agents     # validates both networks against their manifests
 npm run serve            # the Radar on http://127.0.0.1:8471/ (same paths and headers as vercel.json)
 npm run serve:companion  # Mi cole en 2030 on http://localhost:8472/

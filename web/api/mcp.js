@@ -24,7 +24,9 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "POST, OPTIONS");
     return res.status(405).json({ jsonrpc: "2.0", id: null, error: { code: -32000, message: "Use POST with a JSON-RPC message (MCP Streamable HTTP)." } });
   }
-  let msg = req.body;
+  let msg;
+  // Vercel parses the body when it is read, and throws on malformed JSON.
+  try { msg = req.body; } catch { return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }); }
   if (typeof msg === "string") {
     try { msg = JSON.parse(msg); } catch { return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }); }
   }

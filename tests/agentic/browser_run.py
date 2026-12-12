@@ -73,7 +73,7 @@ ANSWER = """() => {
   const lastUser = all.map(e => e.matches('.ns-msg.user')).lastIndexOf(true);
   const after = all.slice(lastUser + 1);
   const bubble = after.find(e => e.matches('.ns-msg.bot') && !e.matches('.ns-turn-status, .ns-consent'));
-  const badge = after.find(e => e.matches('.sello'));
+  const badge = after.find(e => e.matches('.sello:not(.primer-borrador)'));
   return { answer: bubble ? bubble.innerText : null, badge: badge ? badge.querySelector('summary').innerText : null, verdict: bubble ? bubble.dataset.checked || null : null };
 }"""
 

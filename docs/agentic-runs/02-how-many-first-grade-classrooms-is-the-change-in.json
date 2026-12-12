@@ -1,12 +1,12 @@
 {
- "site": "http://127.0.0.1:8471/?lang=en",
+ "site": "http://127.0.0.1:8474",
  "router": "llama.cpp server on the same laptop",
  "model": "Qwen3-8B (Q4_K_M, on a laptop)",
- "recorded": "2026-12-12T09:02:22+0100",
+ "recorded": "2026-12-12T09:33:01+0100",
  "question": "How many first-grade classrooms is the change in Getafe, at 25 pupils each?",
- "seconds": 86.2,
- "answer": "The forecast for first-grade pupils in Getafe is about 1,524 pupils (80% interval 1,424 to 1,691). The change from the last published figure (2024/25) is a decrease of about 18.1%, or -336 pupils. The radar's method has a median error of 3.7% for forecasts made two or more years ahead in Getafe. At 25 pupils per classroom, this change would mean about -13 classrooms (80% interval -17 to -7). Note that this is an equivalence, not an actual count of classrooms.",
- "check": "CHECKED BY CODE\nPASS · 2ND DRAFT\n✓ 13 of 13 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ states the error measured on closed years\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
+ "seconds": 95.1,
+ "answer": "The forecast for Getafe for the 2030/31 school year is about 1524 pupils (80% interval 1424 to 1691), which is a decrease of about -18.1% (80% interval -23.5% to -9.1%). The method's median error for large municipalities 6 years ahead is 6.5%, while Getafe's specific error is 3.7%. At 25 pupils per classroom, this change is equivalent to about -13 classrooms (80% interval -17 to -7). Note that this is an equivalence, not a count of real classrooms.",
+ "check": "CHECKED BY CODE\nPASS · 2ND DRAFT\n✓ 17 of 17 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ states the error measured on closed years\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
  "verdict": "pass",
  "page": {
   "municipality": "28079",
@@ -15,63 +15,65 @@
  },
  "trace": [
   {
-   "t": 1797062685402,
+   "t": 1797064385751,
    "kind": "agent",
    "agent": "radar_guide",
    "by": null,
    "network": "radar_guide",
-   "origin": "127.0.0.1:8471"
+   "origin": "127.0.0.1:8474"
   },
   {
-   "t": 1797062692173,
+   "t": 1797064394915,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 6769,
+   "ms": 9161,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062692183,
+   "t": 1797064394927,
    "kind": "tool",
    "by": "radar_guide",
    "tool": "website_find_forecast",
    "args": {
     "municipality": "Getafe",
+    "course": "2030/31",
     "stage": "first_grade"
    },
-   "ms": 8,
-   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#find_forecast\",\"requestId\":\"f74810d0-aca2-4817-ae84-37e1b5b16e60:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school ye",
+   "ms": 7,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#find_forecast\",\"requestId\":\"0897ae60-a368-4b1e-8c9b-6c1b7754ac42:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school ye",
    "status": "ok"
   },
   {
-   "t": 1797062692185,
+   "t": 1797064394928,
    "kind": "tool",
    "by": "radar_guide",
    "tool": "website_count_classrooms",
    "args": {
     "municipality": "Getafe",
+    "course": "2030/31",
     "pupils_per_classroom": 25
    },
    "ms": 1,
-   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#count_classrooms\",\"requestId\":\"cd39a735-38f3-4a86-a24f-8e2ed5ae4894:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school",
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#count_classrooms\",\"requestId\":\"dcd546cb-e30a-4f66-9fac-6e297820c1b4:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school",
    "status": "ok"
   },
   {
-   "t": 1797062710922,
+   "t": 1797064410606,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 18736,
+   "ms": 15676,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062710932,
+   "t": 1797064410610,
    "kind": "forecast_check",
    "verdict": "fail",
    "draft": 1,
    "figures": {
-    "found": 12,
-    "traced": 12,
+    "found": 13,
+    "traced": 13,
     "untraced": []
    },
    "problems": [
@@ -79,39 +81,39 @@
    ]
   },
   {
-   "t": 1797062710933,
+   "t": 1797064410622,
    "kind": "agent",
    "agent": "radar_guide",
    "by": null,
    "network": "radar_guide",
-   "origin": "127.0.0.1:8471"
+   "origin": "127.0.0.1:8474"
   },
   {
-   "t": 1797062716118,
+   "t": 1797064414929,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 5184,
+   "ms": 4306,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062716119,
+   "t": 1797064414930,
    "kind": "agent",
    "agent": "track_record_auditor",
    "by": "radar_guide",
    "network": "radar_guide",
-   "origin": "127.0.0.1:8471"
+   "origin": "127.0.0.1:8474"
   },
   {
-   "t": 1797062720875,
+   "t": 1797064419226,
    "kind": "model_call",
    "by": "track_record_auditor",
-   "ms": 4755,
+   "ms": 4296,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062720878,
+   "t": 1797064419228,
    "kind": "tool",
    "by": "track_record_auditor",
    "tool": "website_get_track_record",
@@ -119,46 +121,46 @@
     "municipality": "Getafe",
     "course": "2030/31"
    },
-   "ms": 2,
-   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#get_track_record\",\"requestId\":\"922d75f1-69a1-46cd-a14c-d105e9eb7f3d:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
+   "ms": 1,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#get_track_record\",\"requestId\":\"c4dd83a0-5fab-412b-98b2-ee30bea1b147:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
    "status": "ok"
   },
   {
-   "t": 1797062745840,
+   "t": 1797064454048,
    "kind": "model_call",
    "by": "track_record_auditor",
-   "ms": 24960,
+   "ms": 34818,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062745841,
+   "t": 1797064454050,
    "kind": "tool",
    "by": "radar_guide",
    "tool": "track_record_auditor",
    "args": {
     "request": "Getafe, 2030/31"
    },
-   "ms": 29721,
-   "result": "{\"cruse\":1,\"text\":\"The median error for forecasts made 6 years ahead for large municipalities was 6.5%, compared to 21.6% when assuming nothing changes. In Getafe itself, the 15 past forecasts made two or more years ahead were off by a medi",
+   "ms": 39120,
+   "result": "{\"cruse\":1,\"text\":\"The forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Getafe itself, the 15 past forecasts made two or more years ahead were off by a media",
    "status": "ok"
   },
   {
-   "t": 1797062766549,
+   "t": 1797064475744,
    "kind": "model_call",
    "by": "radar_guide",
-   "ms": 20708,
+   "ms": 21693,
    "status": "ok",
    "error": null
   },
   {
-   "t": 1797062766553,
+   "t": 1797064475748,
    "kind": "forecast_check",
    "verdict": "pass",
    "draft": 2,
    "figures": {
-    "found": 13,
-    "traced": 13,
+    "found": 17,
+    "traced": 17,
     "untraced": []
    },
    "problems": []
@@ -241,7 +243,7 @@
     }
    ],
    "warnings": [],
-   "page": "http://127.0.0.1:8471/#municipio=28065",
+   "page": "http://127.0.0.1:8474/#municipio=28065",
    "how_to_say_it": "A forecast, not a certainty. Give the pupils with both ends of the 80% interval, and say how far the method was off in past school years."
   },
   {

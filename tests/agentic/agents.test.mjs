@@ -200,8 +200,11 @@ test("an answer that fails the check goes back to the agents once, with the reas
   // The chat draws one answer bubble per visitor message.
   const bubbles = [];
   const newBubble = () => { const b = { classList: { contains: c => c === "bot" }, dataset: {}, matches: () => false, after: el => drawn.push(el) }; bubbles.push(b); return b; };
-  const el = () => ({ className: "", dataset: {}, style: {}, append() {}, setAttribute() {}, querySelector: () => ({ textContent: "" }), set innerHTML(v) {}, set textContent(v) {} });
-  globalThis.document = { documentElement: { lang: "en" }, querySelectorAll: () => [newBubble()], createElement: el };
+  const el = () => ({ className: "", dataset: {}, style: {}, classList: { add() {} }, append() {}, setAttribute() {}, querySelector: () => ({ textContent: "" }), set innerHTML(v) {}, set textContent(v) {} });
+  // While the second draft is written, the chat shows why the first one failed.
+  const firstDraftNotes = [];
+  const msgs = { querySelector: () => null, append: note => firstDraftNotes.push(note) };
+  globalThis.document = { documentElement: { lang: "en" }, querySelectorAll: () => [newBubble()], querySelector: () => msgs, createElement: el };
   const first = "Fuenlabrada is forecast to have about 1,150 first-grade pupils in 2030/31 (80% interval 1,075 to 1,277).";
   const second = `${first} In past school years, forecasts six years ahead in large municipalities were off by a median of 6.5%.`;
   const turns = [];
@@ -225,6 +228,7 @@ test("an answer that fails the check goes back to the agents once, with the reas
     assert.deepEqual(notes.map(n => [n.verdict, n.draft]), [["fail", 1], ["pass", 2]]);
     assert.equal(drawn.length, 1);
     assert.equal(bubbles.at(-1).dataset.checked, "pass");
+    assert.equal(firstDraftNotes.length, 1);
     // A second draft that still fails is shown as failed: there is no third try.
     turns.length = 0; notes.length = 0; SESSION.results.length = 0;
     const stubborn = { async runTurn(text) { turns.push(text); return { text: "Fuenlabrada will definitely have 1,200 pupils." }; } };
