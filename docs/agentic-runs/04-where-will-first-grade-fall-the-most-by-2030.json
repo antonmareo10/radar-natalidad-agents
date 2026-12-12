@@ -1,0 +1,161 @@
+{
+ "site": "http://127.0.0.1:8471/?lang=en",
+ "router": "llama.cpp server on the same laptop",
+ "model": "Qwen3-8B (Q4_K_M, on a laptop)",
+ "recorded": "2026-12-12T08:46:21+0100",
+ "question": "Where will first grade fall the most by 2030?",
+ "seconds": 53.4,
+ "answer": "The municipalities where first-grade pupils are forecast to fall the most by 2030/31 are:\n\nParacuellos de Jarama (East) - about 193 pupils (80% interval 180 to 214), a 39.4% decrease (interval -43.4% to -32.8%).\nGuadarrama (West) - about 169 pupils (80% interval 158 to 187), a 36.7% decrease (interval -40.9% to -29.8%).\nArroyomolinos (South) - about 352 pupils (80% interval 329 to 390), a 33.9% decrease (interval -38.2% to -26.6%).\nMeco (East) - about 110 pupils (80% interval 99 to 147), a 31.4% decrease (interval -38.3% to -8.6%).\nArganda del Rey (East) - about 464 pupils (80% interval 433 to 515), a 29% decrease (interval -33.6% to -21.2%).",
+ "check": "CHECKED BY CODE\nPASS\n✓ 36 of 36 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
+ "verdict": "pass",
+ "page": {
+  "municipality": "28079",
+  "stage": "first_grade",
+  "course": "2030/31"
+ },
+ "trace": [
+  {
+   "t": 1797062019917,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8471"
+  },
+  {
+   "t": 1797062023857,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 3938,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062023862,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_rank_changes",
+   "args": {
+    "direction": "falls",
+    "limit": 5
+   },
+   "ms": 2,
+   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#rank_changes\",\"requestId\":\"39088d6f-25fe-42e2-a05e-808980cee3b2:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"course\":\"2030/31\",\"compared_with\":\"2024/25\",\"ranked\":\"Municipalities with 100 or more ",
+   "status": "ok"
+  },
+  {
+   "t": 1797062068769,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 44906,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062068779,
+   "kind": "forecast_check",
+   "verdict": "pass",
+   "draft": 1,
+   "figures": {
+    "found": 36,
+    "traced": 36,
+    "untraced": []
+   },
+   "problems": []
+  }
+ ],
+ "results": [
+  {
+   "ok": true,
+   "course": "2030/31",
+   "compared_with": "2024/25",
+   "ranked": "Municipalities with 100 or more first-grade pupils in the last published school year.",
+   "direction": "falls",
+   "municipalities_in_the_ranking": 52,
+   "list": [
+    {
+     "code": "28104",
+     "name": "Paracuellos de Jarama",
+     "area": "East",
+     "last_published_pupils": 318,
+     "pupils": 193,
+     "interval_80": [
+      180,
+      214
+     ],
+     "change_percent": -39.4,
+     "change_interval_80": [
+      -43.4,
+      -32.8
+     ]
+    },
+    {
+     "code": "28068",
+     "name": "Guadarrama",
+     "area": "West",
+     "last_published_pupils": 267,
+     "pupils": 169,
+     "interval_80": [
+      158,
+      187
+     ],
+     "change_percent": -36.7,
+     "change_interval_80": [
+      -40.9,
+      -29.8
+     ]
+    },
+    {
+     "code": "28015",
+     "name": "Arroyomolinos",
+     "area": "South",
+     "last_published_pupils": 532,
+     "pupils": 352,
+     "interval_80": [
+      329,
+      390
+     ],
+     "change_percent": -33.9,
+     "change_interval_80": [
+      -38.2,
+      -26.6
+     ]
+    },
+    {
+     "code": "28083",
+     "name": "Meco",
+     "area": "East",
+     "last_published_pupils": 161,
+     "pupils": 110,
+     "interval_80": [
+      99,
+      147
+     ],
+     "change_percent": -31.4,
+     "change_interval_80": [
+      -38.3,
+      -8.6
+     ]
+    },
+    {
+     "code": "28014",
+     "name": "Arganda del Rey",
+     "area": "East",
+     "last_published_pupils": 653,
+     "pupils": 464,
+     "interval_80": [
+      433,
+      515
+     ],
+     "change_percent": -29,
+     "change_interval_80": [
+      -33.6,
+      -21.2
+     ]
+    }
+   ],
+   "track_record": "MISSING from this result: how far the method was off in past school years. If you single out one or two of these municipalities, call track_record_auditor now for the first one you name (Paracuellos de Jarama, 2030/31) and answer only after it replies.",
+   "how_to_say_it": "Forecasts, not certainties: give each change with its 80% interval."
+  }
+ ]
+}

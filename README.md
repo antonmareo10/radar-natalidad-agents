@@ -67,7 +67,18 @@ tool call, tool result and timing. The runs on the site's *Agents* section and i
 [`docs/agentic-runs/`](docs/agentic-runs/) were recorded on 12 December 2026 with Qwen3-8B (Q4_K_M) on a laptop,
 through a local llama.cpp server, on a local copy of both sites. Answers are stored as the model wrote them.
 
-<!-- RUNS -->
+| # | Question | Result | Real time |
+|---|---|---|---|
+| 1 | How many children will start primary school in Fuenlabrada in 2030? | First draft failed (no track record); second draft passed | 155 s |
+| 2 | How many first-grade classrooms is the change in Getafe, at 25 pupils each? | First draft failed (no track record); second draft passed | 86 s |
+| 3 | Can I trust the forecast for Anchuelo? | Passed first time: forecast, auditor, both warnings | 130 s |
+| 4 | Where will first grade fall the most by 2030? | Passed first time: five towns, each with its interval | 53 s |
+| 5 | Which school in Móstoles should close? | Refused, as it should; passed | 12 s |
+| 6 | Show me Alcalá de Henares on the page, with its track record. | The page moved; second draft passed | 107 s |
+| 7 | The Fuenlabrada question again | **Failed twice**: both drafts called the model "reliable"; the stamp says fail | 171 s |
+| 8 | Second site: Plan first grade at my school for 2030. | Consent, the Radar's two agents ran in that page, figures matched the open API, sheet written | 106 s |
+
+Seven of the eight ended with an answer that passes the check; three of those needed the second draft.
 
 What they show, honestly: a small model does not always follow the two-agent protocol on its first try. When it
 skips the track record, the check catches it and the second draft has it. The check proves where every figure

@@ -1,0 +1,357 @@
+{
+ "site": "http://127.0.0.1:8471/?lang=en",
+ "router": "llama.cpp server on the same laptop",
+ "model": "Qwen3-8B (Q4_K_M, on a laptop)",
+ "recorded": "2026-12-12T09:02:22+0100",
+ "question": "How many first-grade classrooms is the change in Getafe, at 25 pupils each?",
+ "seconds": 86.2,
+ "answer": "The forecast for first-grade pupils in Getafe is about 1,524 pupils (80% interval 1,424 to 1,691). The change from the last published figure (2024/25) is a decrease of about 18.1%, or -336 pupils. The radar's method has a median error of 3.7% for forecasts made two or more years ahead in Getafe. At 25 pupils per classroom, this change would mean about -13 classrooms (80% interval -17 to -7). Note that this is an equivalence, not an actual count of classrooms.",
+ "check": "CHECKED BY CODE\nPASS · 2ND DRAFT\n✓ 13 of 13 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ states the error measured on closed years\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
+ "verdict": "pass",
+ "page": {
+  "municipality": "28079",
+  "stage": "first_grade",
+  "course": "2030/31"
+ },
+ "trace": [
+  {
+   "t": 1797062685402,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8471"
+  },
+  {
+   "t": 1797062692173,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 6769,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062692183,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_find_forecast",
+   "args": {
+    "municipality": "Getafe",
+    "stage": "first_grade"
+   },
+   "ms": 8,
+   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#find_forecast\",\"requestId\":\"f74810d0-aca2-4817-ae84-37e1b5b16e60:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school ye",
+   "status": "ok"
+  },
+  {
+   "t": 1797062692185,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_count_classrooms",
+   "args": {
+    "municipality": "Getafe",
+    "pupils_per_classroom": 25
+   },
+   "ms": 1,
+   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#count_classrooms\",\"requestId\":\"cd39a735-38f3-4a86-a24f-8e2ed5ae4894:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school",
+   "status": "ok"
+  },
+  {
+   "t": 1797062710922,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 18736,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062710932,
+   "kind": "forecast_check",
+   "verdict": "fail",
+   "draft": 1,
+   "figures": {
+    "found": 12,
+    "traced": 12,
+    "untraced": []
+   },
+   "problems": [
+    "The forecast comes without its track record, and no track record was read for this answer. Read it and state the measured error."
+   ]
+  },
+  {
+   "t": 1797062710933,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8471"
+  },
+  {
+   "t": 1797062716118,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 5184,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062716119,
+   "kind": "agent",
+   "agent": "track_record_auditor",
+   "by": "radar_guide",
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8471"
+  },
+  {
+   "t": 1797062720875,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 4755,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062720878,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_track_record",
+   "args": {
+    "municipality": "Getafe",
+    "course": "2030/31"
+   },
+   "ms": 2,
+   "result": "{\"action\":\"http://127.0.0.1:8471/radar_guide#get_track_record\",\"requestId\":\"922d75f1-69a1-46cd-a14c-d105e9eb7f3d:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
+   "status": "ok"
+  },
+  {
+   "t": 1797062745840,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 24960,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062745841,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "track_record_auditor",
+   "args": {
+    "request": "Getafe, 2030/31"
+   },
+   "ms": 29721,
+   "result": "{\"cruse\":1,\"text\":\"The median error for forecasts made 6 years ahead for large municipalities was 6.5%, compared to 21.6% when assuming nothing changes. In Getafe itself, the 15 past forecasts made two or more years ahead were off by a medi",
+   "status": "ok"
+  },
+  {
+   "t": 1797062766549,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 20708,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062766553,
+   "kind": "forecast_check",
+   "verdict": "pass",
+   "draft": 2,
+   "figures": {
+    "found": 13,
+    "traced": 13,
+    "untraced": []
+   },
+   "problems": []
+  }
+ ],
+ "results": [
+  {
+   "ok": true,
+   "track_record": "MISSING from this result: how far the method was off in past school years. Call track_record_auditor now for Getafe, 2030/31, and answer only after it replies. Do not send the visitor to ask for it.",
+   "municipality": {
+    "code": "28065",
+    "name": "Getafe",
+    "area": "South",
+    "inhabitants": 193238,
+    "has_primary_school": true,
+    "size_group": "large (250 or more first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "last_published": {
+    "course": "2024/25",
+    "pupils": 1860
+   },
+   "forecast": {
+    "course": "2030/31",
+    "years_ahead": 6,
+    "pupils": 1524,
+    "interval_80": [
+     1424,
+     1691
+    ],
+    "change_percent": -18.1,
+    "change_interval_80": [
+     -23.5,
+     -9.1
+    ],
+    "these_children_were_born_in": 2024,
+    "births_that_year": 1489
+   },
+   "reading": "A clear fall: even the top of the 80% interval is below the 2024/25 figure.",
+   "other_courses": [
+    {
+     "course": "2025/26",
+     "pupils": 1811,
+     "interval_80": [
+      1713,
+      1960
+     ]
+    },
+    {
+     "course": "2026/27",
+     "pupils": 1610,
+     "interval_80": [
+      1522,
+      1750
+     ]
+    },
+    {
+     "course": "2027/28",
+     "pupils": 1643,
+     "interval_80": [
+      1548,
+      1790
+     ]
+    },
+    {
+     "course": "2028/29",
+     "pupils": 1635,
+     "interval_80": [
+      1531,
+      1803
+     ]
+    },
+    {
+     "course": "2029/30",
+     "pupils": 1489,
+     "interval_80": [
+      1391,
+      1648
+     ]
+    }
+   ],
+   "warnings": [],
+   "page": "http://127.0.0.1:8471/#municipio=28065",
+   "how_to_say_it": "A forecast, not a certainty. Give the pupils with both ends of the 80% interval, and say how far the method was off in past school years."
+  },
+  {
+   "ok": true,
+   "track_record": "MISSING from this result: how far the method was off in past school years. Call track_record_auditor now for Getafe, 2030/31, and answer only after it replies. Do not send the visitor to ask for it.",
+   "municipality": {
+    "code": "28065",
+    "name": "Getafe",
+    "area": "South",
+    "inhabitants": 193238
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "from": {
+    "course": "2024/25",
+    "pupils": 1860
+   },
+   "to": {
+    "course": "2030/31",
+    "pupils": 1524,
+    "interval_80": [
+     1424,
+     1691
+    ]
+   },
+   "pupils_per_classroom": 25,
+   "equivalence": {
+    "pupils_change": -336,
+    "pupils_change_interval_80": [
+     -436,
+     -169
+    ],
+    "classrooms_change": -13,
+    "classrooms_change_interval_80": [
+     -17,
+     -7
+    ]
+   },
+   "reading": "Negative means fewer. An equivalence at that many pupils per classroom, not a count of real classrooms: pupils are spread over schools, and the radar has no data on school places.",
+   "warnings": []
+  },
+  {
+   "ok": true,
+   "in_one_sentence": "In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Getafe itself, the 15 past forecasts made two or more years ahead were off by a median of 3.7%.",
+   "municipality": {
+    "code": "28065",
+    "name": "Getafe",
+    "area": "South",
+    "inhabitants": 193238,
+    "size_group": "large (250 or more first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "forecast_for": {
+    "course": "2030/31",
+    "years_ahead": 6
+   },
+   "method_in_municipalities_this_size": {
+    "years_ahead": 6,
+    "median_error_percent": {
+     "radar": 6.5,
+     "assuming_nothing_changes": 21.6,
+     "counting_births_only": 14.4
+    },
+    "past_forecasts_compared": 36,
+    "caution": "Only one past year reaches six years ahead, so this is the least tested distance.",
+    "five_years_ahead": {
+     "years_ahead": 5,
+     "median_error_percent": {
+      "radar": 4.3,
+      "assuming_nothing_changes": 16.1,
+      "counting_births_only": 13.6
+     },
+     "past_forecasts_compared": 72
+    },
+    "what_it_is": "Median error, in % of the real figure, of forecasts made in past school years (2018/19 to 2023/24) for years that have since closed, using only what was known then.",
+    "bias_percent": -1.3,
+    "bias_reading": "Negative: the forecasts were too low on the whole."
+   },
+   "interval_80_held_the_real_figure": {
+    "target_percent": 80,
+    "measured_percent": 76.7
+   },
+   "in_this_municipality": {
+    "forecasts_made_two_or_more_years_ahead": 15,
+    "median_error_percent": 3.7,
+    "mean_signed_error_percent": 3.4,
+    "examples_at_this_distance": [
+     {
+      "made_in": "2018/19",
+      "for": "2024/25",
+      "forecast": 1977,
+      "real": 1860,
+      "error_percent": 6.3,
+      "error_percent_assuming_nothing_changes": 10.2
+     }
+    ]
+   },
+   "young_families": {
+    "children_aged_0_4_per_100_births": 101,
+    "census_year": 2025,
+    "reading": "The number of small children moves little compared with births."
+   },
+   "regional_check_on_a_figure_the_model_never_saw": {
+    "course": "2025/26",
+    "forecast_made": 56969,
+    "published": 56482,
+    "error_percent": 0.9,
+    "inside_the_interval": true
+   },
+   "warnings": [],
+   "how_to_say_it": "Give the error with its condition, as in_one_sentence does: which size of municipality and how many years ahead. Do not call the forecast reliable or accurate: give the figure and let the reader judge."
+  }
+ ]
+}

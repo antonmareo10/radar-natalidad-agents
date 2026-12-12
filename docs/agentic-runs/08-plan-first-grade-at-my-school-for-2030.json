@@ -1,0 +1,190 @@
+{
+ "site": "http://127.0.0.1:8472/?lang=en",
+ "router": "llama.cpp server on the same laptop",
+ "model": "Qwen3-8B (Q4_K_M, on a laptop)",
+ "recorded": "2026-12-12T08:54:47+0100",
+ "question": "Plan first grade at my school for 2030.",
+ "seconds": 106.0,
+ "answer": "For the 2030/31 school year, your school is expected to have 38 first-grade pupils, with a range of 36 to 43. Based on the current share of 3.3%, this means 2 groups will be needed, with a range of 2 to 2. This forecast assumes the school maintains its current share of the town's pupils. The radar's method has historically had a median error of 3.4%. Remember, this is a forecast, not a certainty.",
+ "check": null,
+ "verdict": null,
+ "page": null,
+ "trace": [
+  {
+   "t": 1797062093588,
+   "kind": "agent",
+   "agent": "school_planner",
+   "by": null,
+   "network": "school_planner",
+   "origin": "127.0.0.1:8472"
+  },
+  {
+   "t": 1797062095506,
+   "kind": "model_call",
+   "by": "school_planner",
+   "ms": 1915,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062095511,
+   "kind": "tool",
+   "by": "school_planner",
+   "tool": "website_get_my_school",
+   "args": {},
+   "ms": 3,
+   "result": "{\"action\":\"http://127.0.0.1:8472/school_planner#get_my_school\",\"requestId\":\"247f2711-8f60-44c2-891c-5b59f55dc45f:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"town\":\"Fuenlabrada\",\"school_year\":\"2030/31\",\"pupils_per_group\":25,\"own_pupils_writ",
+   "status": "ok"
+  },
+  {
+   "t": 1797062101090,
+   "kind": "model_call",
+   "by": "school_planner",
+   "ms": 5578,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062103957,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": "school_planner",
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8474"
+  },
+  {
+   "t": 1797062112619,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 8661,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062112677,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_find_forecast",
+   "args": {
+    "municipality": "Fuenlabrada",
+    "course": "2030/31",
+    "stage": "first_grade"
+   },
+   "ms": 58,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#find_forecast\",\"requestId\":\"ae27881a-e02d-4a8c-91b2-32376cca6471:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was off in past school ye",
+   "status": "ok"
+  },
+  {
+   "t": 1797062112678,
+   "kind": "agent",
+   "agent": "track_record_auditor",
+   "by": "radar_guide",
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8474"
+  },
+  {
+   "t": 1797062116031,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 3352,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062116077,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_track_record",
+   "args": {
+    "municipality": "Fuenlabrada",
+    "course": "2030/31"
+   },
+   "ms": 45,
+   "result": "{\"action\":\"http://127.0.0.1:8474/radar_guide#get_track_record\",\"requestId\":\"23e9201c-6e73-4619-bdad-fa05ee80960b:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, forecasts made 6 years",
+   "status": "ok"
+  },
+  {
+   "t": 1797062145193,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 29115,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062145196,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "track_record_auditor",
+   "args": {
+    "request": "Fuenlabrada and 2030/31"
+   },
+   "ms": 32518,
+   "result": "{\"cruse\":1,\"text\":\"The forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Fuenlabrada itself, the 15 past forecasts made two or more years ahead were off by a ",
+   "status": "ok"
+  },
+  {
+   "t": 1797062166208,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 21010,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062166210,
+   "kind": "remote_call",
+   "peer": "127.0.0.1:8474",
+   "network": "radar_guide",
+   "status": "ok",
+   "request": null,
+   "sly_data_keys": []
+  },
+  {
+   "t": 1797062166210,
+   "kind": "tool",
+   "by": "school_planner",
+   "tool": "radar_guide",
+   "args": {
+    "request": "Forecast of first-grade pupils in Fuenlabrada in 2030/31: last published figure, forecast, 80% interval and past error."
+   },
+   "ms": 65118,
+   "result": "{\"cruse\":1,\"text\":\"The forecast for first-grade pupils in Fuenlabrada for the 2030/31 school year is about 1,150 pupils (80% interval 1,075 to 1,277). The last published figure for 2024/25 was 1,560 pupils. The method's past error for Fuenl",
+   "status": "ok"
+  },
+  {
+   "t": 1797062178786,
+   "kind": "model_call",
+   "by": "school_planner",
+   "ms": 12575,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062178817,
+   "kind": "tool",
+   "by": "school_planner",
+   "tool": "website_plan_my_school",
+   "args": {
+    "town": "Fuenlabrada",
+    "school_year": "2030/31",
+    "town_last_published_pupils": 1560,
+    "town_forecast_pupils": 1150,
+    "interval_low": 1075,
+    "interval_high": 1277
+   },
+   "ms": 30,
+   "result": "{\"action\":\"http://127.0.0.1:8472/school_planner#plan_my_school\",\"requestId\":\"743b17d9-bfef-4999-90fa-973a2d256bd6:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"town\":{\"name\":\"Fuenlabrada\",\"school_year\":\"2030/31\",\"last_published\":{\"course\":\"2",
+   "status": "ok"
+  },
+  {
+   "t": 1797062195796,
+   "kind": "model_call",
+   "by": "school_planner",
+   "ms": 16979,
+   "status": "ok",
+   "error": null
+  }
+ ],
+ "results": []
+}

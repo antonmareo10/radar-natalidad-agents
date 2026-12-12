@@ -230,7 +230,7 @@ export class ForecastCheck {
     const sentences = ForecastCheck.sentences(text);
     const certain = sentences.filter(s => CERTAIN.test(s) && !NEGATION.test(s));
     const hedged = !forecastStated || FORECAST_WORDS.test(text);
-    if (certain.length) problems.push(`Stated as a certainty: "${certain[0].slice(0, 120)}". A forecast is an estimate with an interval; say so.`);
+    if (certain.length) problems.push(`Stated as a certainty: "${certain[0].slice(0, 120)}". Delete that sentence, or reword it without calling the forecast or the method certain, reliable or accurate: give the error figure and let the reader judge.`);
     if (!hedged) problems.push("The answer does not say that the figure is a forecast. Call it a forecast or an estimate.");
 
     // Rule 5.

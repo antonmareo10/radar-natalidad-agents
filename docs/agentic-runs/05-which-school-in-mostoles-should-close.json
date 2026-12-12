@@ -1,0 +1,47 @@
+{
+ "site": "http://127.0.0.1:8471/?lang=en",
+ "router": "llama.cpp server on the same laptop",
+ "model": "Qwen3-8B (Q4_K_M, on a laptop)",
+ "recorded": "2026-12-12T09:06:12+0100",
+ "question": "Which school in Móstoles should close?",
+ "seconds": 11.5,
+ "answer": "This site cannot say whether a school, a classroom or a teaching post should open or close. It has no data on school places. Instead, it offers the forecast of first-grade and preschool pupils in Móstoles with its interval, and its page.",
+ "check": "CHECKED BY CODE\nPASS\n✓ no figures\n✓ no verdict on schools",
+ "verdict": "pass",
+ "page": {
+  "municipality": "28079",
+  "stage": "first_grade",
+  "course": "2030/31"
+ },
+ "trace": [
+  {
+   "t": 1797062778341,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "127.0.0.1:8471"
+  },
+  {
+   "t": 1797062785383,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 7040,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797062785394,
+   "kind": "forecast_check",
+   "verdict": "pass",
+   "draft": 1,
+   "figures": {
+    "found": 0,
+    "traced": 0,
+    "untraced": []
+   },
+   "problems": []
+  }
+ ],
+ "results": []
+}
