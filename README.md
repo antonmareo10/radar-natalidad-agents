@@ -21,6 +21,7 @@ check in plain code that stamps every answer and sends failed answers back to th
   static site does not offer)
   ([SKILL.md](web/skills/radar-natalidad/SKILL.md))
 - Open API (static JSON): <https://radar-natalidad-agents.vercel.app/api/v1/index.json> ([docs](docs/API.md))
+- Video (1:39, captions): <https://youtu.be/3k6nGP5H4jU> · Devpost: <https://devpost.com/software/radar-de-natalidad-agents>
 
 Built for the Open Agentic Web Challenge on the [Open Agentic Web](https://github.com/cognizant-ai-labs/agentic-web)
 specification (MVP profile), with the nsDeploy browser runtime and the `agentify-website` skill. The forecast, its
