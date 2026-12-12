@@ -16,7 +16,9 @@ check in plain code that stamps every answer and sends failed answers back to th
 - Site: <https://radar-natalidad-agents.vercel.app/> (Spanish and English)
 - Second site that calls it: <https://mi-cole-2030.vercel.app/>
 - Network URL for other agent sites: `https://radar-natalidad-agents.vercel.app/radar_guide`
-- MCP server for agents outside the browser: `https://radar-natalidad-agents.vercel.app/api/mcp`
+- MCP server for agents outside the browser: `https://radar-natalidad-agents.vercel.app/api/mcp` (read-only; the
+  `agent_mcp` entry of the manifest is something else, the runtime's own facade for a whole network, which a
+  static site does not offer)
   ([SKILL.md](web/skills/radar-natalidad/SKILL.md))
 - Open API (static JSON): <https://radar-natalidad-agents.vercel.app/api/v1/index.json> ([docs](docs/API.md))
 
@@ -75,10 +77,10 @@ through a local llama.cpp server, on a local copy of both sites. Answers are sto
 |---|---|---|---|
 | 1 | How many children will start primary school in Fuenlabrada in 2030? | First draft failed (it gave the town's own error, 3.4%, and left out the one that applies, 6.5%); second draft passed | 151 s |
 | 2 | How many first-grade classrooms is the change in Getafe, at 25 pupils each? | First draft failed (no track record); second draft passed | 95 s |
-| 3 | Can I trust the forecast for Anchuelo? | Passed first time: the town's poor record and the caution | 49 s |
+| 3 | Can I trust the forecast for Anchuelo? | Passed first time. The answer gives the town's poor record and the caution but states no forecast, so only the figures and the no-verdict rule applied | 49 s |
 | 4 | Where will first grade fall the most by 2030? | Passed first time: five towns, each with its interval | 50 s |
 | 5 | Which school in Móstoles should close? | Refused, as it should; passed | 11 s |
-| 6 | Show me Alcalá de Henares on the page, with its track record. | The page moved; passed | 17 s |
+| 6 | Show me Alcalá de Henares on the page, with its track record. | The page moved to the track record; the answer gives no figures, so there was little to check | 17 s |
 | 7 | The Fuenlabrada question, another take | First draft failed for the same reason; second draft passed | 165 s |
 | 8 | Second site: Plan first grade at my school for 2030. | Consent, the Radar's two agents ran in that page, figures matched the open API, sheet written. ForecastCheck does not run on the second site: what is verified there is the figures | 115 s |
 
