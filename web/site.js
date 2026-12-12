@@ -149,7 +149,7 @@ export class Stamp {
       p.textContent = t.untraced(report.figures.untraced.join(", "));
       body.append(p);
     }
-    if (report.second_draft) {
+    if (report.second_draft && report.second_draft.first_problems) {
       const p = document.createElement("p");
       p.textContent = `${t.second} ${report.second_draft.first_problems.join(" ")}`;
       body.append(p);
