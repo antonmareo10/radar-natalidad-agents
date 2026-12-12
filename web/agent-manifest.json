@@ -1,0 +1,89 @@
+{
+  "brand": "Radar de natalidad agents",
+  "networks": [
+    {
+      "name": "radar_guide",
+      "front_man": "radar_guide",
+      "hocon": "./radar_guide.network.json",
+      "description": "Ask how many children will start school in any municipality of the Madrid region up to 2030/31: every forecast comes with its 80% interval and with how far the method was off in past years, and code checks every answer.",
+      "tags": [
+        "agentified-website",
+        "open-data",
+        "education",
+        "demography",
+        "forecast",
+        "madrid"
+      ],
+      "sample_queries": [
+        "How many children will start primary school in Fuenlabrada in 2030?",
+        "Where in the Madrid region will first grade shrink the most by 2030?",
+        "How many first-grade classrooms is that in Getafe, at 25 pupils per classroom?",
+        "How reliable is the forecast for a small town such as Anchuelo?",
+        "¿Cuántos niños empezarán primaria en Alcalá de Henares en 2030?",
+        "Which primary schools in Móstoles should close?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may run this network; its reads are shared with them through bridge/bridge-actions.js."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "radar_guide",
+    "front_man": "radar_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3a34"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "radar_guide",
+        "front_man": "radar_guide",
+        "aliases": [
+          "radar_guide",
+          "radar"
+        ],
+        "url": "radar_guide"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_forecast",
+      "get_region_outlook",
+      "rank_changes",
+      "count_classrooms",
+      "get_track_record",
+      "get_method",
+      "check_answer",
+      "show_on_page"
+    ]
+  }
+}

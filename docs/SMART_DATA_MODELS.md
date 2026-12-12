@@ -2,7 +2,7 @@
 
 Además de la [API propia](API.md), las previsiones de 1.º de primaria se publican siguiendo un modelo de [Smart Data Models](https://smartdatamodels.org), la iniciativa de modelos de datos abiertos de FIWARE, para que cualquier plataforma NGSI-LD o de ciudad inteligente las pueda leer sin adaptar nada.
 
-- **Fichero:** [`https://radar-natalidad-madrid.vercel.app/api/v1/sdm/observaciones_1o.json`](https://radar-natalidad-madrid.vercel.app/api/v1/sdm/observaciones_1o.json)
+- **Fichero:** [`https://radar-natalidad-agents.vercel.app/api/v1/sdm/observaciones_1o.json`](https://radar-natalidad-agents.vercel.app/api/v1/sdm/observaciones_1o.json)
 - **Contenido:** una entidad por municipio con colegio y curso previsto de 1.º de primaria (136 municipios × 6 cursos, de 2025/26 a 2030/31: 816 entidades), en una lista JSON.
 - **Cómo se genera:** `python -m radar web`, a partir de los mismos datos que `municipios/{cmun}.json` ([`radar/sdm.py`](../radar/sdm.py)).
 - **Validación:** [`tests/test_sdm.py`](../tests/test_sdm.py) valida todas las entidades contra el JSON Schema oficial del modelo y comprueba que las cifras son las de la API v1.
@@ -31,7 +31,7 @@ Ejemplo (Fuenlabrada, 2030/31), en la representación keyValues:
   "id": "urn:ngsi-ld:Observation:radar-natalidad:1o:28058:2030",
   "type": "Observation",
   "identifier": "radar-natalidad-1o-28058-2030",
-  "title": "https://radar-natalidad-madrid.vercel.app/api/v1/sdm/observaciones_1o.json#28058-2030",
+  "title": "https://radar-natalidad-agents.vercel.app/api/v1/sdm/observaciones_1o.json#28058-2030",
   "name": "Alumnos de 1.º de primaria previstos en Fuenlabrada, curso 2030/31",
   "obsValue": 1150.107,
   "obsStatus": "F",
@@ -43,9 +43,9 @@ Ejemplo (Fuenlabrada, 2030/31), en la representación keyValues:
   "timePeriod": "2030",
   "dimensions": [{"key": "cmun", "value": "28058"}, {"key": "nivel", "value": "1o"}, {"key": "curso", "value": "2030/31"}, {"key": "h", "value": "6"}],
   "address": {"addressLocality": "Fuenlabrada", "addressRegion": "Comunidad de Madrid", "addressCountry": "ES"},
-  "source": "https://radar-natalidad-madrid.vercel.app/api/v1/municipios/28058.json",
+  "source": "https://radar-natalidad-agents.vercel.app/api/v1/municipios/28058.json",
   "dataProvider": "Radar de natalidad municipal",
-  "seeAlso": ["https://radar-natalidad-madrid.vercel.app/#municipio=28058", "https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/docs/SMART_DATA_MODELS.md"],
+  "seeAlso": ["https://radar-natalidad-agents.vercel.app/#municipio=28058", "https://github.com/antonmareo10/radar-natalidad-agents/blob/main/docs/SMART_DATA_MODELS.md"],
   "predictionInterval": {"lowerBound": 1074.53, "upperBound": 1276.518, "level": 0.8},
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "@context": ["https://raw.githubusercontent.com/smart-data-models/dataModel.SDMX/master/context.jsonld", {"license": "http://purl.org/dc/terms/license"}]
@@ -101,6 +101,6 @@ El test comprueba también que el esquema rechaza valores fuera de las listas de
 
 ```bash
 # previsión de Fuenlabrada para 2030/31 con su intervalo
-curl -s https://radar-natalidad-madrid.vercel.app/api/v1/sdm/observaciones_1o.json \
+curl -s https://radar-natalidad-agents.vercel.app/api/v1/sdm/observaciones_1o.json \
   | jq '.[] | select(.refArea == "28058" and .timePeriod == "2030") | {name, obsValue, predictionInterval}'
 ```

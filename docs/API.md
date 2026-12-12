@@ -2,7 +2,7 @@
 
 Las mismas cifras que enseña la web, en JSON: la previsión de alumnos de 1.º de primaria (hasta 2030/31) y de infantil de 3 a 5 años (hasta 2027/28) en cada municipio de la Comunidad de Madrid, con su intervalo del 80 % y el error medido en el backtest.
 
-- **URL base:** `https://radar-natalidad-madrid.vercel.app/api/v1/`
+- **URL base:** `https://radar-natalidad-agents.vercel.app/api/v1/`
 - **Sin claves ni registro.** Son ficheros estáticos: se pueden pedir con `curl`, desde el navegador o desde cualquier lenguaje. Se sirven con `Content-Type: application/json` y `Access-Control-Allow-Origin: *`, así que también se pueden leer desde una página de otro dominio.
 - **Licencias:** datos con CC BY 4.0 (cita: «Radar de natalidad municipal, a partir de datos abiertos de la Comunidad de Madrid (datos.comunidad.madrid)»); código con licencia MIT.
 - **Cómo se generan:** `python -m radar web` escribe `web/api/v1/` a la vez que `web/datos/radar.js` y a partir del mismo diccionario ([`radar/api.py`](../radar/api.py)), así que la API y la web no pueden dar cifras distintas. Los tests (`tests/test_api.py`) comprueban que coinciden con las tablas de [`resultados/`](../resultados/).
@@ -14,10 +14,10 @@ Las mismas cifras que enseña la web, en JSON: la previsión de alumnos de 1.º 
 
 | Ruta | Contenido |
 |---|---|
-| [`index.json`](https://radar-natalidad-madrid.vercel.app/api/v1/index.json) | Metadatos, licencias, fuentes oficiales y lista de municipios con la URL de su fichero |
-| [`region.json`](https://radar-natalidad-madrid.vercel.app/api/v1/region.json) | Totales de la Comunidad de Madrid: serie, previsión con intervalo y ranking de cambios |
-| [`municipios/{cmun}.json`](https://radar-natalidad-madrid.vercel.app/api/v1/municipios/28058.json) | Un municipio: serie observada, previsión de 1.º y de infantil con intervalos, error del backtest y avisos de fiabilidad |
-| [`sdm/observaciones_1o.json`](https://radar-natalidad-madrid.vercel.app/api/v1/sdm/observaciones_1o.json) | Las previsiones de 1.º en el estándar Smart Data Models (FIWARE): una entidad `Observation` (SDMX) por municipio y curso, con su intervalo. Ver [`SMART_DATA_MODELS.md`](SMART_DATA_MODELS.md) |
+| [`index.json`](https://radar-natalidad-agents.vercel.app/api/v1/index.json) | Metadatos, licencias, fuentes oficiales y lista de municipios con la URL de su fichero |
+| [`region.json`](https://radar-natalidad-agents.vercel.app/api/v1/region.json) | Totales de la Comunidad de Madrid: serie, previsión con intervalo y ranking de cambios |
+| [`municipios/{cmun}.json`](https://radar-natalidad-agents.vercel.app/api/v1/municipios/28058.json) | Un municipio: serie observada, previsión de 1.º y de infantil con intervalos, error del backtest y avisos de fiabilidad |
+| [`sdm/observaciones_1o.json`](https://radar-natalidad-agents.vercel.app/api/v1/sdm/observaciones_1o.json) | Las previsiones de 1.º en el estándar Smart Data Models (FIWARE): una entidad `Observation` (SDMX) por municipio y curso, con su intervalo. Ver [`SMART_DATA_MODELS.md`](SMART_DATA_MODELS.md) |
 
 `{cmun}` es el código INE del municipio, con 5 dígitos (Madrid, `28079`; Fuenlabrada, `28058`). Hay un fichero por cada uno de los 179 municipios de la región; los 43 sin colegio de primaria tienen `"tiene_colegio": false` y no llevan previsión.
 
@@ -25,27 +25,27 @@ Las mismas cifras que enseña la web, en JSON: la previsión de alumnos de 1.º 
 
 ```bash
 # metadatos y lista de municipios
-curl -s https://radar-natalidad-madrid.vercel.app/api/v1/index.json
+curl -s https://radar-natalidad-agents.vercel.app/api/v1/index.json
 
 # previsión de 1.º de primaria en Fuenlabrada para el último curso, con su intervalo
-curl -s https://radar-natalidad-madrid.vercel.app/api/v1/municipios/28058.json \
+curl -s https://radar-natalidad-agents.vercel.app/api/v1/municipios/28058.json \
   | jq '.primero_primaria.prevision[-1] | {curso, prevision, p10, p90}'
 
 # los cinco municipios donde más cae 1.º de primaria
-curl -s https://radar-natalidad-madrid.vercel.app/api/v1/region.json \
+curl -s https://radar-natalidad-agents.vercel.app/api/v1/region.json \
   | jq '.ranking_1o.municipios[:5][] | {municipio, alumnos_base, prevision, p10, p90, cambio_pct}'
 ```
 
 ```python
 import json, urllib.request
-url = "https://radar-natalidad-madrid.vercel.app/api/v1/municipios/28058.json"
+url = "https://radar-natalidad-agents.vercel.app/api/v1/municipios/28058.json"
 d = json.load(urllib.request.urlopen(url))
 for p in d["primero_primaria"]["prevision"]:
     print(p["curso"], round(p["prevision"]), f'({round(p["p10"])}-{round(p["p90"])})')
 ```
 
 ```js
-const d = await (await fetch("https://radar-natalidad-madrid.vercel.app/api/v1/region.json")).json();
+const d = await (await fetch("https://radar-natalidad-agents.vercel.app/api/v1/region.json")).json();
 console.log(d.primero_primaria.prevision.at(-1));
 ```
 

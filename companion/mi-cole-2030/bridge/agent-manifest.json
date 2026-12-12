@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "school_planner"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

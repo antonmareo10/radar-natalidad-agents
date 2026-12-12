@@ -9,6 +9,7 @@
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
   const MOV = doc.classList.contains("mov"), PIN = doc.classList.contains("mov-pin"), DEMO = doc.classList.contains("demo");
   const R = window.RADAR;
+  const T = (es, en) => (doc.lang === "en" ? en : es);  // el mismo par de textos que app.js: español e inglés
   const entre = v => (v < 0 ? 0 : v > 1 ? 1 : v);
   let lenis = null;
 
@@ -42,7 +43,7 @@
     const abrir = () => {
       abierto = true; clearTimeout(cierre);
       menu.hidden = false; void menu.offsetWidth; menu.classList.add("abierto");
-      botonMenu.setAttribute("aria-expanded", "true"); botonMenu.setAttribute("aria-label", "Cerrar el menú");
+      botonMenu.setAttribute("aria-expanded", "true"); botonMenu.setAttribute("aria-label", T("Cerrar el menú", "Close the menu"));
       doc.classList.add("menu-abierto"); barra.classList.remove("oculta");
       if (lenis) lenis.stop();
       if (enlaces[0]) enlaces[0].focus({ preventScroll: true });
@@ -50,7 +51,7 @@
     const cerrar = devolverFoco => {
       if (!abierto) return;
       abierto = false; menu.classList.remove("abierto");
-      botonMenu.setAttribute("aria-expanded", "false"); botonMenu.setAttribute("aria-label", "Abrir el menú");
+      botonMenu.setAttribute("aria-expanded", "false"); botonMenu.setAttribute("aria-label", T("Abrir el menú", "Open the menu"));
       doc.classList.remove("menu-abierto");
       if (lenis) lenis.start();
       cierre = setTimeout(() => { menu.hidden = true; }, MOV ? 620 : 0);
@@ -151,7 +152,7 @@
   function rotuloMira() {
     if (!mira) return;
     const fin = tObj > T_FIN / 2;
-    mira.textContent = pinH && !en2030 ? (FINO ? "Mueve el ratón o baja para ver 2030" : "Baja para ver 2030") : fin ? "Volver a 2024/25" : (FINO ? "Mueve o toca para ver 2030" : "Toca para ver 2030");
+    mira.textContent = pinH && !en2030 ? (FINO ? T("Mueve el ratón o baja para ver 2030", "Move the mouse or scroll down to see 2030") : T("Baja para ver 2030", "Scroll down to see 2030")) : fin ? T("Volver a 2024/25", "Back to 2024/25") : (FINO ? T("Mueve o toca para ver 2030", "Move or tap to see 2030") : T("Toca para ver 2030", "Tap to see 2030"));
     mira.setAttribute("aria-pressed", fin ? "true" : "false");
   }
   function pasoT() {
@@ -192,7 +193,7 @@
   function volarSur() {
     const fin = () => { if (surLlego) tramoMapa.classList.add("sur-fin"); };
     try {
-      const o = $(".paso-sur strong"), t = svgP && $$(".etiquetas text", svgP).find(x => x.textContent.trim().indexOf("Sur") === 0);
+      const o = $(".paso-sur strong"), t = svgP && $$(".etiquetas text", svgP).find(x => x.textContent.trim().indexOf(T("Sur", "South")) === 0);
       const dst = t && $(".e-cifra", t);
       if (!o || !dst || !o.animate) return fin();
       const a = o.getBoundingClientRect(), b = dst.getBoundingClientRect();

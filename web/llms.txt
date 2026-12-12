@@ -2,7 +2,7 @@
 
 > Previsión abierta de cuántos niños entrarán en 1.º de primaria (hasta 2030/31) e infantil de 3 a 5 años (hasta 2027/28) en cada uno de los 136 municipios con colegio de la Comunidad de Madrid, con un intervalo del 80 % y su error medido en cursos ya cerrados. Hecha solo con datos del catálogo de datos abiertos de la Comunidad de Madrid. Proyecto para DATAMAD 2026 de Antonio González Fernández (participación individual).
 
-Este fichero resume en texto plano lo mismo que enseña la web https://radar-natalidad-madrid.vercel.app y su repositorio. Todas las cifras salen de `resultados/resumen.json` y se regeneran con cada ejecución.
+Este fichero resume en texto plano lo mismo que enseña la web https://radar-natalidad-agents.vercel.app y su repositorio. Todas las cifras salen de `resultados/resumen.json` y se regeneran con cada ejecución.
 
 ## Qué es
 
@@ -52,11 +52,11 @@ Siete recursos de seis datasets de https://datos.comunidad.madrid, descargados d
 
 ## API abierta (JSON estático, sin claves ni registro)
 
-- Índice, licencias y fuentes: https://radar-natalidad-madrid.vercel.app/api/v1/index.json
-- Toda la región: https://radar-natalidad-madrid.vercel.app/api/v1/region.json
-- Un municipio por código INE: https://radar-natalidad-madrid.vercel.app/api/v1/municipios/{codigo_ine}.json (por ejemplo, Madrid: https://radar-natalidad-madrid.vercel.app/api/v1/municipios/28079.json)
-- Previsiones de 1.º en el estándar Smart Data Models (modelo SDMX `Observation`): https://radar-natalidad-madrid.vercel.app/api/v1/sdm/observaciones_1o.json
-- Documentación: https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/docs/API.md
+- Índice, licencias y fuentes: https://radar-natalidad-agents.vercel.app/api/v1/index.json
+- Toda la región: https://radar-natalidad-agents.vercel.app/api/v1/region.json
+- Un municipio por código INE: https://radar-natalidad-agents.vercel.app/api/v1/municipios/{codigo_ine}.json (por ejemplo, Madrid: https://radar-natalidad-agents.vercel.app/api/v1/municipios/28079.json)
+- Previsiones de 1.º en el estándar Smart Data Models (modelo SDMX `Observation`): https://radar-natalidad-agents.vercel.app/api/v1/sdm/observaciones_1o.json
+- Documentación: https://github.com/antonmareo10/radar-natalidad-agents/blob/main/docs/API.md
 
 ## Servidor MCP
 
@@ -67,18 +67,18 @@ Servidor MCP de solo lectura `radar-natalidad`, en la carpeta `mcp_server/` del 
 - `fiabilidad_municipio(municipio)`: cuánto ha acertado el método en ese municipio y en los de su tamaño.
 - `mayores_cambios(n, sentido)`: dónde más baja o sube 1.º de primaria.
 
-Instalación: https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/mcp_server/README.md
+Instalación: https://github.com/antonmareo10/radar-natalidad-agents/blob/main/mcp_server/README.md
 
 ## Software libre, licencias y coste
 
-- Código con licencia MIT, en Python con pandas y NumPy; la web no usa librerías externas. Repositorio: https://github.com/antonmareo10/datamad-radar-natalidad
+- Código con licencia MIT, en Python con pandas y NumPy; la web no usa librerías externas. Repositorio: https://github.com/antonmareo10/radar-natalidad-agents
 - Tablas derivadas con licencia CC BY 4.0. Datos de origen: Comunidad de Madrid (datos.comunidad.madrid), CC BY. Cita: «Radar de natalidad municipal, a partir de datos abiertos de la Comunidad de Madrid (datos.comunidad.madrid)».
 - Reproducible con una orden: `python -m radar todo` descarga los ficheros oficiales y lo recalcula todo en menos de un minuto en un portátil.
 - Coste: 0 € en datos y 0 € de infraestructura como web estática (sin servidor, base de datos ni claves).
 
 ## Enlaces
 
-- Web: https://radar-natalidad-madrid.vercel.app
-- Código: https://github.com/antonmareo10/datamad-radar-natalidad
-- API: https://radar-natalidad-madrid.vercel.app/api/v1/
-- Documentación de la API: https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/docs/API.md
+- Web: https://radar-natalidad-agents.vercel.app
+- Código: https://github.com/antonmareo10/radar-natalidad-agents
+- API: https://radar-natalidad-agents.vercel.app/api/v1/
+- Documentación de la API: https://github.com/antonmareo10/radar-natalidad-agents/blob/main/docs/API.md

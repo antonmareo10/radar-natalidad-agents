@@ -18,7 +18,7 @@ CONTEXTO_SDMX = "https://raw.githubusercontent.com/smart-data-models/dataModel.S
 CONTEXTO = [CONTEXTO_SDMX, {"license": "http://purl.org/dc/terms/license"}]
 LICENCIA = "https://creativecommons.org/licenses/by/4.0/"
 PROVEEDOR = "Radar de natalidad municipal"
-DOC = f"{REPO}/blob/master/docs/SMART_DATA_MODELS.md"
+DOC = f"{REPO}/blob/main/docs/SMART_DATA_MODELS.md"
 FICHERO_1O = "observaciones_1o.json"
 
 

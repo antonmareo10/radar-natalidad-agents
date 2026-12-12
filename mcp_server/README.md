@@ -3,7 +3,7 @@
 Servidor [MCP](https://modelcontextprotocol.io) de solo lectura para que un asistente de IA (cualquier cliente MCP) consulte el radar: cuántos alumnos entrarán en 1.º de primaria y en infantil en cada municipio de la Comunidad de Madrid, con su intervalo del 80 % y lo fiable que ha sido el método allí.
 
 - **Nombre del servidor:** `radar-natalidad`. Transporte stdio.
-- **Datos:** lee la [API abierta](../docs/API.md) publicada (`https://radar-natalidad-madrid.vercel.app/api/v1/`) o, con `--local`, los mismos JSON de `web/api/v1/` sin conexión. No escribe nada ni necesita claves.
+- **Datos:** lee la [API abierta](../docs/API.md) publicada (`https://radar-natalidad-agents.vercel.app/api/v1/`) o, con `--local`, los mismos JSON de `web/api/v1/` sin conexión. No escribe nada ni necesita claves.
 - **Respuestas:** en español; toda previsión va con su intervalo del 80 % y con los avisos de fiabilidad que enseña la ficha de la web.
 - **SDK:** el oficial de MCP para Python (`mcp`): `MCPServer` en la serie 2.x, que en la 1.x se llamaba `FastMCP`; el servidor funciona con las dos.
 
@@ -67,7 +67,7 @@ Previsión del radar (entre paréntesis, el intervalo del 80 %):
 Cómo se calcula: nacidos en el municipio seis años antes × su factor (1,016 alumnos de 1.º por cada niño nacido aquí, medido en su matrícula de infantil de 2024/25). El intervalo sale de los errores reales del backtest en municipios grandes con la misma antelación.
 Avisos de fiabilidad: ninguno.
 
-Ficha en la web: https://radar-natalidad-madrid.vercel.app/#municipio=28058
+Ficha en la web: https://radar-natalidad-agents.vercel.app/#municipio=28058
 Fuente: Radar de natalidad municipal, a partir de datos abiertos de la Comunidad de Madrid (CC BY 4.0).
 ```
 <!-- ejemplo-demo:fin -->
@@ -79,7 +79,7 @@ Con esa respuesta el asistente puede contestar, por ejemplo, que se esperan unos
 ```bash
 python mcp_server/demo.py                    # las cuatro herramientas con los JSON locales (sin internet)
 python mcp_server/demo.py --municipio Getafe
-python mcp_server/demo.py --url https://radar-natalidad-madrid.vercel.app/api/v1/
+python mcp_server/demo.py --url https://radar-natalidad-agents.vercel.app/api/v1/
 ```
 
 `demo.py` llama a las mismas funciones que el servidor ([`herramientas.py`](herramientas.py)) e imprime lo que devuelven; no necesita el SDK de MCP.

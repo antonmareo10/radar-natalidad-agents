@@ -5,7 +5,7 @@
   "tiene_colegio": true,
   "poblacion": {"anio": 2025, "habitantes": 9802},
   "base": "2024/25",
-  "ficha_web": "https://radar-natalidad-madrid.vercel.app/#municipio=28141",
+  "ficha_web": "https://radar-natalidad-agents.vercel.app/#municipio=28141",
   "nacidos": [
     {"anio": 2008, "nacidos": 163},
     {"anio": 2009, "nacidos": 162},

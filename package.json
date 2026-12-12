@@ -1,0 +1,17 @@
+{
+  "name": "radar-natalidad-agents",
+  "private": true,
+  "type": "module",
+  "description": "Radar de natalidad municipal: open school-entry forecasts for the Madrid region, with an open agentic web layer.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/agentic/*.test.mjs\"",
+    "build:agents": "node tools/agentify/scripts/build_network.mjs web/radar_guide.hocon --manifest web/agent-manifest.json && node tools/agentify/scripts/build_network.mjs companion/mi-cole-2030/school_planner.hocon --manifest companion/mi-cole-2030/agent-manifest.json",
+    "check:agents": "node tools/agentify/scripts/build_network.mjs web/radar_guide.hocon --manifest web/agent-manifest.json --check && node tools/agentify/scripts/build_network.mjs companion/mi-cole-2030/school_planner.hocon --manifest companion/mi-cole-2030/agent-manifest.json --check",
+    "serve": "node tools/agentify/scripts/serve_site.mjs web --port 8471",
+    "serve:companion": "node tools/agentify/scripts/serve_site.mjs companion/mi-cole-2030 --port 8472 --open-as localhost"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "brand": "Mi cole en 2030 assistant",
+  "networks": [
+    {
+      "name": "school_planner",
+      "front_man": "school_planner",
+      "hocon": "./school_planner.network.json",
+      "description": "Helps a school head see what the town's forecast means for their own school's first grade. For the town's forecast it asks the Radar de natalidad's agents, after you agree, and code checks the figures against the radar's open data.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "school-planning",
+        "madrid"
+      ],
+      "sample_queries": [
+        "Plan first grade at my school for 2030.",
+        "What does the town's forecast mean for my school in 2030/31?",
+        "¿Cuántos grupos de primero tendrá mi colegio en 2030?",
+        "Should I close a first-grade group?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://radar-natalidad-agents.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (Radar de natalidad), after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "school_planner",
+    "front_man": "school_planner",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2b4a8b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "school_planner",
+        "front_man": "school_planner",
+        "aliases": [
+          "school_planner"
+        ],
+        "url": "school_planner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_my_school",
+      "plan_my_school"
+    ]
+  }
+}

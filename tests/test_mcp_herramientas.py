@@ -57,7 +57,7 @@ def test_prevision_con_intervalo_en_cada_curso(radar, nivel, bloque):
         assert f"{H.ent(p['prevision'])} alumnos ({H.ent(p['p10'])}–{H.ent(p['p90'])})" in linea
         assert H.pct(p["cambio_p10"]) in linea and H.pct(p["cambio_p90"]) in linea
     assert f"con {H.ent(d['alumnos_base'])} alumnos" in txt
-    assert "radar-natalidad-madrid.vercel.app/#municipio=28058" in txt and "CC BY 4.0" in txt
+    assert "radar-natalidad-agents.vercel.app/#municipio=28058" in txt and "CC BY 4.0" in txt
 
 
 def test_cifras_de_fuenlabrada(radar):

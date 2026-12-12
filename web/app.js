@@ -9,6 +9,8 @@
     return;
   }
   const $ = (s, el = document) => el.querySelector(s);
+  // dirección pública: la de la página, o la prevista cuando se abre en local o desde un fichero
+  const SITIO = location.protocol === "https:" ? location.origin : "https://radar-natalidad-agents.vercel.app";
   const MUN = R.municipios;
   const CAP = R.capital;
   const BASE = R.base_s;
@@ -17,28 +19,34 @@
   const SVGNS = "http://www.w3.org/2000/svg";
 
   // ------------------------------------------------------------------ formato
-  const f0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
-  const f1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const f2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const f3 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  // idioma: el de <html lang>, que fija idioma.js antes de este fichero. En inglés cambian la portada, la ficha y los números
+  const EN = document.documentElement.lang === "en";
+  const T = (es, en) => (EN ? en : es);
+  const LOC = EN ? "en-GB" : "es-ES";
+  const f0 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 0, useGrouping: "always" });
+  const f1 = new Intl.NumberFormat(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const f2 = new Intl.NumberFormat(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const f3 = new Intl.NumberFormat(LOC, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   const ordinal = s => String(s).replace(/(\d)º/g, "$1.º");  // «1.º», como en las diapositivas
-  const MENOS = "−", NBSP = " ";
+  const MENOS = "−", NBSP = " ", PCT = EN ? "%" : NBSP + "%";
   const ent = v => (v == null || isNaN(v) ? "—" : f0.format(Math.round(v)).replace("-", MENOS));
   const signo = v => (v > 0.0001 ? "+" : v < -0.0001 ? MENOS : "");
-  const pct = (v, d = 0) => (v == null || isNaN(v) ? "—" : signo(v) + (d ? f1 : f0).format(Math.abs(d ? v : Math.round(v))) + NBSP + "%");
-  const pctAbs = (v, d = 0) => (v == null || isNaN(v) ? "—" : (d ? f1 : f0).format(Math.abs(d ? v : Math.round(v))) + NBSP + "%");
+  const pct = (v, d = 0) => (v == null || isNaN(v) ? "—" : signo(v) + (d ? f1 : f0).format(Math.abs(d ? v : Math.round(v))) + PCT);
+  const pctAbs = (v, d = 0) => (v == null || isNaN(v) ? "—" : (d ? f1 : f0).format(Math.abs(d ? v : Math.round(v))) + PCT);
   const curso = s => `${s}/${String(s + 1).slice(-2)}`;
+  const AREAS_EN = { Capital: "Madrid city", Norte: "North", Sur: "South", Este: "East", Oeste: "West" };
+  const area = z => (z ? T(z, AREAS_EN[z] || z) : "");
   const cursoCorto = s => `${String(s).slice(-2)}/${String(s + 1).slice(-2)}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fecha = iso => {
     if (!iso) return "—";
     const d = new Date(iso);
-    return isNaN(d) ? iso : d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+    return isNaN(d) ? iso : d.toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" });
   };
 
   const fechaCorta = iso => {
     const d = new Date(iso);
-    return isNaN(d) ? (iso || "—") : d.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
+    return isNaN(d) ? (iso || "—") : d.toLocaleDateString(LOC, { day: "numeric", month: "short", year: "numeric" });
   };
 
   function get(obj, ruta) {
@@ -98,12 +106,12 @@
     const bt = R.resumen.backtest_1o.mdape.grande;
     const menos = P.real_base - ult.prevision;
     const html = [
-      `<div class="cifra"><span class="cifra-valor">${ent(menos)} <span class="cifra-unidad">alumnos menos</span></span>
-       <span class="cifra-texto">en 1.º de primaria en ${esc(ult.curso)} que en ${esc(P.base)} (${ent(P.real_base)}), un ${pctAbs(ult.cambio_pct, 1)} menos. Intervalo del 80${NBSP}%: entre ${ent(P.real_base - ult.p90)} y ${ent(P.real_base - ult.p10)} menos.</span></div>`,
-      `<div class="cifra"><span class="cifra-valor">${pctAbs(bt[5].radar, 1)} <span class="cifra-unidad">de error mediano</span></span>
-       <span class="cifra-texto">al prever 1.º de primaria con cinco cursos de antelación en los ${R.resumen.backtest_1o.municipios_por_grupo.grande} municipios grandes, contrastado con cursos ya cerrados. Suponer que nada cambia falla un ${pctAbs(bt[5].ingenuo, 1)}.</span></div>`,
-      c ? `<div class="cifra"><span class="cifra-valor">${ent(c.previsto)} <span class="cifra-unidad">previstos</span></span>
-       <span class="cifra-texto">para ${esc(c.curso)} sin usar ese dato. La cifra ${c.provisional ? "provisional " : ""}publicada es ${ent(c.publicado)}: una diferencia del ${pct(c.error_pct, 1)}.</span></div>` : "",
+      `<div class="cifra"><span class="cifra-valor">${ent(menos)} <span class="cifra-unidad">${T("alumnos menos", "fewer pupils")}</span></span>
+       <span class="cifra-texto">${T(`en 1.º de primaria en ${esc(ult.curso)} que en ${esc(P.base)} (${ent(P.real_base)}), un ${pctAbs(ult.cambio_pct, 1)} menos. Intervalo del 80${NBSP}%: entre ${ent(P.real_base - ult.p90)} y ${ent(P.real_base - ult.p10)} menos.`, `forecast in first grade in ${esc(ult.curso)} compared with ${esc(P.base)} (${ent(P.real_base)}), ${pctAbs(ult.cambio_pct, 1)} fewer. 80% interval: between ${ent(P.real_base - ult.p90)} and ${ent(P.real_base - ult.p10)} fewer.`)}</span></div>`,
+      `<div class="cifra"><span class="cifra-valor">${pctAbs(bt[5].radar, 1)} <span class="cifra-unidad">${T("de error mediano", "median error")}</span></span>
+       <span class="cifra-texto">${T(`al prever 1.º de primaria con cinco cursos de antelación en los ${R.resumen.backtest_1o.municipios_por_grupo.grande} municipios grandes, contrastado con cursos ya cerrados. Suponer que nada cambia falla un ${pctAbs(bt[5].ingenuo, 1)}.`, `when forecasting first grade five school years ahead in the ${R.resumen.backtest_1o.municipios_por_grupo.grande} large municipalities, checked on school years that have closed. Assuming nothing changes is off by ${pctAbs(bt[5].ingenuo, 1)}.`)}</span></div>`,
+      c ? `<div class="cifra"><span class="cifra-valor">${ent(c.previsto)} <span class="cifra-unidad">${T("previstos", "forecast")}</span></span>
+       <span class="cifra-texto">${T(`para ${esc(c.curso)} sin usar ese dato. La cifra ${c.provisional ? "provisional " : ""}publicada es ${ent(c.publicado)}: una diferencia del ${pct(c.error_pct, 1)}.`, `for ${esc(c.curso)} without using that figure. The ${c.provisional ? "provisional " : ""}figure since published is ${ent(c.publicado)}: a difference of ${pct(c.error_pct, 1)}.`)}</span></div>` : "",
     ];
     document.getElementById("cifras").innerHTML = html.join("");
   })();
@@ -112,10 +120,10 @@
   const estado = { nivel: "p1", modo: "cambio", iP1: R.cursos_p1.length - 1, iPI: R.cursos_pi.length - 1, sel: CAP, orden: { col: "cambio", dir: 1 } };
 
   const GRUPO_TXT = {
-    "Madrid capital": "su intervalo usa los errores de los municipios grandes",
-    grande: "municipio grande: 250 alumnos de 1.º o más en " + curso(CY[0]),
-    mediano: "municipio mediano: de 50 a 249 alumnos de 1.º en " + curso(CY[0]),
-    pequeño: "municipio pequeño: menos de 50 alumnos de 1.º en " + curso(CY[0]),
+    "Madrid capital": T("su intervalo usa los errores de los municipios grandes", "its interval uses the large municipalities' errors"),
+    grande: T("municipio grande: 250 alumnos de 1.º o más en ", "large municipality: 250 or more first-grade pupils in ") + curso(CY[0]),
+    mediano: T("municipio mediano: de 50 a 249 alumnos de 1.º en ", "medium municipality: 50 to 249 first-grade pupils in ") + curso(CY[0]),
+    pequeño: T("municipio pequeño: menos de 50 alumnos de 1.º en ", "small municipality: fewer than 50 first-grade pupils in ") + curso(CY[0]),
   };
 
   // valor que colorea el mapa para un municipio y el estado actual
@@ -133,9 +141,10 @@
   // ------------------------------------------------------------------ escalas de color
   const DIV = { cortes: [-30, -20, -10, -3, 3, 10, 20, 30],
     colores: ["#8f2a24", "#c2453b", "#e2786b", "#f3b6ab", "#e6e4dd", "#c3dbf7", "#86b6ef", "#3987e5", "#1c5cab"],
-    etiquetas: ["−30 % o más", "−30 a −20", "−20 a −10", "−10 a −3", "±3 %", "+3 a +10", "+10 a +20", "+20 a +30", "+30 % o más"] };
+    etiquetas: T(["−30 % o más", "−30 a −20", "−20 a −10", "−10 a −3", "±3 %", "+3 a +10", "+10 a +20", "+20 a +30", "+30 % o más"],
+      ["−30% or more", "−30 to −20", "−20 to −10", "−10 to −3", "±3%", "+3 to +10", "+10 to +20", "+20 to +30", "+30% or more"]) };
   const ANCHO = { cortes: [20, 40, 80], colores: ["#e3e7ed", "#b3bdca", "#7a889b", "#455269"],
-    etiquetas: ["menos del 20 %", "20 a 40 %", "40 a 80 %", "80 % o más"] };
+    etiquetas: T(["menos del 20 %", "20 a 40 %", "40 a 80 %", "80 % o más"], ["under 20%", "20 to 40%", "40 to 80%", "80% or more"]) };
   const clase = (v, cortes) => { let i = 0; while (i < cortes.length && v >= cortes[i]) i++; return i; };
   function colorDe(m) {
     const d = dato(m);
@@ -170,11 +179,11 @@
   function textoTip(cm) {
     const m = MUN[cm];
     const d = dato(m);
-    const etapa = estado.nivel === "p1" ? "1.º de primaria" : "Infantil 3-5";
+    const etapa = estado.nivel === "p1" ? T("1.º de primaria", "First grade") : T("Infantil 3-5", "Preschool 3-5");
     const c = estado.nivel === "p1" ? R.cursos_p1[estado.iP1] : R.cursos_pi[estado.iPI];
-    if (!d) return `<strong>${esc(m.n)}</strong><span class="t-sec">${m.col ? "Sin alumnado de infantil de 2.º ciclo" : "Sin colegio de primaria"}</span>`;
+    if (!d) return `<strong>${esc(m.n)}</strong><span class="t-sec">${m.col ? T("Sin alumnado de infantil de 2.º ciclo", "No preschool pupils (ages 3 to 5)") : T("Sin colegio de primaria", "No primary school")}</span>`;
     return `<strong>${esc(m.n)}</strong>${etapa}, ${esc(c)}: ${ent(d.p)} <span class="t-sec">(${ent(d.lo)}–${ent(d.hi)})</span><br>` +
-      (estado.modo === "cambio" ? `Cambio frente a ${esc(R.base)}: ${pct(d.cambio)}<br><span class="t-sec">${d.claro === "baja" ? "Bajada clara: todo el intervalo queda por debajo" : d.claro === "sube" ? "Subida clara: todo el intervalo queda por encima" : "El intervalo incluye que no cambie"}</span>` : `Ancho del intervalo: ${pctAbs(d.ancho)} de la previsión`);
+      (estado.modo === "cambio" ? `${T("Cambio frente a", "Forecast change against")} ${esc(R.base)}: ${pct(d.cambio)}<br><span class="t-sec">${d.claro === "baja" ? T("Bajada clara: todo el intervalo queda por debajo", "Clear fall: the whole interval is below") : d.claro === "sube" ? T("Subida clara: todo el intervalo queda por encima", "Clear rise: the whole interval is above") : T("El intervalo incluye que no cambie", "The interval includes no change")}</span>` : T(`Ancho del intervalo: ${pctAbs(d.ancho)} de la previsión`, `Width of the interval: ${pctAbs(d.ancho)} of the forecast`));
   }
   let tocando = false;
   svg.addEventListener("pointerdown", e => { tocando = e.pointerType === "touch"; });
@@ -213,19 +222,20 @@
     // leyenda
     const esc_ = estado.modo === "cambio" ? DIV : ANCHO;
     const c = estado.nivel === "p1" ? R.cursos_p1[estado.iP1] : R.cursos_pi[estado.iPI];
-    const etapa = estado.nivel === "p1" ? "1.º de primaria" : "infantil de 3 a 5 años";
+    const etapa = estado.nivel === "p1" ? T("1.º de primaria", "first grade") : T("infantil de 3 a 5 años", "preschool (ages 3 to 5)");
     const titulo = estado.modo === "cambio"
-      ? `Cambio previsto en ${etapa}, ${c} frente a ${R.base}`
-      : `Ancho del intervalo del 80 % en ${etapa}, ${c}, en % de la previsión (más oscuro, más incierto)`;
+      ? T(`Cambio previsto en ${etapa}, ${c} frente a ${R.base}`, `Forecast change in ${etapa}, ${c} against ${R.base}`)
+      : T(`Ancho del intervalo del 80 % en ${etapa}, ${c}, en % de la previsión (más oscuro, más incierto)`, `Width of the 80% interval in ${etapa}, ${c}, as a % of the forecast (darker, more uncertain)`);
     document.getElementById("leyenda").innerHTML = `<span class="ley-titulo">${esc(titulo)}</span>` +
       esc_.colores.map((col, i) => `<span class="ley-item"><span class="sw" style="background:${col}"></span>${esc(esc_.etiquetas[i])}</span>`).join("") +
-      `<span class="ley-item"><span class="sw rayado"></span>${estado.nivel === "p1" ? "sin colegio de primaria" : "sin infantil de 2.º ciclo"}</span>` +
-      (estado.modo === "cambio" ? `<span class="ley-item"><span class="sw" style="background:${DIV.colores[1]};opacity:.42"></span>color atenuado: el intervalo del 80 % incluye que no cambie</span>` : "");
+      `<span class="ley-item"><span class="sw rayado"></span>${estado.nivel === "p1" ? T("sin colegio de primaria", "no primary school") : T("sin infantil de 2.º ciclo", "no preschool (ages 3 to 5)")}</span>` +
+      (estado.modo === "cambio" ? `<span class="ley-item"><span class="sw" style="background:${DIV.colores[1]};opacity:.42"></span>${T("color atenuado: el intervalo del 80 % incluye que no cambie", "faded colour: the 80% interval includes no change")}</span>` : "");
     const sinCol = Object.values(MUN).filter(m => !dato(m)).length;
     document.getElementById("nota-mapa").textContent = estado.modo === "cambio"
-      ? `Color lleno: el cambio es claro, porque todo el intervalo del 80 % queda a un lado del curso ${R.base}. Atenuado: el intervalo incluye que no cambie; «Incertidumbre» enseña su ancho. ${sinCol} municipios no tienen ${estado.nivel === "p1" ? "colegio de primaria" : "alumnado de infantil de 2.º ciclo"}; sus niños se escolarizan en los vecinos.`
-      : "El intervalo sale de los errores reales del pasado en municipios de tamaño parecido y con la misma antelación.";
-    $("#mapa-desc").textContent = titulo + ". La misma información está en la tabla de municipios, debajo del mapa.";
+      ? T(`Color lleno: el cambio es claro, porque todo el intervalo del 80 % queda a un lado del curso ${R.base}. Atenuado: el intervalo incluye que no cambie; «Incertidumbre» enseña su ancho. ${sinCol} municipios no tienen ${estado.nivel === "p1" ? "colegio de primaria" : "alumnado de infantil de 2.º ciclo"}; sus niños se escolarizan en los vecinos.`,
+        `Full colour: the change is clear, because the whole 80% interval is on one side of school year ${R.base}. Faded: the interval includes no change; “Uncertainty” shows its width. ${sinCol} municipalities have no ${estado.nivel === "p1" ? "primary school" : "preschool pupils (ages 3 to 5)"}; their children go to school in neighbouring ones.`)
+      : T("El intervalo sale de los errores reales del pasado en municipios de tamaño parecido y con la misma antelación.", "The interval comes from the method's actual past errors in municipalities of a similar size, the same number of school years ahead.");
+    $("#mapa-desc").textContent = titulo + T(". La misma información está en la tabla de municipios, debajo del mapa.", ". The same information is in the table of municipalities, below the map.");
     resumenMapa(c, etapa);
   }
 
@@ -236,12 +246,16 @@
     const el = document.getElementById("resumen-mapa");
     if (!el) return;
     el.innerHTML = estado.modo === "cambio"
-      ? `${esc(etapa[0].toUpperCase() + etapa.slice(1))} en ${esc(c)}: baja en <strong class="baja">${cuenta(d => d.cambio < 0)} de ${n}</strong> municipios ${donde}. ` +
-        `La bajada es clara en <strong class="baja">${cuenta(d => d.claro === "baja")}</strong>, porque incluso el extremo alto del intervalo del 80 % queda por debajo de ${esc(R.base)}; la subida es clara en <strong>${cuenta(d => d.claro === "sube")}</strong>.`
-      : `Intervalo del 80 % en ${esc(c)}: mide menos del 20 % de la previsión en <strong>${cuenta(d => d.ancho < 20)}</strong> de los ${n} municipios ${donde} y el 80 % o más en <strong>${cuenta(d => d.ancho >= 80)}</strong>. Cuanto más oscuro, más incierto.`;
+      ? T(`${esc(etapa[0].toUpperCase() + etapa.slice(1))} en ${esc(c)}: baja en <strong class="baja">${cuenta(d => d.cambio < 0)} de ${n}</strong> municipios ${donde}. ` +
+        `La bajada es clara en <strong class="baja">${cuenta(d => d.claro === "baja")}</strong>, porque incluso el extremo alto del intervalo del 80 % queda por debajo de ${esc(R.base)}; la subida es clara en <strong>${cuenta(d => d.claro === "sube")}</strong>.`,
+        `${estado.nivel === "p1" ? "First grade" : "Preschool (3 to 5)"} in ${esc(c)}: the forecast falls in <strong class="baja">${cuenta(d => d.cambio < 0)} of ${n}</strong> municipalities ${estado.nivel === "p1" ? "with a primary school" : "with preschool pupils"}. ` +
+        `The fall is clear in <strong class="baja">${cuenta(d => d.claro === "baja")}</strong>, where even the top of the 80% interval is below ${esc(R.base)}; the rise is clear in <strong>${cuenta(d => d.claro === "sube")}</strong>.`)
+      : T(`Intervalo del 80 % en ${esc(c)}: mide menos del 20 % de la previsión en <strong>${cuenta(d => d.ancho < 20)}</strong> de los ${n} municipios ${donde} y el 80 % o más en <strong>${cuenta(d => d.ancho >= 80)}</strong>. Cuanto más oscuro, más incierto.`,
+        `80% interval in ${esc(c)}: it is narrower than 20% of the forecast in <strong>${cuenta(d => d.ancho < 20)}</strong> of the ${n} municipalities ${estado.nivel === "p1" ? "with a primary school" : "with preschool pupils"}, and 80% or wider in <strong>${cuenta(d => d.ancho >= 80)}</strong>. The darker, the more uncertain.`);
   }
 
   // ------------------------------------------------------------------ controles
+  { const f = document.getElementById("controles"); if (f) f.addEventListener("submit", e => e.preventDefault()); }  // antes iba en el HTML; fuera por la política de contenido
   const selCurso = document.getElementById("sel-curso");
   const selMuni = document.getElementById("sel-muni");
   function opcionesCurso() {
@@ -250,7 +264,7 @@
     selCurso.innerHTML = lista.map((c, k) => `<option value="${k}"${k === i ? " selected" : ""}>${c}</option>`).join("");
   }
   const ordenNombres = Object.keys(MUN).sort((a, b) => MUN[a].n.localeCompare(MUN[b].n, "es"));
-  selMuni.innerHTML = ordenNombres.map(cm => `<option value="${cm}">${esc(MUN[cm].n)}${MUN[cm].col ? "" : " (sin colegio)"}</option>`).join("");
+  selMuni.innerHTML = ordenNombres.map(cm => `<option value="${cm}">${esc(MUN[cm].n)}${MUN[cm].col ? "" : T(" (sin colegio)", " (no primary school)")}</option>`).join("");
   document.querySelectorAll('input[name="nivel"]').forEach(r => r.addEventListener("change", e => {
     estado.nivel = e.target.value; opcionesCurso(); actualizar();
   }));
@@ -269,7 +283,7 @@
     pintarMapa();
     ficha();
     reutiliza();
-    if (anunciar) document.getElementById("anuncio").textContent = "Ficha de " + MUN[cm].n + " actualizada.";
+    if (anunciar) document.getElementById("anuncio").textContent = T("Ficha de " + MUN[cm].n + " actualizada.", "Card for " + MUN[cm].n + " updated.");
   }
 
   let tiempoSync = null;  // el control de tiempo del mapa sigue a los selectores
@@ -320,8 +334,8 @@
       if (cfg.hoy != null) {
         const xh = sx(cfg.hoy + 0.5);
         s += cfg.directo
-          ? `<line class="hoy" x1="${xh}" x2="${xh}" y1="${mg.t - 12}" y2="${sy(0)}"/><text class="hoy-txt hoy-fuerte" x="${xh - 5}" y="${mg.t - 14}" text-anchor="end">hoy</text><text class="hoy-txt" x="${xh + 5}" y="${mg.t - 14}">previsión →</text>`
-          : `<line class="hoy" x1="${xh}" x2="${xh}" y1="${mg.t}" y2="${sy(0)}"/><text class="hoy-txt" x="${xh + 5}" y="${mg.t + 10}">previsión</text>`;
+          ? `<line class="hoy" x1="${xh}" x2="${xh}" y1="${mg.t - 12}" y2="${sy(0)}"/><text class="hoy-txt hoy-fuerte" x="${xh - 5}" y="${mg.t - 14}" text-anchor="end">${T("hoy", "today")}</text><text class="hoy-txt" x="${xh + 5}" y="${mg.t - 14}">${T("previsión", "forecast")} →</text>`
+          : `<line class="hoy" x1="${xh}" x2="${xh}" y1="${mg.t}" y2="${sy(0)}"/><text class="hoy-txt" x="${xh + 5}" y="${mg.t + 10}">${T("previsión", "forecast")}</text>`;
       }
       if (cfg.banda && cfg.banda.pts.length) {
         const b = cfg.banda.pts.filter(p => p[1] != null);
@@ -354,7 +368,8 @@
       s += "</svg>";
       const ley = cfg.series.filter(x => x.nombre).map(se => `<span><i class="${se.disc ? "disc" : ""}" style="border-color:${se.color}"></i>${esc(se.nombre)}</span>`).join("") +
         (cfg.banda ? `<span><i class="banda" style="background:${cfg.banda.color}"></i>${esc(cfg.banda.nombre)}</span>` : "");
-      el.innerHTML = (cfg.directo ? `<p class="leyenda-fan"><span class="k-azul">Alumnos de 1.º</span>, reales y previstos, con la <span class="k-banda">banda del 80${NBSP}%</span> medida con errores de cursos ya cerrados; <span class="k-gris">en gris, los nacidos seis años antes</span>.</p>` : `<div class="leyenda-graf">${ley}</div>`) + `${s}<div class="tooltip" hidden></div>`;
+      el.innerHTML = (cfg.directo ? T(`<p class="leyenda-fan"><span class="k-azul">Alumnos de 1.º</span>, reales y previstos, con la <span class="k-banda">banda del 80${NBSP}%</span> medida con errores de cursos ya cerrados; <span class="k-gris">en gris, los nacidos seis años antes</span>.</p>`,
+        `<p class="leyenda-fan"><span class="k-azul">First-grade pupils</span>, actual and forecast, with the <span class="k-banda">80% band</span> measured with the errors of school years that have closed; <span class="k-gris">in grey, births six years earlier</span>.</p>`) : `<div class="leyenda-graf">${ley}</div>`) + `${s}<div class="tooltip" hidden></div>`;
       const svgEl = el.querySelector("svg"), cruz = el.querySelector(".cruz"), tt = el.querySelector(".tooltip"), capaH = el.querySelector(".capa-hover");
       const mover = e => {
         const r = svgEl.getBoundingClientRect();
@@ -362,9 +377,9 @@
         const x = Math.max(xs[0], Math.min(xs[1], Math.round(xs[0] + (px - mg.l) / (W - mg.l - mg.r) * (xs[1] - xs[0]))));
         cruz.setAttribute("x1", sx(x)); cruz.setAttribute("x2", sx(x)); cruz.setAttribute("visibility", "visible");
         let filas = cfg.series.map(se => { const p = se.pts.find(q => q[0] === x && q[1] != null); return p ? `${esc(se.nombreTip || se.nombre)}: ${ent(p[1])}${se.huecos && se.huecos.includes(x) ? " (provisional)" : ""}` : null; }).filter(Boolean);
-        if (cfg.banda) { const p = cfg.banda.pts.find(q => q[0] === x && q[1] != null); if (p) filas.push(`Intervalo del 80 %: ${ent(p[1])}–${ent(p[2])}`); }
+        if (cfg.banda) { const p = cfg.banda.pts.find(q => q[0] === x && q[1] != null); if (p) filas.push(`${T("Intervalo del 80 %", "80% interval")}: ${ent(p[1])}–${ent(p[2])}`); }
         if (!filas.length) { tt.hidden = true; return; }
-        tt.innerHTML = `<strong>Curso ${curso(x)}</strong>${filas.join("<br>")}`;
+        tt.innerHTML = `<strong>${T("Curso", "School year")} ${curso(x)}</strong>${filas.join("<br>")}`;
         tt.hidden = false;
         const top = svgEl.offsetTop;
         let left = sx(x) + 12;
@@ -398,25 +413,25 @@
     const caja = document.getElementById("simula");
     if (!caja) return;
     const p = m.p1[m.p1.length - 1], base = m.y1[m.y1.length - 1], ult = R.cursos_p1[R.cursos_p1.length - 1];
-    caja.innerHTML = `<h4 id="simula-t">¿Y si llegan más (o menos) familias con niños?</h4>
-      <p class="simula-aviso"><strong>Simulación, no es la previsión:</strong> qué pasaría si cambiara la llegada o salida de familias con niños. La previsión y su intervalo no cambian.</p>
-      <div class="simula-mando"><label for="simula-rango">Factor del municipio</label>
+    caja.innerHTML = `<h4 id="simula-t">${T("¿Y si llegan más (o menos) familias con niños?", "What if more (or fewer) families with children arrive?")}</h4>
+      <p class="simula-aviso">${T("<strong>Simulación, no es la previsión:</strong> qué pasaría si cambiara la llegada o salida de familias con niños. La previsión y su intervalo no cambian.", "<strong>A simulation, not the forecast:</strong> what would happen if the arrival or departure of families with children changed. The forecast and its interval do not change.")}</p>
+      <div class="simula-mando"><label for="simula-rango">${T("Factor del municipio", "The municipality's factor")}</label>
         <input type="range" id="simula-rango" min="-20" max="20" step="5" value="${SI}" list="simula-marcas">
         <datalist id="simula-marcas"><option value="-20"></option><option value="-10"></option><option value="0"></option><option value="10"></option><option value="20"></option></datalist>
         <output for="simula-rango" id="simula-valor"></output></div>
       <div class="simula-cuerpo">
         <figure class="simula-fig"><svg class="simula-sillas" id="simula-sillas" viewBox="-6 -4 284 294" role="img" aria-labelledby="simula-sillas-t"></svg>
-          <figcaption><span class="simula-ley-vacia">silla vacía</span><span class="simula-ley-nueva">silla nueva</span><span class="simula-ley-cambia">cambia respecto a la previsión</span></figcaption></figure>
+          <figcaption><span class="simula-ley-vacia">${T("silla vacía", "empty chair")}</span><span class="simula-ley-nueva">${T("silla nueva", "new chair")}</span><span class="simula-ley-cambia">${T("cambia respecto a la previsión", "differs from the forecast")}</span></figcaption></figure>
         <p class="simula-res" id="simula-res" aria-live="polite"></p>
       </div>`;
     const rango = document.getElementById("simula-rango"), valor = document.getElementById("simula-valor");
     const res = document.getElementById("simula-res"), sv = document.getElementById("simula-sillas");
     const sillasDe = c => { const n = Math.min(Math.round(20 * Math.abs(c) / 100), c < 0 ? 20 : 10); return c < 0 ? -n : n; };  // negativo: vacías; positivo: nuevas
-    const clase = k => (k < 0 ? `${-k} de 20 sillas vacías` : k > 0 ? `${k} ${k === 1 ? "silla nueva" : "sillas nuevas"} por cada 20` : "las 20 sillas ocupadas");
+    const clase = k => (k < 0 ? T(`${-k} de 20 sillas vacías`, `${-k} of 20 chairs empty`) : k > 0 ? T(`${k} ${k === 1 ? "silla nueva" : "sillas nuevas"} por cada 20`, `${k} new ${k === 1 ? "chair" : "chairs"} for every 20`) : T("las 20 sillas ocupadas", "all 20 chairs taken"));
     const silla = (x, y, cls, cambia) => `<g class="silla${cls ? " " + cls : ""}" transform="translate(${x} ${y})">${cambia ? '<rect class="anillo" x="-4" y="-2" width="48" height="62" rx="8"/>' : ""}<g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g>${cls === "vacia" ? '<circle class="hueco" cx="20" cy="11" r="8"/>' : ""}<rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>`;
     function pintar() {
       const k = 1 + SI / 100, ps = p[0] * k, cF = (p[0] / base - 1) * 100, cS = (ps / base - 1) * 100;
-      const dif = Math.round(ps) - Math.round(p[0]), cual = dif > 0 ? "más" : "menos";
+      const dif = Math.round(ps) - Math.round(p[0]), cual = dif > 0 ? T("más", "more") : T("menos", "fewer");
       const kF = sillasDe(cF), kS = sillasDe(cS);
       const vF = new Set(ORDEN_SI.slice(0, Math.max(0, -kF))), vS = new Set(ORDEN_SI.slice(0, Math.max(0, -kS)));
       const nF = Math.max(0, kF), nS = Math.max(0, kS), total = 20 + Math.max(nF, nS), filas = Math.ceil(total / 5);
@@ -427,15 +442,18 @@
         else { const j = i - 20; h += silla(x, y, j < nS ? "nueva" : "fantasma", (j < nS) !== (j < nF)); }
       }
       const e = filas > 4 ? 280 / (72 * filas - 8) : 1;
-      sv.innerHTML = `<title id="simula-sillas-t">Clase simulada de 1.º de primaria en ${esc(m.n)} en ${esc(ult)}: ${clase(kS)}; con la previsión, ${clase(kF)}.</title>` +
+      sv.innerHTML = `<title id="simula-sillas-t">${T(`Clase simulada de 1.º de primaria en ${esc(m.n)} en ${esc(ult)}: ${clase(kS)}; con la previsión, ${clase(kF)}.`, `Simulated first-grade classroom in ${esc(m.n)} in ${esc(ult)}: ${clase(kS)}; with the forecast, ${clase(kF)}.`)}</title>` +
         (e < 1 ? `<g transform="translate(${((272 - 272 * e) / 2).toFixed(1)} 0) scale(${e.toFixed(4)})">${h}</g>` : h);
-      valor.textContent = SI === 0 ? "0" + NBSP + "%: la previsión" : pct(SI);
-      rango.setAttribute("aria-valuetext", SI === 0 ? "0 %, la previsión" : pct(SI) + " sobre el factor medido");
+      valor.textContent = SI === 0 ? T("0" + NBSP + "%: la previsión", "0%: the forecast") : pct(SI);
+      rango.setAttribute("aria-valuetext", SI === 0 ? T("0 %, la previsión", "0%, the forecast") : pct(SI) + T(" sobre el factor medido", " on the measured factor"));
       const a = Math.abs(dif) / 20;
-      const aulas = a < 0.5 ? "" : a < 1.5 ? ` · un aula ${cual}` : ` · unas ${ent(a >= 50 ? Math.round(a / 10) * 10 : Math.round(a))} aulas ${cual}`;
+      const nAulas = ent(a >= 50 ? Math.round(a / 10) * 10 : Math.round(a));
+      const aulas = a < 0.5 ? "" : a < 1.5 ? T(` · un aula ${cual}`, ` · about one classroom ${cual}`) : T(` · unas ${nAulas} aulas ${cual}`, ` · about ${nAulas} classrooms ${cual}`);
       res.innerHTML = SI === 0
-        ? `Con el factor medido (${f3.format(m.f)}): <strong>${ent(p[0])}</strong> alumnos de 1.º en ${esc(ult)}, que es la previsión (${pct(cF)} frente a ${esc(R.base)}). En la clase: ${clase(kF)}. Mueve el control para simular.`
-        : `Si el factor fuera ${f3.format(m.f * k)} (${pct(SI)}): unos <strong>${ent(ps)}</strong> alumnos de 1.º en ${esc(ult)}, <strong>${ent(Math.abs(dif))} ${cual}</strong> que la previsión (${ent(p[0])})${aulas}. Frente a ${esc(R.base)} (${ent(base)}): ${pct(cS)}; la previsión es ${pct(cF)}, entre ${ent(p[1])} y ${ent(p[2])} alumnos. En la clase: ${clase(kS)}; con la previsión, ${clase(kF)}.`;
+        ? T(`Con el factor medido (${f3.format(m.f)}): <strong>${ent(p[0])}</strong> alumnos de 1.º en ${esc(ult)}, que es la previsión (${pct(cF)} frente a ${esc(R.base)}). En la clase: ${clase(kF)}. Mueve el control para simular.`,
+          `With the measured factor (${f3.format(m.f)}): <strong>${ent(p[0])}</strong> first-grade pupils in ${esc(ult)}, which is the forecast (${pct(cF)} against ${esc(R.base)}). In the classroom: ${clase(kF)}. Move the slider to simulate.`)
+        : T(`Si el factor fuera ${f3.format(m.f * k)} (${pct(SI)}): unos <strong>${ent(ps)}</strong> alumnos de 1.º en ${esc(ult)}, <strong>${ent(Math.abs(dif))} ${cual}</strong> que la previsión (${ent(p[0])})${aulas}. Frente a ${esc(R.base)} (${ent(base)}): ${pct(cS)}; la previsión es ${pct(cF)}, entre ${ent(p[1])} y ${ent(p[2])} alumnos. En la clase: ${clase(kS)}; con la previsión, ${clase(kF)}.`,
+          `If the factor were ${f3.format(m.f * k)} (${pct(SI)}): about <strong>${ent(ps)}</strong> first-grade pupils in ${esc(ult)}, <strong>${ent(Math.abs(dif))} ${cual}</strong> than the forecast (${ent(p[0])})${aulas}. Against ${esc(R.base)} (${ent(base)}): ${pct(cS)}; the forecast is ${pct(cF)}, 80% interval ${ent(p[1])} to ${ent(p[2])} pupils. In the classroom: ${clase(kS)}; with the forecast, ${clase(kF)}.`);
       caja.dataset.sim = String(Math.round(ps)); caja.dataset.prev = String(Math.round(p[0]));
       caja.classList.toggle("simulando", SI !== 0);
     }
@@ -460,39 +478,40 @@
     const cm = estado.sel, m = MUN[cm];
     const el = document.getElementById("ficha");
     const partes = [];
-    const meta = [m.z ? (m.z === "Capital" ? "Área Capital" : "Área " + m.z) : null, m.pob ? `${ent(m.pob)} habitantes (${R.anio_pob})` : null,
+    const AREA_EN = { Capital: "Madrid city", Norte: "North area", Sur: "South area", Este: "East area", Oeste: "West area" };
+    const meta = [m.z ? T(m.z === "Capital" ? "Área Capital" : "Área " + m.z, AREA_EN[m.z] || m.z) : null, m.pob ? `${ent(m.pob)} ${T("habitantes", "inhabitants")} (${R.anio_pob})` : null,
       m.g ? GRUPO_TXT[m.g] : null].filter(Boolean).join(" · ");
     partes.push(`<h3 id="ficha-titulo">${esc(m.n)}</h3><p class="meta">${esc(meta)}</p>`);
     if (!m.col) {
       const n = m.nac[m.nac.length - 1];
-      partes.push(`<div class="aviso"><p>No tiene colegio de primaria: sus niños se escolarizan en municipios vecinos y cuentan en las previsiones de esos municipios. En ${ultNac} nacieron aquí ${ent(n)} niños.</p></div>`);
-      partes.push(`<h4>Nacimientos por año</h4><div class="grafico" id="g-nac"></div>`);
+      partes.push(`<div class="aviso"><p>${T(`No tiene colegio de primaria: sus niños se escolarizan en municipios vecinos y cuentan en las previsiones de esos municipios. En ${ultNac} nacieron aquí ${ent(n)} niños.`, `It has no primary school: its children go to school in neighbouring municipalities and count in those forecasts. ${ent(n)} children were born here in ${ultNac}.`)}</p></div>`);
+      partes.push(`<h4>${T("Nacimientos por año", "Births by year")}</h4><div class="grafico" id="g-nac"></div>`);
       el.innerHTML = partes.join("");
       grafico(document.getElementById("g-nac"), {
-        x0: NAC0 + 6, x1: ultNac + 6, aria: `Nacidos en ${m.n} por año, desplazados al curso en que entrarían en 1.º de primaria`,
-        series: [{ nombre: "Nacidos seis años antes (curso en que entrarían en 1.º)", nombreTip: "Nacidos seis años antes", color: "#6f6c64", marc: true, fino: true, pts: m.nac.map((v, k) => [NAC0 + k + 6, v]) }],
+        x0: NAC0 + 6, x1: ultNac + 6, aria: T(`Nacidos en ${m.n} por año, desplazados al curso en que entrarían en 1.º de primaria`, `Births in ${m.n} by year, moved to the school year in which they would start first grade`),
+        series: [{ nombre: T("Nacidos seis años antes (curso en que entrarían en 1.º)", "Births six years earlier (the school year in which they would start first grade)"), nombreTip: T("Nacidos seis años antes", "Births six years earlier"), color: "#6f6c64", marc: true, fino: true, pts: m.nac.map((v, k) => [NAC0 + k + 6, v]) }],
       });
       return;
     }
     const d1 = dato(m, "p1"), di = dato(m, "pi");
     const kpi = (etq, d, base, cursoTxt) => d ? `<div class="kpi"><span class="kpi-etq">${esc(etq)} · ${esc(cursoTxt)}</span><span class="kpi-valor">${ent(d.p)}</span>
-      <span class="kpi-rango">entre ${ent(d.lo)} y ${ent(d.hi)} (intervalo del 80${NBSP}%)</span>
-      <span class="kpi-cambio ${d.cambio < -0.5 ? "baja" : d.cambio > 0.5 ? "sube" : ""}">${pct(d.cambio)} frente a ${esc(R.base)} (${ent(base)})</span></div>` : "";
-    partes.push(`<div class="kpis">${kpi("1.º de primaria", d1, d1 && d1.base, R.cursos_p1[estado.iP1])}${kpi("Infantil de 3 a 5 años", di, di && di.base, R.cursos_pi[estado.iPI])}</div>`);
+      <span class="kpi-rango">${T(`entre ${ent(d.lo)} y ${ent(d.hi)} (intervalo del 80${NBSP}%)`, `forecast; 80% interval ${ent(d.lo)} to ${ent(d.hi)}`)}</span>
+      <span class="kpi-cambio ${d.cambio < -0.5 ? "baja" : d.cambio > 0.5 ? "sube" : ""}">${pct(d.cambio)} ${T("frente a", "against")} ${esc(R.base)} (${ent(base)})</span></div>` : "";
+    partes.push(`<div class="kpis">${kpi(T("1.º de primaria", "First grade of primary"), d1, d1 && d1.base, R.cursos_p1[estado.iP1])}${kpi(T("Infantil de 3 a 5 años", "Preschool, ages 3 to 5"), di, di && di.base, R.cursos_pi[estado.iPI])}</div>`);
     if (m.g === "pequeño") {
       const md = R.resumen.backtest_1o.mdape["pequeño"];
-      partes.push(`<div class="aviso"><p>Municipio pequeño: con tan pocos alumnos, dos o tres familias cambian mucho el porcentaje. En este grupo el error mediano del método va del ${pctAbs(md[1].radar, 1)} al ${pctAbs(md[6].radar, 1)}, y por eso el intervalo es ancho. Conviene leerlo junto a los municipios de su zona.</p></div>`);
+      partes.push(`<div class="aviso"><p>${T(`Municipio pequeño: con tan pocos alumnos, dos o tres familias cambian mucho el porcentaje. En este grupo el error mediano del método va del ${pctAbs(md[1].radar, 1)} al ${pctAbs(md[6].radar, 1)}, y por eso el intervalo es ancho. Conviene leerlo junto a los municipios de su zona.`, `Small municipality: with so few pupils, two or three families change the percentage a lot. In this size group the method's median error goes from ${pctAbs(md[1].radar, 1)} to ${pctAbs(md[6].radar, 1)}, which is why the interval is wide. Read it together with the municipalities around it.`)}</p></div>`);
     }
     const propios = (m.bt || []).filter(r => r[1] >= 2 && r[2] > 0 && r[3] != null).map(r => (r[3] / r[2] - 1) * 100);
     if (propios.length >= 3) {
       const abs = propios.map(Math.abs).sort((a, b) => a - b), med = abs.length % 2 ? abs[(abs.length - 1) / 2] : (abs[abs.length / 2 - 1] + abs[abs.length / 2]) / 2;
       const media = propios.reduce((a, b) => a + b, 0) / propios.length;
-      if (med > 15) partes.push(`<div class="aviso"><p>Aquí el radar ha fallado bastante en el pasado: error mediano del ${pctAbs(med, 1)} en sus ${propios.length} previsiones hechas con dos o más cursos de antelación, y en media ${media < 0 ? "se quedó corto" : "se pasó"} (${pct(media, 1)}). El intervalo es el de su grupo de tamaño y no recoge ese sesgo propio: tómalo con cautela.</p></div>`);
+      if (med > 15) partes.push(`<div class="aviso"><p>${T(`Aquí el radar ha fallado bastante en el pasado: error mediano del ${pctAbs(med, 1)} en sus ${propios.length} previsiones hechas con dos o más cursos de antelación, y en media ${media < 0 ? "se quedó corto" : "se pasó"} (${pct(media, 1)}). El intervalo es el de su grupo de tamaño y no recoge ese sesgo propio: tómalo con cautela.`, `The radar has missed by a lot here in the past: a median error of ${pctAbs(med, 1)} in its ${propios.length} forecasts made two or more years ahead, and on average it was ${media < 0 ? "too low" : "too high"} (${pct(media, 1)}). The interval is the one of its size group and does not capture that: treat it with caution.`)}</p></div>`);
     }
-    if (cm === CAP) partes.push(`<p class="no-informe">No se puede bajar a los distritos: el catálogo regional no publica nacimientos por distrito, aunque sí el alumnado.</p>`);
-    partes.push(`<h4>1.º de primaria: alumnos y nacidos seis años antes</h4><div class="grafico" id="g-1o"></div>
-      <details class="desplegable-mini"><summary>Ver los datos en una tabla</summary><div class="tabla-scroll" id="t-1o"></div></details>`);
-    partes.push(`<p>Factor del municipio: ${f3.format(m.f)} alumnos de 1.º por cada niño nacido aquí, medido en su matrícula de infantil de ${R.base}. Por encima de 1, el municipio escolariza a más niños de los que nacen en él.</p>`);
+    if (cm === CAP) partes.push(`<p class="no-informe">${T("No se puede bajar a los distritos: el catálogo regional no publica nacimientos por distrito, aunque sí el alumnado.", "It cannot go down to districts: the regional catalogue publishes pupils by district, but not births.")}</p>`);
+    partes.push(`<h4>${T("1.º de primaria: alumnos y nacidos seis años antes", "First grade: pupils, and births six years earlier")}</h4><div class="grafico" id="g-1o"></div>
+      <details class="desplegable-mini"><summary>${T("Ver los datos en una tabla", "See the data in a table")}</summary><div class="tabla-scroll" id="t-1o"></div></details>`);
+    partes.push(`<p>${T(`Factor del municipio: ${f3.format(m.f)} alumnos de 1.º por cada niño nacido aquí, medido en su matrícula de infantil de ${R.base}. Por encima de 1, el municipio escolariza a más niños de los que nacen en él.`, `The municipality's factor: ${f3.format(m.f)} first-grade pupils per child born here, measured in its preschool enrolment of ${R.base}. Above 1, the municipality schools more children than are born in it.`)}</p>`);
     if (m.f && m.p1 && m.p1.length && m.p1[m.p1.length - 1][0] != null && m.y1 && m.y1[m.y1.length - 1]) partes.push(`<div class="simula no-informe" id="simula"></div>`);
     // backtest del municipio
     const bt = (m.bt || []).filter(r => r[0] + r[1] === BASE && r[2] > 0).sort((a, b) => a[0] - b[0]);
@@ -503,23 +522,24 @@
         const er = (r[3] / r[2] - 1) * 100, en = (r[4] / r[2] - 1) * 100;
         return `<tr><td>${curso(r[0])}</td><td>${r[1]}</td><td>${ent(r[3])}</td><td>${pct(er, 1)}</td><td>${ent(r[4])}</td><td>${pct(en, 1)}</td></tr>`;
       }).join("");
-      partes.push(`<h4 id="ficha-acierto">¿Cómo habría acertado?</h4><p>Previsiones para ${curso(BASE)}, cuando hubo ${ent(bt[0][2])} alumnos de 1.º, hechas en cursos anteriores con los datos de cada momento.</p>
-        <div class="tabla-scroll"><table class="tabla compacta"><thead><tr><th>Hecha en</th><th>Cursos antes</th><th>Radar</th><th>Error</th><th>Nada cambia</th><th>Error</th></tr></thead><tbody>${filas}</tbody></table></div>
-        <p class="nota">En el grupo de ${g === "Madrid capital" ? "la capital" : "municipios " + g + "s"}, el error mediano del radar a 3 y 5 cursos es del ${pctAbs(mdg[3].radar, 1)} y el ${mdg[5] ? pctAbs(mdg[5].radar, 1) : "—"}; suponiendo que nada cambia, del ${pctAbs(mdg[3].ingenuo, 1)} y el ${mdg[5] ? pctAbs(mdg[5].ingenuo, 1) : "—"}.</p>`);
+      const G_EN = { "Madrid capital": "the city of Madrid", grande: "large municipalities", mediano: "medium municipalities", "pequeño": "small municipalities" };
+      partes.push(`<h4 id="ficha-acierto">${T("¿Cómo habría acertado?", "How would it have done?")}</h4><p>${T(`Previsiones para ${curso(BASE)}, cuando hubo ${ent(bt[0][2])} alumnos de 1.º, hechas en cursos anteriores con los datos de cada momento.`, `Forecasts for ${curso(BASE)}, when there were ${ent(bt[0][2])} first-grade pupils, made in earlier school years with only the data of the time.`)}</p>
+        <div class="tabla-scroll"><table class="tabla compacta"><thead><tr><th>${T("Hecha en", "Made in")}</th><th>${T("Cursos antes", "Years ahead")}</th><th>Radar</th><th>Error</th><th>${T("Nada cambia", "Nothing changes")}</th><th>Error</th></tr></thead><tbody>${filas}</tbody></table></div>
+        <p class="nota">${T(`En el grupo de ${g === "Madrid capital" ? "la capital" : "municipios " + g + "s"}, el error mediano del radar a 3 y 5 cursos es del ${pctAbs(mdg[3].radar, 1)} y el ${mdg[5] ? pctAbs(mdg[5].radar, 1) : "—"}; suponiendo que nada cambia, del ${pctAbs(mdg[3].ingenuo, 1)} y el ${mdg[5] ? pctAbs(mdg[5].ingenuo, 1) : "—"}.`, `In ${G_EN[g] || g}, the radar's median error 3 and 5 years ahead is ${pctAbs(mdg[3].radar, 1)} and ${mdg[5] ? pctAbs(mdg[5].radar, 1) : "—"}; assuming nothing changes, ${pctAbs(mdg[3].ingenuo, 1)} and ${mdg[5] ? pctAbs(mdg[5].ingenuo, 1) : "—"}.`)}</p>`);
     }
     if (m.cen != null) {
-      let lectura = "La población infantil se mueve poco respecto a los nacimientos.";
-      if (m.cen >= 105) lectura = "Llegan familias con niños pequeños. En municipios así el método tiende a quedarse corto: el dato real puede acercarse al extremo alto del intervalo.";
-      else if (m.cen <= 95) lectura = "Se van más familias con niños pequeños de las que llegan.";
-      partes.push(`<h4 class="no-informe">Señal de llegada de familias</h4><p class="no-informe">A 1 de enero de ${R.anio_censo} vivían aquí ${ent(m.cen_n)} niños de 0 a 4 años: ${ent(m.cen)} por cada 100 nacidos en el municipio en ${R.anio_censo - 5}-${R.anio_censo - 1}. ${lectura}</p>`);
+      let lectura = T("La población infantil se mueve poco respecto a los nacimientos.", "The number of small children moves little compared with births.");
+      if (m.cen >= 105) lectura = T("Llegan familias con niños pequeños. En municipios así el método tiende a quedarse corto: el dato real puede acercarse al extremo alto del intervalo.", "Families with small children are moving in. In municipalities like this the method tends to fall short: the real figure may be near the top of the interval.");
+      else if (m.cen <= 95) lectura = T("Se van más familias con niños pequeños de las que llegan.", "More families with small children leave than arrive.");
+      partes.push(`<h4 class="no-informe">${T("Señal de llegada de familias", "Are young families moving in?")}</h4><p class="no-informe">${T(`A 1 de enero de ${R.anio_censo} vivían aquí ${ent(m.cen_n)} niños de 0 a 4 años: ${ent(m.cen)} por cada 100 nacidos en el municipio en ${R.anio_censo - 5}-${R.anio_censo - 1}.`, `On 1 January ${R.anio_censo}, ${ent(m.cen_n)} children aged 0 to 4 lived here: ${ent(m.cen)} for every 100 born in the municipality in ${R.anio_censo - 5}-${R.anio_censo - 1}.`)} ${lectura}</p>`);
     }
     if (m.pi) {
-      partes.push(`<h4 class="no-informe">Infantil de 3 a 5 años</h4><div class="grafico no-informe" id="g-inf"></div>
-        <details class="desplegable-mini"><summary>Ver los datos en una tabla</summary><div class="tabla-scroll" id="t-inf"></div></details>`);
-      if (m.gi === "pequeño") partes.push(`<p class="nota no-informe">En infantil, en los municipios pequeños, el método no mejora a suponer que nada cambia: tómalo como orientativo.</p>`);
+      partes.push(`<h4 class="no-informe">${T("Infantil de 3 a 5 años", "Preschool, ages 3 to 5")}</h4><div class="grafico no-informe" id="g-inf"></div>
+        <details class="desplegable-mini"><summary>${T("Ver los datos en una tabla", "See the data in a table")}</summary><div class="tabla-scroll" id="t-inf"></div></details>`);
+      if (m.gi === "pequeño") partes.push(`<p class="nota no-informe">${T("En infantil, en los municipios pequeños, el método no mejora a suponer que nada cambia: tómalo como orientativo.", "In preschool, in small municipalities, the method does no better than assuming nothing changes: take it as a rough guide.")}</p>`);
     }
-    partes.push(`<p class="ficha-imprimir"><button type="button" class="boton boton-sec boton-imprimir">Imprimir informe de ${esc(m.n)}</button> <span class="nota">una página con la previsión, su intervalo, el acierto pasado y las fuentes</span></p>`);
-    const enlace = `https://radar-natalidad-madrid.vercel.app/?m=${cm}`;
+    partes.push(`<p class="ficha-imprimir"><button type="button" class="boton boton-sec boton-imprimir">${T("Imprimir informe de", "Print the report for")} ${esc(m.n)}</button> <span class="nota">${T("una página con la previsión, su intervalo, el acierto pasado y las fuentes", "one page with the forecast, its interval, the past record and the sources (in Spanish)")}</span></p>`);
+    const enlace = `${SITIO}/?m=${cm}`;
     partes.unshift(`<p class="solo-informe informe-cabecera">Radar de natalidad municipal · Informe de ${esc(m.n)} · previsión de alumnos de 1.º de primaria hasta ${esc(R.cursos_p1[R.cursos_p1.length - 1])}</p>`);
     partes.push(`<div class="solo-informe informe-pie"><p><strong>Cómo leerlo.</strong> La previsión multiplica los nacidos en el municipio seis años antes por su factor, medido en su matrícula de infantil. El intervalo del 80${NBSP}% sale de los errores reales del método en cursos ya cerrados, en municipios de tamaño parecido.</p>
       <p><strong>Fuentes.</strong> ${[...new Set(["nacidos", "primaria_curso", "ensenanzas_titularidad"].map(k => fuente(k)).filter(f => f.titulo).map(f => `${f.titulo} (${f.editor})`))].map(esc).join("; ")}. Catálogo de datos abiertos de la Comunidad de Madrid, datos.comunidad.madrid, licencia CC BY 4.0. Datos generados el ${esc(fecha(R.generado_utc))}.</p>
@@ -532,20 +552,20 @@
     const reales = CY.map((s, k) => [s, m.y1[k]]);
     const prev = m.p1.map((p, k) => [BASE + 1 + k, p[0], p[1], p[2]]);
     grafico(document.getElementById("g-1o"), {
-      x0, x1, hoy: BASE, aria: `Alumnos de 1.º de primaria en ${m.n}: reales de ${curso(CY[0])} a ${curso(BASE)} y previstos hasta ${curso(x1)}, junto a los nacidos seis años antes`,
+      x0, x1, hoy: BASE, aria: T(`Alumnos de 1.º de primaria en ${m.n}: reales de ${curso(CY[0])} a ${curso(BASE)} y previstos hasta ${curso(x1)}, junto a los nacidos seis años antes`, `First-grade pupils in ${m.n}: actual from ${curso(CY[0])} to ${curso(BASE)} and forecast up to ${curso(x1)}, next to births six years earlier`),
       series: [
-        { nombre: "Nacidos seis años antes", color: "#8a877e", fino: true, marc: true, pts: m.nac.map((v, k) => [NAC0 + k + 6, v]) },
-        { nombre: "Alumnos de 1.º", color: "#2a78d6", marc: true, pts: reales },
-        { nombre: "Previsión", color: "#2a78d6", disc: true, pts: [[BASE, m.y1[m.y1.length - 1]]].concat(prev.map(p => [p[0], p[1]])), nombreTip: "Previsión" },
+        { nombre: T("Nacidos seis años antes", "Births six years earlier"), color: "#8a877e", fino: true, marc: true, pts: m.nac.map((v, k) => [NAC0 + k + 6, v]) },
+        { nombre: T("Alumnos de 1.º", "First-grade pupils"), color: "#2a78d6", marc: true, pts: reales },
+        { nombre: T("Previsión", "Forecast"), color: "#2a78d6", disc: true, pts: [[BASE, m.y1[m.y1.length - 1]]].concat(prev.map(p => [p[0], p[1]])), nombreTip: T("Previsión", "Forecast") },
       ],
-      banda: { nombre: "Intervalo del 80 %", color: "rgba(42,120,214,0.2)", pts: prev.map(p => [p[0], p[2], p[3]]) }, directo: true,
+      banda: { nombre: T("Intervalo del 80 %", "80% interval"), color: "rgba(42,120,214,0.2)", pts: prev.map(p => [p[0], p[2], p[3]]) }, directo: true,
     });
     const filasT = [];
     for (let s = x0; s <= x1; s++) {
       const k = s - CY[0], j = s - BASE - 1, n = m.nac[s - 6 - NAC0];
       filasT.push(`<tr><td>${curso(s)}</td><td>${ent(n)}</td><td>${k >= 0 && k < CY.length ? ent(m.y1[k]) : ""}</td><td>${j >= 0 ? ent(m.p1[j][0]) : ""}</td><td>${j >= 0 ? ent(m.p1[j][1]) + "–" + ent(m.p1[j][2]) : ""}</td></tr>`);
     }
-    document.getElementById("t-1o").innerHTML = `<table class="tabla compacta"><thead><tr><th>Curso</th><th>Nacidos 6 años antes</th><th>Alumnos de 1.º</th><th>Previsión</th><th>Intervalo del 80 %</th></tr></thead><tbody>${filasT.join("")}</tbody></table>`;
+    document.getElementById("t-1o").innerHTML = `<table class="tabla compacta"><thead><tr><th>${T("Curso", "School year")}</th><th>${T("Nacidos 6 años antes", "Births 6 years earlier")}</th><th>${T("Alumnos de 1.º", "First-grade pupils")}</th><th>${T("Previsión", "Forecast")}</th><th>${T("Intervalo del 80 %", "80% interval")}</th></tr></thead><tbody>${filasT.join("")}</tbody></table>`;
 
     if (m.pi) {
       const xi1 = BASE + R.cursos_pi.length;
@@ -554,30 +574,30 @@
       const prevI = m.pi.map((p, k) => [BASE + 1 + k, p[0], p[1], p[2]]);
       const cohs = []; for (let s = CY[0]; s <= xi1; s++) cohs.push([s, coh(s)]);
       grafico(document.getElementById("g-inf"), {
-        x0: CY[0], x1: xi1, hoy: BASE, aria: `Alumnos de infantil de 3 a 5 años en ${m.n}, reales y previstos`,
+        x0: CY[0], x1: xi1, hoy: BASE, aria: T(`Alumnos de infantil de 3 a 5 años en ${m.n}, reales y previstos`, `Preschool pupils aged 3 to 5 in ${m.n}, actual and forecast`),
         series: [
-          { nombre: "Nacidos de las tres cohortes", color: "#8a877e", fino: true, marc: true, pts: cohs },
-          { nombre: "Alumnos de infantil 3-5", color: "#2a78d6", marc: true, pts: realesI },
-          { nombre: "Previsión", color: "#2a78d6", disc: true, pts: [[BASE, m.inf[m.inf.length - 1]]].concat(prevI.map(p => [p[0], p[1]])) },
+          { nombre: T("Nacidos de las tres cohortes", "Births in the three cohorts"), color: "#8a877e", fino: true, marc: true, pts: cohs },
+          { nombre: T("Alumnos de infantil 3-5", "Preschool pupils, 3 to 5"), color: "#2a78d6", marc: true, pts: realesI },
+          { nombre: T("Previsión", "Forecast"), color: "#2a78d6", disc: true, pts: [[BASE, m.inf[m.inf.length - 1]]].concat(prevI.map(p => [p[0], p[1]])) },
         ],
-        banda: { nombre: "Intervalo del 80 %", color: "rgba(42,120,214,0.16)", pts: prevI.map(p => [p[0], p[2], p[3]]) },
+        banda: { nombre: T("Intervalo del 80 %", "80% interval"), color: "rgba(42,120,214,0.16)", pts: prevI.map(p => [p[0], p[2], p[3]]) },
       });
       const ft = [];
       for (let s = CY[0]; s <= xi1; s++) {
         const k = s - CY[0], j = s - BASE - 1;
         ft.push(`<tr><td>${curso(s)}</td><td>${ent(coh(s))}</td><td>${k < CY.length ? ent(m.inf[k]) : ""}</td><td>${j >= 0 ? ent(m.pi[j][0]) : ""}</td><td>${j >= 0 ? ent(m.pi[j][1]) + "–" + ent(m.pi[j][2]) : ""}</td></tr>`);
       }
-      document.getElementById("t-inf").innerHTML = `<table class="tabla compacta"><thead><tr><th>Curso</th><th>Nacidos de las tres cohortes</th><th>Alumnos</th><th>Previsión</th><th>Intervalo del 80 %</th></tr></thead><tbody>${ft.join("")}</tbody></table>`;
+      document.getElementById("t-inf").innerHTML = `<table class="tabla compacta"><thead><tr><th>${T("Curso", "School year")}</th><th>${T("Nacidos de las tres cohortes", "Births in the three cohorts")}</th><th>${T("Alumnos", "Pupils")}</th><th>${T("Previsión", "Forecast")}</th><th>${T("Intervalo del 80 %", "80% interval")}</th></tr></thead><tbody>${ft.join("")}</tbody></table>`;
     }
   }
 
   // ------------------------------------------------------------------ tabla de municipios
   function tablaMunicipios() {
     const t = document.getElementById("tabla-municipios");
-    const etapa = estado.nivel === "p1" ? "1.º de primaria" : "infantil de 3 a 5 años";
+    const etapa = estado.nivel === "p1" ? T("1.º de primaria", "first grade") : T("infantil de 3 a 5 años", "preschool (ages 3 to 5)");
     const c = estado.nivel === "p1" ? R.cursos_p1[estado.iP1] : R.cursos_pi[estado.iPI];
-    $("#tabla-caption").textContent = `${etapa[0].toUpperCase() + etapa.slice(1)}: alumnos en ${R.base} y previsión para ${c}. Municipios con alumnado.`;
-    const cols = [["nombre", "Municipio"], ["zona", "Área"], ["base", `Alumnos ${R.base}`], ["p", `Previsión ${c}`], ["int", "Intervalo del 80 %"], ["cambio", "Cambio"]];
+    $("#tabla-caption").textContent = T(`${etapa[0].toUpperCase() + etapa.slice(1)}: alumnos en ${R.base} y previsión para ${c}. Municipios con alumnado.`, `${etapa[0].toUpperCase() + etapa.slice(1)}: pupils in ${R.base} and forecast for ${c}. Municipalities with pupils.`);
+    const cols = [["nombre", T("Municipio", "Municipality")], ["zona", T("Área", "Area")], ["base", T(`Alumnos ${R.base}`, `Pupils ${R.base}`)], ["p", T(`Previsión ${c}`, `Forecast ${c}`)], ["int", T("Intervalo del 80 %", "80% interval")], ["cambio", T("Cambio", "Change")]];
     const o = estado.orden;
     t.tHead.innerHTML = "<tr>" + cols.map(([k, n]) => {
       const ordenable = k !== "int";
@@ -590,7 +610,7 @@
       const va = val(a, o.col), vb = val(b, o.col);
       return (typeof va === "string" ? va.localeCompare(vb, "es") : va - vb) * o.dir;
     });
-    t.tBodies[0].innerHTML = filas.map(x => `<tr><td class="txt"><button type="button" class="ir" data-cm="${x.cm}">${esc(x.m.n)}</button>${x.m.g === "pequeño" ? ' <span class="nota">(pequeño)</span>' : ""}</td><td class="txt">${esc(x.m.z || "")}</td><td>${ent(x.d.base)}</td><td class="destacado">${ent(x.d.p)}</td><td>${ent(x.d.lo)}–${ent(x.d.hi)}</td><td class="${x.d.cambio < -0.5 ? "baja" : x.d.cambio > 0.5 ? "sube" : ""}">${pct(x.d.cambio)}</td></tr>`).join("");
+    t.tBodies[0].innerHTML = filas.map(x => `<tr><td class="txt"><button type="button" class="ir" data-cm="${x.cm}">${esc(x.m.n)}</button>${x.m.g === "pequeño" ? ` <span class="nota">${T("(pequeño)", "(small)")}</span>` : ""}</td><td class="txt">${esc(area(x.m.z))}</td><td>${ent(x.d.base)}</td><td class="destacado">${ent(x.d.p)}</td><td>${ent(x.d.lo)}–${ent(x.d.hi)}</td><td class="${x.d.cambio < -0.5 ? "baja" : x.d.cambio > 0.5 ? "sube" : ""}">${pct(x.d.cambio)}</td></tr>`).join("");
   }
   document.getElementById("ficha").addEventListener("click", e => {  // «Imprimir informe»: una página con la ficha, sus fuentes y su enlace
     if (!e.target.closest(".boton-imprimir")) return;
@@ -622,20 +642,20 @@
     const prev = G.p1.map((p, k) => [BASE + 1 + k, p[1], p[2], p[3]]);
     const x0 = ys[0], x1 = BASE + G.p1.length;
     grafico(document.getElementById("graf-region"), {
-      x0, x1, hoy: BASE, aria: `Alumnos de 1.º de primaria en la Comunidad de Madrid de ${curso(x0)} a ${curso(BASE)}, previsión hasta ${curso(x1)} y nacidos seis años antes`,
+      x0, x1, hoy: BASE, aria: T(`Alumnos de 1.º de primaria en la Comunidad de Madrid de ${curso(x0)} a ${curso(BASE)}, previsión hasta ${curso(x1)} y nacidos seis años antes`, `First-grade pupils in the Madrid region from ${curso(x0)} to ${curso(BASE)}, forecast up to ${curso(x1)} and births six years earlier`),
       series: [
-        { nombre: "Nacidos seis años antes", color: "#8a877e", fino: true, marc: true, pts: Object.keys(G.nac).map(Number).filter(a => a + 6 >= x0).map(a => [a + 6, G.nac[a]]) },
-        { nombre: "Alumnos de 1.º (hueco: provisional)", nombreTip: "Alumnos de 1.º", color: "#2a78d6", marc: true, huecos: G.provisionales, pts: ys.map(s => [s, G.y1[s]]) },
-        { nombre: "Previsión", color: "#2a78d6", disc: true, pts: [[BASE, G.suma_municipios_base]].concat(prev.map(p => [p[0], p[1]])) },
+        { nombre: T("Nacidos seis años antes", "Births six years earlier"), color: "#8a877e", fino: true, marc: true, pts: Object.keys(G.nac).map(Number).filter(a => a + 6 >= x0).map(a => [a + 6, G.nac[a]]) },
+        { nombre: T("Alumnos de 1.º (hueco: provisional)", "First-grade pupils (hollow: provisional)"), nombreTip: T("Alumnos de 1.º", "First-grade pupils"), color: "#2a78d6", marc: true, huecos: G.provisionales, pts: ys.map(s => [s, G.y1[s]]) },
+        { nombre: T("Previsión", "Forecast"), color: "#2a78d6", disc: true, pts: [[BASE, G.suma_municipios_base]].concat(prev.map(p => [p[0], p[1]])) },
       ],
-      banda: { nombre: "Intervalo del 80 %", color: "rgba(42,120,214,0.16)", pts: prev.map(p => [p[0], p[2], p[3]]) },
+      banda: { nombre: T("Intervalo del 80 %", "80% interval"), color: "rgba(42,120,214,0.16)", pts: prev.map(p => [p[0], p[2], p[3]]) },
     });
     const filas = [];
     for (let s = x0; s <= x1; s++) {
       const j = s - BASE - 1;
       filas.push(`<tr><td>${curso(s)}</td><td>${ent(G.nac[s - 6])}</td><td>${G.y1[s] != null ? ent(G.y1[s]) + (G.provisionales.includes(s) ? " (prov.)" : "") : ""}</td><td>${j >= 0 ? ent(prev[j][1]) : ""}</td><td>${j >= 0 ? ent(prev[j][2]) + "–" + ent(prev[j][3]) : ""}</td></tr>`);
     }
-    document.getElementById("tabla-region").innerHTML = `<table class="tabla compacta"><thead><tr><th>Curso</th><th>Nacidos 6 años antes</th><th>Alumnos de 1.º</th><th>Previsión</th><th>Intervalo del 80 %</th></tr></thead><tbody>${filas.join("")}</tbody></table>`;
+    document.getElementById("tabla-region").innerHTML = `<table class="tabla compacta"><thead><tr><th>${T("Curso", "School year")}</th><th>${T("Nacidos 6 años antes", "Births 6 years earlier")}</th><th>${T("Alumnos de 1.º", "First-grade pupils")}</th><th>${T("Previsión", "Forecast")}</th><th>${T("Intervalo del 80 %", "80% interval")}</th></tr></thead><tbody>${filas.join("")}</tbody></table>`;
     const nombreA = n => Object.keys(MUN).find(cm => MUN[cm].n === n);
     const item = r => { const cm = nombreA(r.municipio); return `<li><button type="button" data-cm="${cm}">${esc(r.municipio)}</button> <span class="rk-cifra">${ent(r.base)} → ${ent(r.prevision)} (${pct(r.cambio_pct)})</span></li>`; };
     document.getElementById("rk-caen").innerHTML = R.resumen.ranking.mas_caen.map(item).join("");
@@ -652,13 +672,13 @@
   (function tablaError() {
     const M = R.resumen.backtest_1o.mdape;
     const hs = [1, 2, 3, 4, 5, 6];
-    const nombres = { "Madrid capital": "Madrid capital", grande: "Grandes", mediano: "Medianos", pequeño: "Pequeños" };
+    const nombres = { "Madrid capital": T("Madrid capital", "City of Madrid"), grande: T("Grandes", "Large"), mediano: T("Medianos", "Medium"), pequeño: T("Pequeños", "Small") };
     const nmun = R.resumen.backtest_1o.municipios_por_grupo;
-    let h = `<thead><tr><th scope="col">Grupo y método</th>${hs.map(x => `<th scope="col">${x} ${x === 1 ? "curso" : "cursos"}</th>`).join("")}</tr></thead><tbody>`;
+    let h = `<thead><tr><th scope="col">${T("Grupo y método", "Group and method")}</th>${hs.map(x => `<th scope="col">${x} ${x === 1 ? T("curso", "year ahead") : T("cursos", "years ahead")}</th>`).join("")}</tr></thead><tbody>`;
     Object.keys(nombres).forEach(g => {
       if (!M[g]) return;
-      h += `<tr class="grupo-fila"><th colspan="7" scope="rowgroup">${nombres[g]}${nmun[g] ? ` (${nmun[g]} ${nmun[g] === 1 ? "municipio" : "municipios"})` : ""}</th></tr>`;
-      [["radar", "Radar"], ["ingenuo", "Nada cambia"], ["nacidos", "Solo nacidos"]].forEach(([k, n]) => {
+      h += `<tr class="grupo-fila"><th colspan="7" scope="rowgroup">${nombres[g]}${nmun[g] ? ` (${nmun[g]} ${nmun[g] === 1 ? T("municipio", "municipality") : T("municipios", "municipalities")})` : ""}</th></tr>`;
+      [["radar", "Radar"], ["ingenuo", T("Nada cambia", "Nothing changes")], ["nacidos", T("Solo nacidos", "Births alone")]].forEach(([k, n]) => {
         h += `<tr><th scope="row" class="txt" style="font-weight:${k === "radar" ? 650 : 400}">${n}</th>${hs.map(x => `<td class="${k === "radar" ? "destacado" : ""}">${M[g][x] ? pctAbs(M[g][x][k], 1) : "—"}</td>`).join("")}</tr>`;
       });
     });
@@ -667,13 +687,24 @@
 
   // ------------------------------------------------------------------ fuentes
   (function fuentes() {
-    const h = `<thead><tr><th scope="col" class="txt">Dataset</th><th scope="col" class="txt">Editor</th><th scope="col" class="txt">Para qué</th><th scope="col" class="txt">Descarga</th><th scope="col" class="txt">Licencia</th></tr></thead><tbody>` +
-      R.fuentes.map(f => `<tr><td class="txt"><a href="${esc(f.pagina)}">${esc(f.titulo)}</a>${f.recurso && f.recurso !== f.titulo ? `<br><span class="nota">${esc(f.recurso)}</span>` : ""}</td><td class="txt">${esc(f.editor)}</td><td class="txt">${esc(ordinal(f.uso))}</td><td class="txt"><a href="${esc(f.url)}" aria-label="${/\.zip$/i.test(f.url) ? "ZIP" : "CSV"}: descargar el fichero oficial ${esc(f.recurso || f.titulo)}">${/\.zip$/i.test(f.url) ? "ZIP" : "CSV"}</a><br><span class="nota">${esc(fechaCorta(f.fecha_descarga_utc))}</span></td><td class="txt"><abbr title="${esc(f.licencia_titulo || "")}">${/attribution/i.test(f.licencia_titulo || "") ? "CC BY" : esc(f.licencia_titulo || "")}</abbr></td></tr>`).join("") + "</tbody>";
+    // para qué sirve cada fichero, en inglés; el título y el editor se dejan como los publica el catálogo
+    const USO_EN = {
+      nacidos: "Birth cohorts by municipality (1985-2024): the children who will start school.",
+      primaria_curso: "First-grade pupils by municipality (school years 2018/19 to 2024/25): what is forecast and checked.",
+      ensenanzas_titularidad: "Preschool pupils (ages 3 to 5) by municipality: the model's factor and the second forecast.",
+      primaria_region: "First grade in the whole region, 1999/00 to 2025/26: the long backtest across migration cycles, and the 2025/26 figure the model does not see.",
+      censo_edad: "Children aged 0 to 4 in the census against births: the sign of families arriving or leaving.",
+      padron: "Inhabitants of each municipality (context on the card).",
+      limites: "Municipal boundaries (shapefile) for the map. The districts of the city of Madrid are merged into one.",
+    };
+    const uso = f => T(ordinal(f.uso), USO_EN[f.clave] || ordinal(f.uso));
+    const h = `<thead><tr><th scope="col" class="txt">Dataset</th><th scope="col" class="txt">${T("Editor", "Publisher")}</th><th scope="col" class="txt">${T("Para qué", "Used for")}</th><th scope="col" class="txt">${T("Descarga", "Download")}</th><th scope="col" class="txt">${T("Licencia", "Licence")}</th></tr></thead><tbody>` +
+      R.fuentes.map(f => `<tr><td class="txt"><a href="${esc(f.pagina)}">${esc(f.titulo)}</a>${f.recurso && f.recurso !== f.titulo ? `<br><span class="nota">${esc(f.recurso)}</span>` : ""}</td><td class="txt">${esc(f.editor)}</td><td class="txt">${esc(uso(f))}</td><td class="txt"><a href="${esc(f.url)}" aria-label="${/\.zip$/i.test(f.url) ? "ZIP" : "CSV"}: ${T("descargar el fichero oficial", "download the official file")} ${esc(f.recurso || f.titulo)}">${/\.zip$/i.test(f.url) ? "ZIP" : "CSV"}</a><br><span class="nota">${esc(fechaCorta(f.fecha_descarga_utc))}</span></td><td class="txt"><abbr title="${esc(f.licencia_titulo || "")}">${/attribution/i.test(f.licencia_titulo || "") ? "CC BY" : esc(f.licencia_titulo || "")}</abbr></td></tr>`).join("") + "</tbody>";
     document.getElementById("tabla-fuentes").innerHTML = h;
   })();
 
   // ------------------------------------------------------------------ reutiliza: API abierta y MCP
-  const API_URL = "https://radar-natalidad-madrid.vercel.app/api/v1/";
+  const API_URL = SITIO + "/api/v1/";
   const respuesta = document.getElementById("respuesta"), respEstado = document.getElementById("respuesta-estado");
   let respuestaActiva = false;  // se activa al llegar a la sección; desde entonces sigue al municipio elegido
   function reutiliza() {
@@ -699,12 +730,14 @@
       respuesta.dataset.cm = cm;
       respuesta.hidden = false;
       respuesta.scrollTop = 0;
-      respEstado.textContent = `HTTP ${r.status}, ${f1.format(new Blob([txt]).size / 1024)} KB: el fichero tal cual lo recibe cualquier programa. Cambia al elegir otro municipio en el mapa.`;
+      respEstado.textContent = T(`HTTP ${r.status}, ${f1.format(new Blob([txt]).size / 1024)} KB: el fichero tal cual lo recibe cualquier programa. Cambia al elegir otro municipio en el mapa.`, `HTTP ${r.status}, ${f1.format(new Blob([txt]).size / 1024)} KB: the file exactly as any program receives it, with its field names in Spanish. It changes when you choose another municipality on the map.`);
     } catch (e) {
       respuesta.hidden = true;
       delete respuesta.dataset.cm;
-      respEstado.innerHTML = `No se ha podido leer <code>${esc(ruta)}</code> desde esta copia de la web (${esc(e.message)}). ` +
-        `Si la has abierto como fichero local, el navegador bloquea la lectura: <a href="${API_URL}municipios/${cm}.json">ábrela en la web publicada</a>.`;
+      respEstado.innerHTML = T(`No se ha podido leer <code>${esc(ruta)}</code> desde esta copia de la web (${esc(e.message)}). ` +
+        `Si la has abierto como fichero local, el navegador bloquea la lectura: <a href="${API_URL}municipios/${cm}.json">ábrela en la web publicada</a>.`,
+        `<code>${esc(ruta)}</code> could not be read from this copy of the website (${esc(e.message)}). ` +
+        `If you opened it as a local file, the browser blocks the read: <a href="${API_URL}municipios/${cm}.json">open it on the published website</a>.`);
     } finally {
       respuesta.removeAttribute("aria-busy");
     }
@@ -724,16 +757,19 @@
       const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
       try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
     }
-    b.textContent = ok ? "Copiado" : "Selecciónalo y cópialo";
-    document.getElementById("anuncio").textContent = ok ? "Copiado al portapapeles." : "No se pudo copiar: el texto queda seleccionado.";
+    b.textContent = ok ? T("Copiado", "Copied") : T("Selecciónalo y cópialo", "Select it and copy it");
+    document.getElementById("anuncio").textContent = ok ? T("Copiado al portapapeles.", "Copied to the clipboard.") : T("No se pudo copiar: el texto queda seleccionado.", "It could not be copied: the text is left selected.");
     clearTimeout(b._t);
-    b._t = setTimeout(() => { b.textContent = "Copiar"; }, 2200);
+    b._t = setTimeout(() => { b.textContent = T("Copiar", "Copy"); }, 2200);
   }));
   // ejemplo de respuesta de prevision_municipio, con las mismas cifras y el mismo formato que el servidor MCP
   (function ejemploMcp() {
     const el = document.getElementById("ejemplo-mcp"), cm = "28058", m = MUN[cm];
     if (!el || !m || !m.p1) return;
-    const base = m.y1[m.y1.length - 1], c = v => pct((v / base - 1) * 100, 1);
+    // la respuesta del servidor está en español: también sus números, sea cual sea el idioma de la página
+    const n0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" }), n1 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const ent = v => n0.format(Math.round(v)).replace("-", MENOS), pct = v => signo(v) + n1.format(Math.abs(v)) + NBSP + "%";
+    const base = m.y1[m.y1.length - 1], c = v => pct((v / base - 1) * 100);
     const linea = k => { const p = m.p1[k]; return `- ${R.cursos_p1[k]}: ${ent(p[0])} alumnos (${ent(p[1])}–${ent(p[2])}); frente a ${R.base}, ${c(p[0])} (${c(p[1])} a ${c(p[2])}).`; };
     el.textContent = [`${m.n} (código INE ${cm}, área ${m.z}) · 1.º de primaria.`,
       `Último curso con matrícula publicada: ${R.base}, con ${ent(base)} alumnos.`, "",
@@ -771,7 +807,7 @@
         if (!claro) p.setAttribute("fill-opacity", "0.42");
       } else p.setAttribute("fill", "url(#rayado-p)");
       const t = document.createElementNS(SVGNS, "title");
-      t.textContent = m.n + (pr && base ? `: ${pct((pr[0] / base - 1) * 100)} en 1.º de primaria` : "");
+      t.textContent = m.n + (pr && base ? T(`: ${pct((pr[0] / base - 1) * 100)} en 1.º de primaria`, `: ${pct((pr[0] / base - 1) * 100)} in first grade`) : "");
       p.appendChild(t);
       g.appendChild(p);
       cajas[cm] = p;
@@ -804,8 +840,8 @@
     const P = R.resumen.proyeccion_1o;
     const cCap = centro([CAP]), cSur = centro(Object.keys(MUN).filter(cm => MUN[cm].z === "Sur" && cajas[cm])), cFue = centro(["28058"]);
     let h = "";
-    if (cCap) h += texto(cCap[0] + 6, cCap[1] - 8, "Capital", pct(P.capital.cambio_pct, 1), "middle");
-    if (cSur) h += texto(cSur[0] + 70, cSur[1] + 175, "Sur", pct(P.por_area_cambio_pct.Sur, 1), "start");
+    if (cCap) h += texto(cCap[0] + 6, cCap[1] - 8, T("Capital", "Madrid city"), pct(P.capital.cambio_pct, 1), "middle");
+    if (cSur) h += texto(cSur[0] + 70, cSur[1] + 175, T("Sur", "South"), pct(P.por_area_cambio_pct.Sur, 1), "start");
     if (cFue && MUN["28058"]) {
       h += `<circle class="e-punto" cx="${cFue[0]}" cy="${cFue[1]}" r="9" data-cm="28058"/>`;
       h += texto(cFue[0] - 18, cFue[1] + 10, "Fuenlabrada", "", "end", "e-fue", "28058");
@@ -829,9 +865,9 @@
     function rotulo(v) {
       const r = v > 0 ? P.region[v - 1] : null;
       cursoTxt.textContent = v > 0 ? R.cursos_p1[v - 1] : R.base;
-      totalTxt.textContent = r ? `${ent(r.prevision)} alumnos de 1.º previstos en la región (${pct(r.cambio_pct, 1)})` : `${ent(P.real_base)} alumnos de 1.º en la región: el último dato real`;
+      totalTxt.textContent = r ? T(`${ent(r.prevision)} alumnos de 1.º previstos en la región (${pct(r.cambio_pct, 1)})`, `${ent(r.prevision)} first-grade pupils forecast in the region (${pct(r.cambio_pct, 1)})`) : T(`${ent(P.real_base)} alumnos de 1.º en la región: el último dato real`, `${ent(P.real_base)} first-grade pupils in the region: the last actual figure`);
       rango.value = String(v);
-      rango.setAttribute("aria-valuetext", v > 0 ? R.cursos_p1[v - 1] : R.base + ", dato real");
+      rango.setAttribute("aria-valuetext", v > 0 ? R.cursos_p1[v - 1] : R.base + T(", dato real", ", actual figure"));
     }
     const resumenEl = document.getElementById("resumen-mapa");
     function fijarAlto() { if (resumenEl && !resumenEl.style.minHeight) resumenEl.style.minHeight = resumenEl.offsetHeight + "px"; }  // la frase de arriba no mueve el mapa
@@ -848,7 +884,7 @@
       pintarMapa();
       if (v === 0) {  // punto de partida: el curso real, sin cambio en ningún municipio
         Object.entries(caminos).forEach(([cm, p]) => { if (dato(MUN[cm])) { p.setAttribute("fill", NEUTRO); p.setAttribute("fill-opacity", "1"); } });
-        if (resumenEl) resumenEl.innerHTML = `1.º de primaria en ${esc(R.base)}: el último curso con matrícula publicada, punto de partida de la previsión.`;
+        if (resumenEl) resumenEl.innerHTML = T(`1.º de primaria en ${esc(R.base)}: el último curso con matrícula publicada, punto de partida de la previsión.`, `First grade in ${esc(R.base)}: the last school year with published enrolment, where the forecast starts.`);
       }
       rotulo(v);
       propio = false;
@@ -857,7 +893,7 @@
       if (reloj) { clearTimeout(reloj); reloj = null; }
       svg.classList.remove("anima");
       icono.textContent = "▶";
-      boton.setAttribute("aria-label", "Reproducir el mapa de 2025 a 2030");
+      boton.setAttribute("aria-label", T("Reproducir el mapa de 2025 a 2030", "Play the map from 2025 to 2030"));
       if (final) {  // la ficha solo se redibuja si alguien la abrió a mitad de la animación (así no se cierran sus desplegables)
         const k = document.querySelector("#ficha .kpi-etq");
         propio = true;
@@ -870,7 +906,7 @@
       parar(false);
       svg.classList.add("anima");
       icono.textContent = "❚❚";
-      boton.setAttribute("aria-label", "Pausar");
+      boton.setAttribute("aria-label", T("Pausar", "Pause"));
       let v = +rango.value >= N ? 0 : +rango.value;
       fotograma(v);
       const paso = () => {
@@ -908,6 +944,7 @@
   })();
 
   // ------------------------------------------------------------------ ¿Y en tu municipio?: la clase de 20 sillas, redibujada
+  let aula = () => false;  // redibuja la clase con un municipio; lo usan también los agentes (RadarPage)
   const deM = (function tuMunicipio() {
     const sv = document.querySelector(".aula-sillas"), form = document.getElementById("tm");
     if (!sv || !form) return null;
@@ -943,17 +980,17 @@
     }
 
     function aulasTxt(dif) {  // a 20 alumnos por aula, como en la portada
-      const n = Math.abs(dif) / 20, cual = dif < 0 ? "menos" : "más";
+      const n = Math.abs(dif) / 20, cual = dif < 0 ? T("menos", "fewer") : T("más", "more");
       if (n < 0.5) return "";
-      if (n < 1.5) return ` · un aula ${cual}`;
-      return ` · unas ${ent(n >= 50 ? Math.round(n / 10) * 10 : Math.round(n))} aulas ${cual}`;
+      if (n < 1.5) return T(` · un aula ${cual}`, ` · about one classroom ${cual}`);
+      return T(` · unas ${ent(n >= 50 ? Math.round(n / 10) * 10 : Math.round(n))} aulas ${cual}`, ` · about ${ent(n >= 50 ? Math.round(n / 10) * 10 : Math.round(n))} classrooms ${cual} at 20 pupils each`);
     }
 
     function pintar(cm, alCargar) {
       const m = MUN[cm];
       if (!m || !m.col) {
         sv.innerHTML = inicial.sillas; sv.prepend(titulo); sv.classList.add("re");
-        texto.innerHTML = m ? `<strong>${esc(m.n)}</strong> no tiene colegio de primaria: sus niños se escolarizan en municipios vecinos.` : inicial.html;
+        texto.innerHTML = m ? `<strong>${esc(m.n)}</strong> ${T("no tiene colegio de primaria: sus niños se escolarizan en municipios vecinos.", "has no primary school: its children go to school in neighbouring municipalities.")}` : inicial.html;
         ley.className = "ley-vacia"; ley.innerHTML = inicial.ley; titulo.textContent = inicial.titulo;
         if (m) { enlace.hidden = false; enlace.href = "#municipio=" + cm; enlace.dataset.cm = cm; } else enlace.hidden = true;
         return;
@@ -975,16 +1012,17 @@
       sv.prepend(titulo);
       sv.classList.toggle("re", !alCargar);
       const recortado = !baja && Math.round(20 * d.cambio / 100) > MAX_NUEVAS;
-      const sillasTxt = n === 0 ? "las 20 sillas siguen ocupadas"
-        : baja ? `${n} de cada 20 sillas ${claro ? "vacías" : "podrían quedar vacías"}`
-        : `${n}${recortado ? " o más" : ""} sillas nuevas por cada 20${claro ? "" : ", si se cumple"}`;
-      titulo.textContent = `Clase de 1.º de primaria en ${m.n} en ${ultimo}: ${sillasTxt}, por un cambio previsto del ${pct(d.cambio)}.`;
+      const sillasTxt = n === 0 ? T("las 20 sillas siguen ocupadas", "all 20 chairs stay taken")
+        : baja ? T(`${n} de cada 20 sillas ${claro ? "vacías" : "podrían quedar vacías"}`, `${n} of every 20 chairs ${claro ? "empty" : "may be empty"}`)
+        : T(`${n}${recortado ? " o más" : ""} sillas nuevas por cada 20${claro ? "" : ", si se cumple"}`, `${n}${recortado ? " or more" : ""} new chairs for every 20${claro ? "" : ", if the forecast holds"}`);
+      titulo.textContent = T(`Clase de 1.º de primaria en ${m.n} en ${ultimo}: ${sillasTxt}, por un cambio previsto del ${pct(d.cambio)}.`, `A first-grade classroom in ${m.n} in ${ultimo}: ${sillasTxt}, for a forecast change of ${pct(d.cambio)}.`);
       const tipo = baja ? (claro ? "ley-vacia" : "ley-duda") : (claro ? "ley-nueva" : "ley-duda-mas");
       ley.className = tipo;
-      ley.innerHTML = `<span>${baja ? (claro ? "una silla vacía en " + esc(ultimo) : "una silla quizá vacía") : (claro ? "una silla nueva en " + esc(ultimo) : "una silla quizá nueva")}</span>`;
-      const cola = claro ? aulasTxt(d.p - d.base) : ` · <span class="tm-incierto">incierto: el intervalo incluye que no cambie</span>`;
-      texto.innerHTML = `<strong>${esc(m.n)}</strong>: de ${ent(d.base)} alumnos de 1.º en ${esc(R.base)} a unos ${ent(d.p)} en ${esc(ultimo)} (<strong>${pct(d.cambio)}</strong>), entre ${ent(d.lo)} y ${ent(d.hi)}${cola}.` +
-        (recortado ? ` En el dibujo, ${MAX_NUEVAS} sillas nuevas como máximo.` : "");
+      ley.innerHTML = `<span>${baja ? (claro ? T("una silla vacía en ", "a chair forecast empty in ") + esc(ultimo) : T("una silla quizá vacía", "a chair that may be empty")) : (claro ? T("una silla nueva en ", "a new chair in ") + esc(ultimo) : T("una silla quizá nueva", "a chair that may be new"))}</span>`;
+      const cola = claro ? aulasTxt(d.p - d.base) : ` · <span class="tm-incierto">${T("incierto: el intervalo incluye que no cambie", "uncertain: the interval includes no change")}</span>`;
+      texto.innerHTML = T(`<strong>${esc(m.n)}</strong>: de ${ent(d.base)} alumnos de 1.º en ${esc(R.base)} a unos ${ent(d.p)} en ${esc(ultimo)} (<strong>${pct(d.cambio)}</strong>), entre ${ent(d.lo)} y ${ent(d.hi)}${cola}.`,
+        `<strong>${esc(m.n)}</strong>: from ${ent(d.base)} first-grade pupils in ${esc(R.base)} to about ${ent(d.p)} in ${esc(ultimo)} (<strong>${pct(d.cambio)}</strong>), 80% interval ${ent(d.lo)} to ${ent(d.hi)}${cola}.`) +
+        (recortado ? T(` En el dibujo, ${MAX_NUEVAS} sillas nuevas como máximo.`, ` The drawing shows ${MAX_NUEVAS} new chairs at most.`) : "");
       enlace.hidden = false; enlace.href = "#municipio=" + cm; enlace.dataset.cm = cm;
     }
 
@@ -1005,7 +1043,7 @@
       if (!norma(q)) { elegir(null); return; }
       const cm = buscar(q);
       if (cm) { campo.value = MUN[cm].n; elegir(cm); }
-      else texto.innerHTML = `No encuentro «${esc(q.trim())}» entre los ${conColegio.length} municipios con colegio de primaria. Prueba con otro nombre o elige uno de la lista.`;
+      else texto.innerHTML = T(`No encuentro «${esc(q.trim())}» entre los ${conColegio.length} municipios con colegio de primaria. Prueba con otro nombre o elige uno de la lista.`, `I cannot find “${esc(q.trim())}” among the ${conColegio.length} municipalities with a primary school. Try another name or pick one from the list.`);
     });
     campo.addEventListener("input", () => {  // al elegir una sugerencia de la lista, sin pulsar «Ver»
       const t = norma(campo.value);
@@ -1018,6 +1056,8 @@
       e.preventDefault();
       irA(enlace.dataset.cm, "ficha");
     });
+
+    aula = cm => { if (!MUN[cm]) return false; campo.value = MUN[cm].n; elegir(cm); return true; };
 
     // ?m=28058 o ?m=Fuenlabrada abre la portada directamente en ese municipio
     let q = null;
@@ -1086,6 +1126,29 @@
       io.observe(p.el);
     });
   })();
+  // ------------------------------------------------------------------ lo que los agentes pueden pedirle a la página (site-actions.js)
+  // Las mismas operaciones que hace el visitante con la portada, el mapa y la ficha. No mueven el foco.
+  window.RadarPage = {
+    lang: () => (EN ? "en" : "es"),
+    state: () => ({ municipality: estado.sel, stage: estado.nivel === "p1" ? "first_grade" : "preschool_3_5", course: estado.nivel === "p1" ? R.cursos_p1[estado.iP1] : R.cursos_pi[estado.iPI] }),
+    show(cm, view) {
+      if (!MUN[cm]) return { ok: false, reason: "Unknown municipality." };
+      const lleva = el => { if (el) el.scrollIntoView({ behavior: document.documentElement.classList.contains("mov") ? "smooth" : "auto", block: "start" }); };
+      if (view === "classroom") {
+        if (!aula(cm)) return { ok: false, reason: "The first screen's classroom is not on this page." };
+        seleccionar(cm, true);
+        lleva(document.querySelector(".cabecera"));
+        return { ok: true, view: "classroom" };
+      }
+      if (!MUN[cm].col && view === "track_record") view = "card";
+      aula(cm);
+      seleccionar(cm, true);
+      const tabla = view === "track_record" ? document.getElementById("ficha-acierto") : null;
+      lleva(tabla || (ESCRITORIO.matches ? document.querySelector(".rejilla-mapa") : document.getElementById("ficha")));
+      return { ok: true, view: tabla ? "track_record" : "card" };
+    },
+  };
+
   window.addEventListener("hashchange", () => {  // enlaces internos del tipo #municipio=28058
     const h = /municipio=(\d{5})/.exec(location.hash);
     if (h && MUN[h[1]] && h[1] !== estado.sel) seleccionar(h[1], true);

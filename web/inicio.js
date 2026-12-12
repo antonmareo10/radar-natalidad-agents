@@ -1,0 +1,4 @@
+/* Arranque de la página, antes de pintar: va en un fichero para que la política de seguridad
+   de contenido (vercel.json) no tenga que permitir scripts en línea. */
+/* precarga la letra en la web publicada; en la copia sin internet (file://) el navegador la bloquearía */ if (location.protocol !== "file:") { var l = document.createElement("link"); l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = "fuentes/PublicSans.woff2"; document.head.appendChild(l); }
+/* movimiento: nunca en ?demo ni con «reducir movimiento»; sin esta clase la página queda quieta y completa */ (function () { var d = document.documentElement, q = function (s) { return window.matchMedia && window.matchMedia(s).matches; }; if (/[?&]demo(?:[=&]|$)/.test(location.search) || q("(prefers-reduced-motion: reduce)")) return; d.classList.add("mov"); if (q("(min-width: 900px) and (min-height: 620px)")) d.classList.add("mov-pin"); })();

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lang.js"></script>
+<title>Mi cole en 2030 · qué significa la previsión del municipio para tu colegio</title>
+<meta name="description" content="La dirección de un colegio escribe sus alumnos de primero y el asistente pregunta al Radar de natalidad, otro sitio con agentes, la previsión del municipio. Un programa la comprueba con los datos abiertos del radar y rellena la hoja.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Mi cole en 2030</a>
+  <a id="lang" href="?lang=en" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+</header>
+<main>
+  <section class="intro">
+    <p class="kicker" data-en="For the heads of primary schools in the Madrid region">Para direcciones de colegios de la Comunidad de Madrid</p>
+    <h1 data-en="The town will have fewer first-graders. What about your school?">El municipio tendrá menos niños en primero. ¿Y tu colegio?</h1>
+    <p class="lead" data-en="The <a href='https://radar-natalidad-agents.vercel.app/'>Radar de natalidad</a> forecasts first-grade pupils for each town. This page applies that forecast to one school. Its assistant asks the radar's agents, on another site, for the town's figures; a program checks them against the radar's open data before anything is written on the sheet.">El <a href="https://radar-natalidad-agents.vercel.app/">Radar de natalidad</a> prevé los alumnos de primero de cada municipio. Esta página aplica esa previsión a un colegio. Su asistente pide las cifras del municipio a los agentes del radar, en otro sitio; un programa las comprueba con los datos abiertos del radar antes de escribir nada en la hoja.</p>
+  </section>
+
+  <div class="cols">
+    <div class="left">
+      <section aria-labelledby="form-h" class="card">
+        <h2 id="form-h" data-en="1. Your school">1. Tu colegio</h2>
+        <form id="school-form" novalidate>
+          <label for="f-town" data-en="Town">Municipio</label>
+          <input id="f-town" type="text" maxlength="80" autocomplete="off" placeholder="Fuenlabrada, Getafe, Alcalá de Henares…">
+          <div class="row">
+            <div>
+              <label for="f-own" data-en="First-grade pupils at your school in 2024/25">Alumnos de 1.º en tu colegio en 2024/25</label>
+              <input id="f-own" type="number" min="1" max="2000" step="1" inputmode="numeric" placeholder="52">
+            </div>
+            <div>
+              <label for="f-group" data-en="Most pupils per group">Máximo de alumnos por grupo</label>
+              <input id="f-group" type="number" min="10" max="30" step="1" inputmode="numeric" value="25">
+            </div>
+            <div>
+              <label for="f-course" data-en="School year to plan">Curso que quieres planificar</label>
+              <select id="f-course">
+                <option>2026/27</option><option>2027/28</option><option>2028/29</option><option>2029/30</option><option selected>2030/31</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint"><span data-en="Your school's numbers stay on this page: the request to the radar names only the town and the school year.">Los números de tu colegio se quedan en esta página: la petición al radar solo nombra el municipio y el curso.</span> <button type="button" id="example" class="link" data-en="Use an example">Poner un ejemplo</button></p>
+        </form>
+      </section>
+
+      <section aria-labelledby="sheet-h" class="card sheet-card">
+        <h2 id="sheet-h" data-en="2. The sheet">2. La hoja</h2>
+        <div id="sheet-empty">
+          <p data-en="The sheet is empty. Ask the assistant to fill it:">La hoja está vacía. Pide al asistente que la rellene:</p>
+          <p><button type="button" class="q" data-question data-en="Plan first grade at my school for 2030.">Planifica primero en mi colegio para 2030.</button></p>
+        </div>
+        <div id="sheet" hidden><div id="sheet-body" aria-live="polite"></div></div>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" data-en="3. Ask the assistant">3. Pregunta al asistente</h2>
+      <p data-en="It will ask your permission to consult the Radar de natalidad, another site with its own two agents. Their network runs here, in your browser, with your model; the radar never receives your key.">Te pedirá permiso para consultar al Radar de natalidad, otro sitio con sus dos agentes. Su red se ejecuta aquí, en tu navegador, con tu modelo; el radar nunca recibe tu clave.</p>
+      <p id="assistant-status" role="status">…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <details class="assistant-agents"><summary data-en="Agents at work and traces">Agentes trabajando y trazas</summary><div data-ns-slot="agents"></div></details>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <p data-en="A demonstration site, by the same author as the Radar de natalidad and on another origin, to show one agent site calling another. No school has used it yet. Code under the MIT licence.">Un sitio de demostración, del mismo autor que el Radar de natalidad y en otro origen, para enseñar cómo un sitio con agentes llama a otro. Ningún colegio lo ha usado todavía. Código con licencia MIT.</p>
+  <p><a href="https://github.com/antonmareo10/radar-natalidad-agents/tree/main/companion/mi-cole-2030">GitHub</a> · <a href="agent-manifest.json"><code>agent-manifest.json</code></a> · <a href="school_planner.hocon"><code>school_planner.hocon</code></a></p>
+</footer>
+</body>
+</html>

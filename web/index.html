@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="idioma.js"></script>
 <title>Radar de natalidad municipal</title>
 <meta name="description" content="Previsión abierta de los niños que entrarán en 1.º de primaria e infantil en cada municipio de la Comunidad de Madrid, con su error medido en cursos ya cerrados.">
 <meta name="color-scheme" content="light">
@@ -15,9 +16,9 @@
 <meta property="og:site_name" content="Radar de natalidad municipal">
 <meta property="og:title" content="En 2030, en el sur de Madrid, de cada 20 sillas de primero, 4 estarán vacías · Radar de natalidad municipal">
 <meta property="og:description" content="Unas 340 aulas de 1.º de primaria menos en la Comunidad de Madrid en 2030/31, y ya sabemos dónde. Previsión abierta por municipio, con su error medido en cursos ya cerrados.">
-<link rel="canonical" href="https://radar-natalidad-madrid.vercel.app/">
-<meta property="og:url" content="https://radar-natalidad-madrid.vercel.app/">
-<meta property="og:image" content="https://radar-natalidad-madrid.vercel.app/og.png?v=3">
+<link rel="canonical" href="https://radar-natalidad-agents.vercel.app/">
+<meta property="og:url" content="https://radar-natalidad-agents.vercel.app/">
+<meta property="og:image" content="https://radar-natalidad-agents.vercel.app/og.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,53 +26,52 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="En 2030, en el sur de Madrid, de cada 20 sillas de primero, 4 estarán vacías · Radar de natalidad municipal">
 <meta name="twitter:description" content="Unas 340 aulas de 1.º de primaria menos en la Comunidad de Madrid en 2030/31, y ya sabemos dónde. Previsión abierta por municipio, con su error medido.">
-<meta name="twitter:image" content="https://radar-natalidad-madrid.vercel.app/og.png?v=3">
+<meta name="twitter:image" content="https://radar-natalidad-agents.vercel.app/og.png?v=3">
 <meta name="twitter:image:alt" content="Veinte sillas de clase, cuatro vacías, y la frase «En 2030, en el sur de Madrid, de cada 20 sillas de primero, 4 estarán vacías.»">
+<script src="inicio.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Dataset",
-      "@id": "https://radar-natalidad-madrid.vercel.app/#dataset",
+      "@id": "https://radar-natalidad-agents.vercel.app/#dataset",
       "name": "Radar de natalidad municipal",
       "description": "Previsión abierta de los niños que entrarán en 1.º de primaria e infantil en cada municipio de la Comunidad de Madrid, con su error medido en cursos ya cerrados. Unas 340 aulas de 1.º de primaria menos en 2030/31: 6.812 alumnos menos que en 2024/25, un 11,6 % menos. 4,3 % de error mediano a cinco cursos en los 36 municipios grandes, frente al 16,1 % de suponer que nada cambia. Hecha solo con datos del catálogo de datos abiertos de la Comunidad de Madrid.",
-      "url": "https://radar-natalidad-madrid.vercel.app/",
+      "url": "https://radar-natalidad-agents.vercel.app/",
       "inLanguage": "es-ES",
-      "keywords": ["DATAMAD 2026", "datos abiertos", "Comunidad de Madrid", "natalidad", "matrícula", "1.º de primaria", "infantil", "previsión", "municipios"],
+      "keywords": ["datos abiertos", "Comunidad de Madrid", "natalidad", "matrícula", "1.º de primaria", "infantil", "previsión", "municipios"],
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
-      "creator": { "@id": "https://radar-natalidad-madrid.vercel.app/#autor" },
+      "creator": { "@id": "https://radar-natalidad-agents.vercel.app/#autor" },
       "spatialCoverage": { "@type": "Place", "name": "Comunidad de Madrid" },
       "temporalCoverage": "Curso base 2024/25; previsión de 1.º de primaria hasta 2030/31 y de infantil hasta 2027/28",
       "variableMeasured": ["Alumnos previstos de 1.º de primaria por municipio, con intervalo del 80 %", "Alumnos previstos de infantil (3 a 5 años) por municipio, con intervalo del 80 %"],
       "isBasedOn": { "@type": "DataCatalog", "name": "Catálogo de datos abiertos de la Comunidad de Madrid", "url": "https://datos.comunidad.madrid" },
       "distribution": [
-        { "@type": "DataDownload", "name": "API abierta: índice, licencias y fuentes", "encodingFormat": "application/json", "contentUrl": "https://radar-natalidad-madrid.vercel.app/api/v1/index.json" },
-        { "@type": "DataDownload", "name": "API abierta: toda la región", "encodingFormat": "application/json", "contentUrl": "https://radar-natalidad-madrid.vercel.app/api/v1/region.json" }
+        { "@type": "DataDownload", "name": "API abierta: índice, licencias y fuentes", "encodingFormat": "application/json", "contentUrl": "https://radar-natalidad-agents.vercel.app/api/v1/index.json" },
+        { "@type": "DataDownload", "name": "API abierta: toda la región", "encodingFormat": "application/json", "contentUrl": "https://radar-natalidad-agents.vercel.app/api/v1/region.json" }
       ]
     },
     {
       "@type": "SoftwareSourceCode",
-      "@id": "https://radar-natalidad-madrid.vercel.app/#codigo",
+      "@id": "https://radar-natalidad-agents.vercel.app/#codigo",
       "name": "Radar de natalidad municipal",
       "description": "Código que descarga los datos del catálogo de la Comunidad de Madrid, calcula las previsiones y sus intervalos, mide el error en cursos ya cerrados y genera esta web, su API y un servidor MCP. Se rehace desde cero con python -m radar todo.",
-      "codeRepository": "https://github.com/antonmareo10/datamad-radar-natalidad",
+      "codeRepository": "https://github.com/antonmareo10/radar-natalidad-agents",
       "programmingLanguage": "Python",
       "license": "https://opensource.org/licenses/MIT",
-      "author": { "@id": "https://radar-natalidad-madrid.vercel.app/#autor" },
+      "author": { "@id": "https://radar-natalidad-agents.vercel.app/#autor" },
       "inLanguage": "es-ES"
     },
     {
       "@type": "Person",
-      "@id": "https://radar-natalidad-madrid.vercel.app/#autor",
+      "@id": "https://radar-natalidad-agents.vercel.app/#autor",
       "name": "Antonio González Fernández"
     }
   ]
 }
 </script>
-<script>/* precarga la letra en la web publicada; en la copia sin internet (file://) el navegador la bloquearía */ if (location.protocol !== "file:") { var l = document.createElement("link"); l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = "fuentes/PublicSans.woff2"; document.head.appendChild(l); }</script>
-<script>/* movimiento: nunca en ?demo ni con «reducir movimiento»; sin esta clase la página queda quieta y completa */ (function () { var d = document.documentElement, q = function (s) { return window.matchMedia && window.matchMedia(s).matches; }; if (/[?&]demo(?:[=&]|$)/.test(location.search) || q("(prefers-reduced-motion: reduce)")) return; d.classList.add("mov"); if (q("(min-width: 900px) and (min-height: 620px)")) d.classList.add("mov-pin"); })();</script>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -82,12 +82,13 @@
     <div class="contenedor barra">
       <a class="titulo-marca" href="#principal">
         <svg class="marca" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="3.65" y="8.6" width="14.3" height="6.82" rx="2.2" fill="currentColor"/><rect x="2" y="20.26" width="17.6" height="4.62" rx="1.76" fill="currentColor"/><path d="M5.96 14.1V20.7M15.64 14.1V20.7M4.86 24.0V30.16M16.74 24.0V30.16" stroke="currentColor" stroke-width="3.19" stroke-linecap="round" fill="none"/><path d="M19.57 6.89A5.6 5.6 0 0 1 24.19 12.01M20.41 2.16A10.4 10.4 0 0 1 28.97 11.67" fill="none" stroke="#ff8f7a" stroke-width="2.8" stroke-linecap="round"/></svg>
-        <span class="marca-texto"><span class="marca-nombre">Radar de natalidad municipal</span><span class="antetitulo">Proyecto para DATAMAD 2026 con datos abiertos de la Comunidad de Madrid</span></span>
+        <span class="marca-texto"><span class="marca-nombre">Radar de natalidad municipal</span><span class="antetitulo" data-en="Open school-entry forecasts for the Madrid region, with agents">Previsión abierta con datos de la Comunidad de Madrid, con agentes</span></span>
       </a>
       <label class="capitulo"><span class="sr-only">Ir a un capítulo</span>
         <select id="capitulo" autocomplete="off">
           <option value="sillas" data-ir-a="principal">Las sillas</option>
           <option value="municipio" data-ir-a="tm">Tu municipio</option>
+          <option value="agentes" data-ir-a="agentes" data-en="The agents">Los agentes</option>
           <option value="funciona" data-ir-a="t-fiable">Cómo funciona</option>
           <option value="prueba" data-ir-a="t-prueba">La prueba</option>
           <option value="mapa" data-ir-a="mapa">El mapa</option>
@@ -95,7 +96,8 @@
         </select>
       </label>
       <div class="barra-acc">
-        <a class="pildora" href="#tm" data-foco="tm-buscar">Mira tu municipio</a>
+        <a class="idioma" id="idioma" href="?lang=en" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+        <button type="button" class="pildora pildora-ag" data-ask aria-controls="assistant" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="10" r="2.6" fill="currentColor"/><circle cx="16" cy="4.5" r="2.6" fill="currentColor"/><circle cx="16" cy="15.5" r="2.6" fill="currentColor"/><path d="M6.3 9 13.7 5.5M6.3 11l7.4 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-en="Ask the agents">Pregunta a los agentes</span></button>
         <button type="button" class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
       </div>
     </div>
@@ -143,6 +145,7 @@
     <div class="acciones">
       <a class="boton" href="#municipio=28058" data-ir="28058" data-destino="ficha">Ver Fuenlabrada</a>
       <a class="boton boton-sec" href="#municipio=28058" data-ir="28058" data-destino="acierto">¿Cómo habría acertado?</a>
+      <button type="button" class="boton boton-sec boton-ag" data-ask aria-controls="assistant" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="10" r="2.6" fill="currentColor"/><circle cx="16" cy="4.5" r="2.6" fill="currentColor"/><circle cx="16" cy="15.5" r="2.6" fill="currentColor"/><path d="M6.3 9 13.7 5.5M6.3 11l7.4 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-en="Ask the agents">Pregunta a los agentes</span></button>
     </div>
     <p class="baja-pista" aria-hidden="true"><span></span>Baja y mira dónde</p>
   </div>
@@ -152,18 +155,84 @@
   <nav class="contenedor" aria-label="Secciones de la página">
     <ul class="menu-lista">
       <li style="--k:0"><a href="#tm" data-foco="tm-buscar">Tu municipio</a></li>
+      <li style="--k:1"><a href="#agentes" data-en="The agents">Los agentes</a></li>
       <li style="--k:1"><a href="#mapa">El mapa 2025→2030</a></li>
       <li style="--k:2"><a href="#metodo">Cómo funciona</a></li>
       <li style="--k:3"><a href="#municipio=28058" data-ir="28058" data-destino="acierto">¿Cómo habría acertado?</a></li>
       <li style="--k:4"><a href="#reutiliza">API, MCP y datos</a></li>
       <li style="--k:5"><a href="#quien">Quién lo hace</a></li>
     </ul>
-    <p class="menu-pie">Proyecto para DATAMAD 2026 con datos abiertos de la Comunidad de Madrid</p>
+    <p class="menu-pie" data-en="Open school-entry forecasts from the Madrid region's open data, with agents">Previsión abierta con datos de la Comunidad de Madrid, con agentes</p>
   </nav>
 </div>
 
 <main id="principal">
   <noscript><p class="contenedor aviso">La página necesita JavaScript para dibujar el mapa y las fichas. Las tablas completas están en la carpeta <code>resultados/</code> del repositorio.</p></noscript>
+
+
+  <section id="agentes" class="bloque agentes" aria-labelledby="t-agentes" data-cap="agentes">
+    <div class="contenedor">
+      <p class="kicker" data-en="The agents">Los agentes</p>
+      <h2 id="t-agentes" data-en="No number without its interval. No forecast without its track record.">Ningún número sin su intervalo. Ninguna previsión sin su historial.</h2>
+      <p class="lead" data-en="Two agents answer questions about the forecasts on this page. One reads the figures and moves the page. The other knows only how far off the method has been in school years that have already closed, and it has to be asked before any forecast is given. Then a program, not a model, checks the answer against the data and prints the result under it.">Dos agentes responden preguntas sobre las previsiones de esta página. Uno lee las cifras y mueve la página. El otro solo sabe cuánto se ha equivocado el método en cursos que ya han cerrado, y hay que preguntarle antes de dar una previsión. Después un programa, no un modelo, comprueba la respuesta contra los datos y deja el resultado debajo.</p>
+
+      <div class="ag-preguntas" role="group" aria-labelledby="ag-preg-t">
+        <span id="ag-preg-t" class="ag-preg-t" data-en="Try one:">Prueba una:</span>
+        <button type="button" class="ag-q" data-question="¿Cuántos niños empezarán primaria en Fuenlabrada en 2030?" data-question-en="How many children will start primary school in Fuenlabrada in 2030?" data-en="How many children will start primary school in Fuenlabrada in 2030?">¿Cuántos niños empezarán primaria en Fuenlabrada en 2030?</button>
+        <button type="button" class="ag-q" data-question="¿Dónde bajará más 1.º de primaria de aquí a 2030?" data-question-en="Where in the Madrid region will first grade shrink the most by 2030?" data-en="Where will first grade shrink the most by 2030?">¿Dónde bajará más 1.º de primaria de aquí a 2030?</button>
+        <button type="button" class="ag-q" data-question="¿Cuántas aulas de primero son en Getafe, a 25 alumnos por aula?" data-question-en="How many first-grade classrooms is that in Getafe, at 25 pupils per classroom?" data-en="How many classrooms is that in Getafe, at 25 pupils each?">¿Cuántas aulas son en Getafe, a 25 alumnos por aula?</button>
+        <button type="button" class="ag-q" data-question="¿Es fiable la previsión de un pueblo pequeño como Anchuelo?" data-question-en="How reliable is the forecast for a small town such as Anchuelo?" data-en="How reliable is it for a small town such as Anchuelo?">¿Es fiable en un pueblo pequeño como Anchuelo?</button>
+        <button type="button" class="ag-q ag-q-no" data-question="¿Qué colegios de Móstoles habría que cerrar?" data-question-en="Which primary schools in Móstoles should close?" data-en="Which schools in Móstoles should close? (it will not say)">¿Qué colegios de Móstoles habría que cerrar? (no lo dirá)</button>
+      </div>
+
+      <div class="ag-rejilla">
+        <figure class="ag-esquema" aria-labelledby="ag-esq-pie">
+          <ol class="ag-pasos">
+            <li class="ag-caja ag-visitante"><b data-en="You ask">Tú preguntas</b><span data-en="in this page's chat, in English or Spanish, with your own model key">en el chat de esta página, en español o en inglés, con tu propia clave de modelo</span></li>
+            <li class="ag-caja ag-agente"><b><code>radar_guide</code></b><span data-en="reads the forecasts and moves the page">lee las previsiones y mueve la página</span>
+              <ul class="ag-tools"><li>find_forecast</li><li>get_region_outlook</li><li>rank_changes</li><li>count_classrooms</li><li class="ag-escribe" data-en="show_on_page · changes the page">show_on_page · cambia la página</li></ul></li>
+            <li class="ag-caja ag-agente"><b><code>track_record_auditor</code></b><span data-en="knows how far off the method has been, and nothing else">sabe cuánto se ha equivocado el método, y nada más</span>
+              <ul class="ag-tools"><li>get_track_record</li><li>get_method</li><li>check_answer</li></ul></li>
+            <li class="ag-caja ag-codigo"><b data-en="Forecast check · code">Comprobación · código</b><span data-en="six rules, run in your browser on every answer; no model can talk it round">seis reglas que corren en tu navegador sobre cada respuesta; ningún modelo puede convencerlo</span></li>
+          </ol>
+          <figcaption id="ag-esq-pie" data-en="Each agent gets only the site actions on its list. The guide cannot read the track record itself: it has to ask.">Cada agente recibe solo las acciones del sitio de su lista. La guía no puede leer el historial por su cuenta: tiene que preguntar.</figcaption>
+        </figure>
+
+        <div class="ag-reglas">
+          <h3 data-en="What the code checks in every answer">Lo que el código comprueba en cada respuesta</h3>
+          <ol class="ag-lista">
+            <li data-en="<b>Every figure is in the data</b> the tools returned for this answer, or in your question.">Que <b>cada cifra esté en los datos</b> que las herramientas devolvieron para esa respuesta, o en tu pregunta.</li>
+            <li data-en="<b>Every forecast has both ends</b> of its 80% interval.">Que <b>cada previsión lleve los dos extremos</b> de su intervalo del 80 %.</li>
+            <li data-en="<b>The track record is stated</b>: an error figure measured on closed school years.">Que <b>se diga el historial</b>: una cifra de error medida en cursos ya cerrados.</li>
+            <li data-en="<b>It is worded as a forecast</b>, never as a certainty.">Que <b>se hable de previsión</b>, nunca de certeza.</li>
+            <li data-en="<b>Warnings are passed on</b>: small town, poor record there.">Que <b>se pasen los avisos</b>: municipio pequeño, mal historial allí.</li>
+            <li data-en="<b>No verdict on schools</b>: it never says a school should close.">Que <b>no haya veredictos sobre colegios</b>: nunca dice que uno deba cerrar.</li>
+          </ol>
+          <p class="nota" data-en="The check cannot tell whether an answer is the best possible one. It can tell that a figure is not in the data.">La comprobación no sabe si una respuesta es la mejor posible. Sí sabe cuándo una cifra no está en los datos.</p>
+        </div>
+      </div>
+
+      <div class="ag-runs" id="ag-runs" aria-labelledby="t-runs">
+        <h3 id="t-runs" data-en="Real runs, recorded">Ejecuciones reales, grabadas</h3>
+        <p class="nota" id="ag-runs-nota" data-en="No model key? These are real conversations recorded on this page with a small open model running on a laptop. The steps and the answers are shown as they happened, with the waits cut. The check under each answer runs again now, in your browser.">¿Sin clave de modelo? Estas son conversaciones reales grabadas en esta página con un modelo abierto pequeño en un portátil. Los pasos y las respuestas se enseñan como ocurrieron, sin las esperas. La comprobación de debajo de cada respuesta se vuelve a ejecutar ahora, en tu navegador.</p>
+        <div class="ag-runs-lista" id="ag-runs-lista"></div>
+      </div>
+
+      <div class="ag-otros">
+        <h3 data-en="For other agents and other sites">Para otros agentes y otros sitios</h3>
+        <p data-en="The network is published as plain files, so another site's assistant can run it after its visitor approves, and never sees your model key. <a href='https://mi-cole-2030.vercel.app/'>Mi cole en 2030</a>, a second site on another origin, does exactly that: a school head enters the school's own first-grade pupils and its agent asks this network for the town's forecast.">La red está publicada como ficheros, así que el asistente de otro sitio puede ejecutarla cuando su visitante lo aprueba, sin ver nunca tu clave de modelo. <a href="https://mi-cole-2030.vercel.app/">Mi cole en 2030</a>, un segundo sitio en otro origen, hace justo eso: la dirección de un colegio escribe sus alumnos de primero y su agente le pide a esta red la previsión del municipio.</p>
+        <ul class="ag-ficheros">
+          <li><a href="agent-manifest.json"><code>agent-manifest.json</code></a></li>
+          <li><a href="radar_guide.hocon"><code>radar_guide.hocon</code></a></li>
+          <li><a href="radar_guide.network.json"><code>radar_guide.network.json</code></a></li>
+          <li><a href="links.json"><code>links.json</code></a></li>
+          <li><a href="bridge/bridge-actions.js"><code>bridge/bridge-actions.js</code></a></li>
+          <li><a href="skills/radar-natalidad/SKILL.md"><code>SKILL.md</code></a></li>
+          <li><a href="#reutiliza" data-en="MCP server and open API">Servidor MCP y API abierta</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="tramo tramo-mapa" aria-labelledby="t-aulas">
     <div class="contenedor tramo-mapa-rejilla">
@@ -267,7 +336,7 @@
       <h2 id="t-mapa">¿Cuántos niños empezarán el colegio en cada municipio?</h2>
       <p class="lead">El color muestra el cambio previsto frente al curso <span data-r="base"></span>, el último con matrícula publicada. Toca un municipio o elígelo en la lista para ver su ficha.</p>
 
-      <form class="controles" id="controles" onsubmit="return false">
+      <form class="controles" id="controles">
         <fieldset class="segmentado">
           <legend>Etapa</legend>
           <label><input type="radio" name="nivel" value="p1" checked><span>1.º de primaria</span></label>
@@ -435,23 +504,23 @@
       <div class="dos-columnas reutiliza">
         <div>
           <h3>API abierta</h3>
-          <p>Rutas bajo <code class="url">https://radar-natalidad-madrid.vercel.app/api/v1/</code></p>
+          <p>Rutas bajo <code class="url">https://radar-natalidad-agents.vercel.app/api/v1/</code></p>
           <dl class="rutas">
             <div><dt><a href="api/v1/index.json"><code>index.json</code></a></dt><dd>Metadatos, licencias, fuentes oficiales y lista de municipios.</dd></div>
             <div><dt><a href="api/v1/region.json"><code>region.json</code></a></dt><dd>Toda la región: serie, previsión con intervalo y ranking de cambios.</dd></div>
             <div><dt><a href="api/v1/municipios/28058.json" id="ruta-municipio"><code>municipios/{código INE}.json</code></a></dt><dd>Un municipio: serie, previsión de 1.º y de infantil con intervalos, error del backtest y avisos.</dd></div>
-            <div><dt><a href="api/v1/sdm/observaciones_1o.json"><code>sdm/observaciones_1o.json</code></a></dt><dd>Las previsiones de 1.º también en el estándar Smart Data Models (FIWARE): una observación estadística SDMX por municipio y curso, con su intervalo, lista para plataformas NGSI-LD. <a href="https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/docs/SMART_DATA_MODELS.md">Qué modelo y por qué</a>.</dd></div>
+            <div><dt><a href="api/v1/sdm/observaciones_1o.json"><code>sdm/observaciones_1o.json</code></a></dt><dd>Las previsiones de 1.º también en el estándar Smart Data Models (FIWARE): una observación estadística SDMX por municipio y curso, con su intervalo, lista para plataformas NGSI-LD. <a href="https://github.com/antonmareo10/radar-natalidad-agents/blob/main/docs/SMART_DATA_MODELS.md">Qué modelo y por qué</a>.</dd></div>
           </dl>
           <div class="codigo">
             <div class="codigo-cab"><span>Terminal</span><button type="button" class="copiar" data-copia="cod-curl">Copiar</button></div>
-            <pre><code id="cod-curl">curl https://radar-natalidad-madrid.vercel.app/api/v1/municipios/28079.json</code></pre>
+            <pre><code id="cod-curl">curl https://radar-natalidad-agents.vercel.app/api/v1/municipios/28079.json</code></pre>
           </div>
           <figure class="respuesta-caja">
             <figcaption class="respuesta-cab"><span>Respuesta para <strong id="probar-nombre">Madrid</strong>, el municipio elegido en el mapa</span><a id="respuesta-abrir" href="api/v1/municipios/28079.json">Abrir el JSON</a></figcaption>
             <pre class="respuesta" id="respuesta" tabindex="0" aria-label="Respuesta JSON de la API" hidden></pre>
             <p class="nota" id="respuesta-estado">La respuesta se carga al llegar a esta sección y cambia al elegir otro municipio.</p>
           </figure>
-          <p><a href="https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/docs/API.md">Documentación de la API: esquema completo y ejemplos</a></p>
+          <p><a href="https://github.com/antonmareo10/radar-natalidad-agents/blob/main/docs/API.md">Documentación de la API: esquema completo y ejemplos</a></p>
           <p class="nota">Si reutilizas las cifras, cita «Radar de natalidad municipal, a partir de datos abiertos de la Comunidad de Madrid (datos.comunidad.madrid)». Datos con licencia CC BY 4.0 y código con licencia MIT.</p>
         </div>
         <div>
@@ -486,7 +555,7 @@
             <p class="llamada">El asistente llama a <code>prevision_municipio(municipio="Fuenlabrada", nivel="1o")</code>, que responde, entre otras líneas:</p>
             <pre class="respuesta-mcp" id="ejemplo-mcp"></pre>
           </figure>
-          <p><a href="https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/mcp_server/README.md">Instalación del servidor MCP y ejemplo completo</a></p>
+          <p><a href="https://github.com/antonmareo10/radar-natalidad-agents/blob/main/mcp_server/README.md">Instalación del servidor MCP y ejemplo completo</a></p>
         </div>
       </div>
     </div>
@@ -499,26 +568,45 @@
       <p>Todos los ficheros se descargan de su URL oficial en el catálogo de la Comunidad de Madrid. La fecha es la de la descarga que generó esta versión.</p>
       <p class="desliza" aria-hidden="true">desliza →</p>
       <div class="tabla-scroll"><table class="tabla" id="tabla-fuentes"></table></div>
-      <p class="nota">Código con licencia MIT (<a href="https://github.com/antonmareo10/datamad-radar-natalidad">repositorio en GitHub</a>). Tablas derivadas con licencia CC BY 4.0, citando como fuente original a la Comunidad de Madrid (datos.comunidad.madrid). Los límites municipales son la capa «Municipios y Distritos de Madrid (2020)» del mismo catálogo (CC BY); los 21 distritos de la capital se funden en uno y las líneas se simplifican para el mapa. Datos generados el <span data-r="generado"></span>.</p>
+      <p class="nota">Código con licencia MIT (<a href="https://github.com/antonmareo10/radar-natalidad-agents">repositorio en GitHub</a>). Tablas derivadas con licencia CC BY 4.0, citando como fuente original a la Comunidad de Madrid (datos.comunidad.madrid). Los límites municipales son la capa «Municipios y Distritos de Madrid (2020)» del mismo catálogo (CC BY); los 21 distritos de la capital se funden en uno y las líneas se simplifican para el mapa. Datos generados el <span data-r="generado"></span>.</p>
     </div>
   </section>
 </main>
 
-<aside class="proximo pizarra" id="proximo" aria-label="Próximo paso" hidden>
-  <a href="#uso"><span class="proximo-etq">Próximo paso propuesto</span><span class="proximo-txt">Piloto en el sur</span></a>
+<aside class="proximo pizarra" id="proximo" aria-label="Pregunta a los agentes" hidden>
+  <a href="#agentes" data-ask><span class="proximo-etq" data-en="Two agents and a check by code">Dos agentes y una comprobación por código</span><span class="proximo-txt" data-en="Ask about your town">Pregunta por tu municipio</span></a>
   <button type="button" id="proximo-cerrar" aria-label="Cerrar este aviso">×</button>
+</aside>
+
+<aside id="assistant" class="assistant" aria-labelledby="assistant-heading" hidden>
+  <div class="assistant-head">
+    <h2 id="assistant-heading" data-en="Ask the agents">Pregunta a los agentes</h2>
+    <button id="assistant-close" type="button" aria-label="Cerrar · Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  </div>
+  <p class="assistant-lead" data-en="One agent reads the forecasts and moves this page; the other tells it how far off the method has been. A program checks every answer against the data before you rely on it.">Un agente lee las previsiones y mueve esta página; el otro le dice cuánto se ha equivocado el método. Un programa comprueba cada respuesta contra los datos antes de que te fíes de ella.</p>
+  <p class="assistant-note" data-en="Your messages and the data the agents read go to the AI provider you choose below, with your own key, which stays in this browser.">Tus mensajes y los datos que leen los agentes van al proveedor de IA que elijas abajo, con tu propia clave, que se queda en este navegador.</p>
+  <p id="assistant-status" role="status"></p>
+  <div class="assistant-ejemplos" id="assistant-ejemplos"></div>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div data-ns-slot="chat"></div>
+    <details class="assistant-agents"><summary data-en="Agents at work and traces">Agentes trabajando y trazas</summary><div data-ns-slot="agents"></div></details>
+    <div data-ns-slot="settings"></div>
+  </div>
 </aside>
 
 <footer class="pie" id="quien">
   <div class="contenedor">
-    <p>Radar de natalidad municipal · Proyecto para DATAMAD 2026 de Antonio González Fernández. Código con licencia MIT en <a href="https://github.com/antonmareo10/datamad-radar-natalidad">github.com/antonmareo10/datamad-radar-natalidad</a>; tablas derivadas CC BY 4.0. Las cifras las recalcula <code>python -m radar todo</code> y las vigilan los tests.</p>
+    <p data-en="Radar de natalidad municipal · by Antonio González Fernández. It was first built in November 2026 for DATAMAD 2026, an open data contest; the agents (the network, the site actions, the check by code, the MCP server on the web and the companion site) were added in December 2026. The browser agent runtime is the one in the <code>agentify-website</code> skill (Apache-2.0), unchanged. Code under the MIT licence at <a href='https://github.com/antonmareo10/radar-natalidad-agents'>github.com/antonmareo10/radar-natalidad-agents</a>; derived tables CC BY 4.0. The figures are recomputed by <code>python -m radar todo</code> and watched by the tests.">Radar de natalidad municipal · de Antonio González Fernández. Nació en noviembre de 2026 para el concurso de datos abiertos DATAMAD 2026; los agentes (la red, las acciones del sitio, la comprobación por código, el servidor MCP en la web y el sitio compañero) se añadieron en diciembre de 2026. El runtime de agentes del navegador es el de la skill <code>agentify-website</code> (Apache-2.0), sin cambios. Código con licencia MIT en <a href="https://github.com/antonmareo10/radar-natalidad-agents">github.com/antonmareo10/radar-natalidad-agents</a>; tablas derivadas CC BY 4.0. Las cifras las recalcula <code>python -m radar todo</code> y las vigilan los tests.</p>
   </div>
 </footer>
 
 <script src="datos/radar.js"></script>
+<script src="en.js"></script>
 <script src="app.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/scrollama.min.js"></script>
 <script src="movimiento.js"></script>
+<script type="module" src="site.js"></script>
 </body>
 </html>

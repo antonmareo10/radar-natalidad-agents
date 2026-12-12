@@ -11,7 +11,7 @@ Previsión abierta de cuántos niños entrarán en 1.º de primaria (hasta 2030/
 
 **Probado en cursos ya cerrados:** 4,3 % de error mediano a cinco cursos en los 36 municipios grandes, frente al 16,1 % de suponer que nada cambia; los intervalos del 80 %, calculados sin la base que se evalúa, contienen al real en el 78,2 % de los casos; para 2025/26, sin usar ese dato, prevé 56.969 alumnos de 1.º y la cifra provisional publicada es 56.482 (+0,9 %).
 
-Web: https://radar-natalidad-madrid.vercel.app · API abierta: https://radar-natalidad-madrid.vercel.app/api/v1/ ([documentación](docs/API.md)) · Resumen en texto plano: https://radar-natalidad-madrid.vercel.app/llms.txt
+Web: https://radar-natalidad-agents.vercel.app · API abierta: https://radar-natalidad-agents.vercel.app/api/v1/ ([documentación](docs/API.md)) · Resumen en texto plano: https://radar-natalidad-agents.vercel.app/llms.txt
 
 Proyecto para DATAMAD 2026 de Antonio González Fernández. Código con licencia MIT; tablas derivadas CC BY 4.0. Las cifras las recalcula `python -m radar todo` y las vigilan los tests.
 
