@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de natalidad municipal</title>
+<meta name="description" content="Previsión abierta de los niños que entrarán en 1.º de primaria e infantil en cada municipio de la Comunidad de Madrid, con su error medido en cursos ya cerrados.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c5cab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Radar de natalidad municipal">
+<meta property="og:title" content="En 2030, en el sur de Madrid, de cada 20 sillas de primero, 4 estarán vacías · Radar de natalidad municipal">
+<meta property="og:description" content="Unas 340 aulas de 1.º de primaria menos en la Comunidad de Madrid en 2030/31, y ya sabemos dónde. Previsión abierta por municipio, con su error medido en cursos ya cerrados.">
+<link rel="canonical" href="https://radar-natalidad-madrid.vercel.app/">
+<meta property="og:url" content="https://radar-natalidad-madrid.vercel.app/">
+<meta property="og:image" content="https://radar-natalidad-madrid.vercel.app/og.png?v=3">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Veinte sillas de una clase de 1.º de primaria vistas desde atrás, cuatro de ellas vacías, junto a la frase «En 2030, en el sur de Madrid, de cada 20 sillas de primero, 4 estarán vacías.»">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="En 2030, en el sur de Madrid, de cada 20 sillas de primero, 4 estarán vacías · Radar de natalidad municipal">
+<meta name="twitter:description" content="Unas 340 aulas de 1.º de primaria menos en la Comunidad de Madrid en 2030/31, y ya sabemos dónde. Previsión abierta por municipio, con su error medido.">
+<meta name="twitter:image" content="https://radar-natalidad-madrid.vercel.app/og.png?v=3">
+<meta name="twitter:image:alt" content="Veinte sillas de clase, cuatro vacías, y la frase «En 2030, en el sur de Madrid, de cada 20 sillas de primero, 4 estarán vacías.»">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "@id": "https://radar-natalidad-madrid.vercel.app/#dataset",
+      "name": "Radar de natalidad municipal",
+      "description": "Previsión abierta de los niños que entrarán en 1.º de primaria e infantil en cada municipio de la Comunidad de Madrid, con su error medido en cursos ya cerrados. Unas 340 aulas de 1.º de primaria menos en 2030/31: 6.812 alumnos menos que en 2024/25, un 11,6 % menos. 4,3 % de error mediano a cinco cursos en los 36 municipios grandes, frente al 16,1 % de suponer que nada cambia. Hecha solo con datos del catálogo de datos abiertos de la Comunidad de Madrid.",
+      "url": "https://radar-natalidad-madrid.vercel.app/",
+      "inLanguage": "es-ES",
+      "keywords": ["DATAMAD 2026", "datos abiertos", "Comunidad de Madrid", "natalidad", "matrícula", "1.º de primaria", "infantil", "previsión", "municipios"],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "creator": { "@id": "https://radar-natalidad-madrid.vercel.app/#autor" },
+      "spatialCoverage": { "@type": "Place", "name": "Comunidad de Madrid" },
+      "temporalCoverage": "Curso base 2024/25; previsión de 1.º de primaria hasta 2030/31 y de infantil hasta 2027/28",
+      "variableMeasured": ["Alumnos previstos de 1.º de primaria por municipio, con intervalo del 80 %", "Alumnos previstos de infantil (3 a 5 años) por municipio, con intervalo del 80 %"],
+      "isBasedOn": { "@type": "DataCatalog", "name": "Catálogo de datos abiertos de la Comunidad de Madrid", "url": "https://datos.comunidad.madrid" },
+      "distribution": [
+        { "@type": "DataDownload", "name": "API abierta: índice, licencias y fuentes", "encodingFormat": "application/json", "contentUrl": "https://radar-natalidad-madrid.vercel.app/api/v1/index.json" },
+        { "@type": "DataDownload", "name": "API abierta: toda la región", "encodingFormat": "application/json", "contentUrl": "https://radar-natalidad-madrid.vercel.app/api/v1/region.json" }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://radar-natalidad-madrid.vercel.app/#codigo",
+      "name": "Radar de natalidad municipal",
+      "description": "Código que descarga los datos del catálogo de la Comunidad de Madrid, calcula las previsiones y sus intervalos, mide el error en cursos ya cerrados y genera esta web, su API y un servidor MCP. Se rehace desde cero con python -m radar todo.",
+      "codeRepository": "https://github.com/antonmareo10/datamad-radar-natalidad",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://radar-natalidad-madrid.vercel.app/#autor" },
+      "inLanguage": "es-ES"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://radar-natalidad-madrid.vercel.app/#autor",
+      "name": "Antonio González Fernández"
+    }
+  ]
+}
+</script>
+<script>/* precarga la letra en la web publicada; en la copia sin internet (file://) el navegador la bloquearía */ if (location.protocol !== "file:") { var l = document.createElement("link"); l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = "fuentes/PublicSans.woff2"; document.head.appendChild(l); }</script>
+<script>/* movimiento: nunca en ?demo ni con «reducir movimiento»; sin esta clase la página queda quieta y completa */ (function () { var d = document.documentElement, q = function (s) { return window.matchMedia && window.matchMedia(s).matches; }; if (/[?&]demo(?:[=&]|$)/.test(location.search) || q("(prefers-reduced-motion: reduce)")) return; d.classList.add("mov"); if (q("(min-width: 900px) and (min-height: 620px)")) d.classList.add("mov-pin"); })();</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="cabecera pizarra" data-cap="sillas">
+  <div class="barra-fija" id="barra">
+    <div class="contenedor barra">
+      <a class="titulo-marca" href="#principal">
+        <svg class="marca" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="3.65" y="8.6" width="14.3" height="6.82" rx="2.2" fill="currentColor"/><rect x="2" y="20.26" width="17.6" height="4.62" rx="1.76" fill="currentColor"/><path d="M5.96 14.1V20.7M15.64 14.1V20.7M4.86 24.0V30.16M16.74 24.0V30.16" stroke="currentColor" stroke-width="3.19" stroke-linecap="round" fill="none"/><path d="M19.57 6.89A5.6 5.6 0 0 1 24.19 12.01M20.41 2.16A10.4 10.4 0 0 1 28.97 11.67" fill="none" stroke="#ff8f7a" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <span class="marca-texto"><span class="marca-nombre">Radar de natalidad municipal</span><span class="antetitulo">Proyecto para DATAMAD 2026 con datos abiertos de la Comunidad de Madrid</span></span>
+      </a>
+      <label class="capitulo"><span class="sr-only">Ir a un capítulo</span>
+        <select id="capitulo" autocomplete="off">
+          <option value="sillas" data-ir-a="principal">Las sillas</option>
+          <option value="municipio" data-ir-a="tm">Tu municipio</option>
+          <option value="funciona" data-ir-a="t-fiable">Cómo funciona</option>
+          <option value="prueba" data-ir-a="t-prueba">La prueba</option>
+          <option value="mapa" data-ir-a="mapa">El mapa</option>
+          <option value="datos" data-ir-a="reutiliza">Datos y API</option>
+        </select>
+      </label>
+      <div class="barra-acc">
+        <a class="pildora" href="#tm" data-foco="tm-buscar">Mira tu municipio</a>
+        <button type="button" class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="contenedor heroe">
+    <h1 class="titular"><span class="pal" style="--w:0"><span>En</span></span> <span class="pal" style="--w:1"><span>2030,</span></span> <span class="pal" style="--w:2"><span>en</span></span> <span class="pal" style="--w:3"><span>el</span></span> <span class="pal" style="--w:4"><span>sur</span></span> <span class="pal" style="--w:5"><span>de</span></span> <span class="pal" style="--w:6"><span>Madrid,</span></span> <span class="pal" style="--w:7"><span>de</span></span> <span class="pal" style="--w:8"><span>cada</span></span> <span class="pal" style="--w:9"><span>20&nbsp;sillas</span></span> <span class="pal" style="--w:10"><span>de</span></span> <span class="pal" style="--w:11"><span>primero,</span></span> <span class="pal clave" style="--w:12"><span>4&nbsp;estarán</span></span> <span class="pal clave" style="--w:13"><span>vacías.</span></span></h1>
+    <p class="heroe-sub">Previsión abierta de alumnos de 1.º en los <span data-r="resumen.proyeccion_1o.municipios_con_colegio">136</span> municipios con colegio hasta <span data-r="cursos_p1.-1">2030/31</span>, con su error medido. Solo datos abiertos de la Comunidad de Madrid.</p>
+    <figure class="aula">
+      <svg class="aula-sillas" viewBox="0 0 272 286" width="272" height="286" role="img" aria-labelledby="aula-titulo">
+        <title id="aula-titulo">Veinte sillas de una clase de 1.º de primaria vistas desde atrás: dieciséis con un niño y cuatro vacías, como el −21 % previsto en el área Sur.</title>
+          <g class="silla" transform="translate(8 6)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(62 6)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(116 6)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla vacia" style="--i:0" transform="translate(170 6)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><circle class="hueco" cx="20" cy="11" r="8"/><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(224 6)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(8 78)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla vacia" style="--i:1" transform="translate(62 78)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><circle class="hueco" cx="20" cy="11" r="8"/><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(116 78)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(170 78)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(224 78)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(8 150)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(62 150)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(116 150)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(170 150)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla vacia" style="--i:2" transform="translate(224 150)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><circle class="hueco" cx="20" cy="11" r="8"/><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla vacia" style="--i:3" transform="translate(8 222)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><circle class="hueco" cx="20" cy="11" r="8"/><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(62 222)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(116 222)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(170 222)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+          <g class="silla" transform="translate(224 222)"><g class="nino"><circle cx="20" cy="11" r="8"/><path d="M5 37C5 26 11 21 20 21S35 26 35 37Z"/></g><rect class="respaldo" x="3" y="27" width="34" height="15" rx="3"/><rect class="asiento" x="1" y="44" width="38" height="4" rx="2"/><path class="patas" d="M6 48v9M34 48v9"/></g>
+      </svg>
+      <button type="button" class="mira" id="mira" aria-pressed="true">Ver 2030</button>
+      <figcaption class="aula-pie" aria-hidden="true"><span class="ley-nino">un alumno</span><span class="ley-vacia" id="tm-ley"><span>una silla vacía en <span data-r="cursos_p1.-1">2030/31</span></span></span></figcaption>
+      <form class="tm" id="tm" role="search" action="#" autocomplete="off">
+        <label class="tm-etq" for="tm-buscar">¿Y en tu municipio?</label>
+        <div class="tm-fila">
+          <input class="tm-campo" id="tm-buscar" name="m" type="text" list="tm-lista" placeholder="Escribe su nombre" inputmode="search" enterkeyhint="search" spellcheck="false" autocapitalize="words" aria-describedby="tm-texto">
+          <button class="tm-ver" type="submit">Ver</button>
+        </div>
+        <datalist id="tm-lista"></datalist>
+      </form>
+      <p class="tm-texto" id="tm-texto" aria-live="polite">La media del área Sur: <strong><span data-r="resumen.proyeccion_1o.por_area_cambio_pct.Sur" data-f="pct">−21 %</span></strong> en 1.º de primaria de <span data-r="base">2024/25</span> a <span data-r="cursos_p1.-1">2030/31</span>. Escribe tu municipio y la clase se redibuja con sus alumnos, su intervalo y su incertidumbre.</p>
+      <p class="tm-pie"><a class="tm-ficha" id="tm-ficha" href="#mapa" hidden>Ver su ficha →</a></p>
+    </figure>
+    <div class="acciones">
+      <a class="boton" href="#municipio=28058" data-ir="28058" data-destino="ficha">Ver Fuenlabrada</a>
+      <a class="boton boton-sec" href="#municipio=28058" data-ir="28058" data-destino="acierto">¿Cómo habría acertado?</a>
+    </div>
+    <p class="baja-pista" aria-hidden="true"><span></span>Baja y mira dónde</p>
+  </div>
+</header>
+
+<div class="menu pizarra" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <nav class="contenedor" aria-label="Secciones de la página">
+    <ul class="menu-lista">
+      <li style="--k:0"><a href="#tm" data-foco="tm-buscar">Tu municipio</a></li>
+      <li style="--k:1"><a href="#mapa">El mapa 2025→2030</a></li>
+      <li style="--k:2"><a href="#metodo">Cómo funciona</a></li>
+      <li style="--k:3"><a href="#municipio=28058" data-ir="28058" data-destino="acierto">¿Cómo habría acertado?</a></li>
+      <li style="--k:4"><a href="#reutiliza">API, MCP y datos</a></li>
+      <li style="--k:5"><a href="#quien">Quién lo hace</a></li>
+    </ul>
+    <p class="menu-pie">Proyecto para DATAMAD 2026 con datos abiertos de la Comunidad de Madrid</p>
+  </nav>
+</div>
+
+<main id="principal">
+  <noscript><p class="contenedor aviso">La página necesita JavaScript para dibujar el mapa y las fichas. Las tablas completas están en la carpeta <code>resultados/</code> del repositorio.</p></noscript>
+
+  <section class="tramo tramo-mapa" aria-labelledby="t-aulas">
+    <div class="contenedor tramo-mapa-rejilla">
+      <div class="tramo-mapa-texto">
+        <div class="tarjeta-paso">
+        <p class="kicker">La previsión</p>
+        <h2 id="t-aulas" class="frase">Unas <span data-r="aulas_menos">340</span> aulas de primero menos en 2030, y ya sabemos dónde.</h2>
+        </div>
+        <div class="tarjeta-paso">
+        <p class="frase-sub">Son <span data-r="alumnos_menos">6.812</span> alumnos de 1.º menos que en <span data-r="base">2024/25</span>, a 20 por aula. Con un margen del 80&nbsp;%, entre <span data-r="menos_lo">1.388</span> y <span data-r="menos_hi">12.314</span> menos.</p>
+        </div>
+        <div class="tarjeta-paso">
+        <p class="paso-sur">Área Sur: <strong><span data-r="resumen.proyeccion_1o.por_area_cambio_pct.Sur" data-f="pct1">−21,0 %</span></strong> en 1.º de primaria, de <span data-r="base">2024/25</span> a <span data-r="cursos_p1.-1">2030/31</span>.</p>
+        <p class="portada-pie">
+          <span class="portada-escala" aria-hidden="true"><i style="background:#8f2a24"></i><i style="background:#c2453b"></i><i style="background:#e2786b"></i><i style="background:#f3b6ab"></i><i style="background:#e6e4dd"></i><i style="background:#c3dbf7"></i><i style="background:#86b6ef"></i><i style="background:#3987e5"></i></span>
+          <span>1.º de primaria, <span data-r="cursos_p1.-1">2030/31</span> frente a <span data-r="base">2024/25</span>: <b class="baja">rojo, baja</b>; <b class="sube">azul, sube</b>; atenuado, el intervalo incluye que no cambie. Toca un municipio para ver su ficha.</span>
+        </p>
+        </div>
+      </div>
+      <figure class="heroe-mapa">
+        <div class="lineas" aria-hidden="true"><p class="linea-a"><span>Los niños de 2030 ya han nacido</span><span>Los niños de 2030 ya han nacido</span><span>Los niños de 2030 ya han nacido</span><span>Los niños de 2030 ya han nacido</span><span>Los niños de 2030 ya han nacido</span></p><p class="linea-b"><span>Unas <span data-r="aulas_menos">340</span> aulas menos</span><span>Y ya sabemos dónde</span><span>Unas <span data-r="aulas_menos">340</span> aulas menos</span><span>Y ya sabemos dónde</span><span>Unas <span data-r="aulas_menos">340</span> aulas menos</span><span>Y ya sabemos dónde</span></p></div>
+        <div class="portada-caja">
+          <svg id="svg-portada" viewBox="0 0 1000 1094" role="img" aria-labelledby="portada-titulo"><title id="portada-titulo">Mapa del cambio previsto en 1.º de primaria por municipio. Toca un municipio para ver su ficha.</title></svg>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="declaracion pizarra" aria-labelledby="t-fiable" data-cap="funciona">
+    <div class="contenedor">
+      <h2 id="t-fiable" class="declara">Los niños de <span data-r="anio_ancla">2030</span> <em>ya han nacido:</em> <em>se cuentan.</em></h2>
+    </div>
+  </section>
+
+  <section class="tramo tramo-fiable" aria-label="Cómo se calcula" data-cap="funciona">
+    <div class="contenedor">
+      <p class="kicker">El método</p>
+      <figure class="flujo" aria-labelledby="flujo-pie">
+        <ol class="flujo-pasos">
+          <li class="paso" style="--k:0">
+            <svg class="paso-ico" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M10 24A14 14 0 0 1 24 10V24Z"/><path d="M10 24H38A14 12 0 0 1 10 24Z"/><path d="M38 24L44 14"/><circle cx="16" cy="42" r="4"/><circle cx="32" cy="42" r="4"/></svg>
+            <span class="paso-num"><span data-r="municipios.28058.nac.-1" data-f="int">1.132</span></span>
+            <span class="paso-txt">niños nacidos en Fuenlabrada en <span data-r="resumen.proyeccion_1o.ultimo_ano_nacidos">2024</span></span>
+          </li>
+          <li class="paso" style="--k:1">
+            <svg class="paso-ico" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M8 17H38M32 11L38 17L32 23"/><path d="M40 31H10M16 25L10 31L16 37"/></svg>
+            <span class="paso-num"><span class="paso-op">×</span><span data-r="municipios.28058.f" data-f="dec3">1,016</span></span>
+            <span class="paso-txt">factor del municipio: quién llega y quién se va entre los 0 y los 6 años, medido en su matrícula de infantil</span>
+          </li>
+          <li class="paso paso-fin" style="--k:2">
+            <svg class="paso-ico" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="6"/><path d="M13 29c0-8 5-12 11-12s11 4 11 12"/><rect x="11" y="26" width="26" height="9" rx="2"/><path d="M9 38H39M13 38v7M35 38v7"/></svg>
+            <span class="paso-num"><span class="paso-op">≈</span><span data-r="municipios.28058.p1.-1.0" data-f="int">1.150</span></span>
+            <span class="paso-txt">alumnos de 1.º en <span data-r="cursos_p1.-1">2030/31</span>, entre <span data-r="municipios.28058.p1.-1.1" data-f="int">1.075</span> y <span data-r="municipios.28058.p1.-1.2" data-f="int">1.277</span></span>
+          </li>
+        </ol>
+        <figcaption id="flujo-pie">Así se calcula, con Fuenlabrada de ejemplo: los nacidos de <span data-r="resumen.proyeccion_1o.ultimo_ano_nacidos">2024</span> por el factor del municipio dan los alumnos de 1.º de <span data-r="cursos_p1.-1">2030/31</span>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tramo tramo-prueba" aria-labelledby="t-prueba" data-cap="prueba">
+    <div class="contenedor">
+      <p class="kicker">La prueba</p>
+      <h2 id="t-prueba" class="frase">Y así acierta, comprobado en cursos ya cerrados.</h2>
+      <figure class="barras">
+        <div class="bf">
+          <span class="bf-etq">Suponer que nada cambia</span>
+          <div class="bf-pista"><span class="bf-barra bf-ingenuo" data-barra="resumen.backtest_1o.mdape.grande.5.ingenuo" style="--p:1"></span><span class="bf-num" data-r="resumen.backtest_1o.mdape.grande.5.ingenuo" data-f="pct1abs">16,1&nbsp;%</span></div>
+        </div>
+        <div class="bf">
+          <span class="bf-etq">El radar</span>
+          <div class="bf-pista"><span class="bf-barra bf-radar" data-barra="resumen.backtest_1o.mdape.grande.5.radar" style="--p:0.267"></span><span class="bf-num" data-r="resumen.backtest_1o.mdape.grande.5.radar" data-f="pct1abs">4,3&nbsp;%</span></div>
+        </div>
+        <figcaption>Error mediano al prever 1.º de primaria con cinco cursos de antelación en los <span data-r="resumen.backtest_1o.municipios_por_grupo.grande">36</span> municipios grandes, comprobado en cursos ya cerrados.</figcaption>
+      </figure>
+      <p class="fiable-extra">Para <span data-r="resumen.proyeccion_1o.comprobacion_fuera_de_muestra.curso">2025/26</span>, sin usar ese dato, se desvió un <span data-r="resumen.proyeccion_1o.comprobacion_fuera_de_muestra.error_pct" data-f="pct1">+0,9 %</span> de la cifra provisional publicada.</p>
+      <p class="fiable-enlaces"><a href="#metodo">Cómo se calcula y dónde falla</a><a href="#municipio=28058" data-ir="28058" data-destino="acierto">¿Cómo habría acertado en Fuenlabrada?</a></p>
+
+      <details class="como-funciona" id="como-funciona">
+        <summary>Cómo funciona</summary>
+        <p class="entradilla">El radar convierte los nacimientos y la matrícula que publica la Comunidad de Madrid en una previsión de cuántos alumnos entrarán en 1.º de primaria y en infantil en cada municipio, con un margen de error medido en cursos que ya han terminado.</p>
+        <div class="cifras" id="cifras"></div>
+      </details>
+
+      <nav class="indice" aria-label="Secciones de la página">
+        <ul>
+          <li><a href="#mapa">Mapa y fichas</a></li>
+          <li><a href="#region">Toda la región</a></li>
+          <li><a href="#metodo">Método y error</a></li>
+          <li><a href="#uso">Para quién</a></li>
+          <li><a href="#reutiliza">API y MCP</a></li>
+          <li><a href="#datos">Datos y licencias</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section id="mapa" class="bloque" aria-labelledby="t-mapa" data-cap="mapa">
+    <div class="contenedor">
+      <p class="kicker">Municipio a municipio</p>
+      <h2 id="t-mapa">¿Cuántos niños empezarán el colegio en cada municipio?</h2>
+      <p class="lead">El color muestra el cambio previsto frente al curso <span data-r="base"></span>, el último con matrícula publicada. Toca un municipio o elígelo en la lista para ver su ficha.</p>
+
+      <form class="controles" id="controles" onsubmit="return false">
+        <fieldset class="segmentado">
+          <legend>Etapa</legend>
+          <label><input type="radio" name="nivel" value="p1" checked><span>1.º de primaria</span></label>
+          <label><input type="radio" name="nivel" value="pi"><span>Infantil (3 a 5 años)</span></label>
+        </fieldset>
+        <div class="campo">
+          <label for="sel-curso">Curso</label>
+          <select id="sel-curso"></select>
+        </div>
+        <fieldset class="segmentado">
+          <legend>Qué colorear</legend>
+          <label><input type="radio" name="modo" value="cambio" checked><span>Cambio previsto</span></label>
+          <label><input type="radio" name="modo" value="ancho"><span>Incertidumbre</span></label>
+        </fieldset>
+        <div class="campo campo-ancho">
+          <label for="sel-muni">Municipio</label>
+          <select id="sel-muni"></select>
+        </div>
+      </form>
+
+      <p class="resumen-mapa" id="resumen-mapa"></p>
+
+      <div class="rejilla-mapa">
+        <figure class="tarjeta mapa-fig">
+          <div class="mapa-caja" id="mapa-caja">
+            <svg id="svg-mapa" viewBox="0 0 1000 1094" role="img" aria-labelledby="mapa-titulo mapa-desc">
+              <title id="mapa-titulo">Mapa de los municipios de la Comunidad de Madrid</title>
+              <desc id="mapa-desc">Coroplético del cambio previsto por municipio. La misma información está en la tabla de municipios, debajo del mapa.</desc>
+            </svg>
+            <div class="tiempo" id="tiempo">
+              <p class="tiempo-anio" aria-hidden="true"><span class="tiempo-curso" id="tiempo-curso">2030/31</span><span class="tiempo-total" id="tiempo-total"></span></p>
+              <div class="tiempo-mandos">
+                <button type="button" class="tiempo-play" id="tiempo-play" aria-label="Reproducir el mapa de 2025 a 2030"><span class="tiempo-icono" aria-hidden="true">▶</span> 2025 → 2030</button>
+                <input type="range" class="tiempo-rango" id="tiempo-rango" min="0" max="6" step="1" value="6" aria-label="Curso que enseña el mapa" aria-valuetext="2030/31">
+              </div>
+            </div>
+            <div class="tooltip" id="tooltip" hidden></div>
+          </div>
+          <figcaption>
+            <div class="leyenda" id="leyenda"></div>
+            <p class="nota" id="nota-mapa"></p>
+          </figcaption>
+        </figure>
+        <article class="tarjeta ficha" id="ficha" aria-labelledby="ficha-titulo"></article>
+      </div>
+      <p class="sr-only" aria-live="polite" id="anuncio"></p>
+
+      <details class="tarjeta desplegable" id="tabla-munis">
+        <summary>Tabla de todos los municipios (alternativa al mapa)</summary>
+        <div class="tabla-scroll">
+          <table class="tabla" id="tabla-municipios">
+            <caption id="tabla-caption"></caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="region" class="bloque alterno" aria-labelledby="t-region">
+    <div class="contenedor">
+      <p class="kicker">Toda la región</p>
+      <h2 id="t-region">La caída de nacimientos ya está llegando a primaria</h2>
+      <div class="dos-columnas">
+        <div>
+          <p>En <span data-r="nac_ultimo_anio"></span> nacieron en la Comunidad de Madrid <span data-r="nac_ultimo"></span> niños, frente a <span data-r="nac_2008"></span> en 2008. Los nacidos de cada año llegan a 1.º de primaria seis cursos después, así que la curva gris anticipa la azul.</p>
+          <p>Para el curso <span data-r="resumen.proyeccion_1o.region.-1.curso"></span> el radar prevé <span data-r="resumen.proyeccion_1o.region.-1.prevision" data-f="int"></span> alumnos de 1.º (entre <span data-r="resumen.proyeccion_1o.region.-1.p10" data-f="int"></span> y <span data-r="resumen.proyeccion_1o.region.-1.p90" data-f="int"></span>), un <span data-r="resumen.proyeccion_1o.region.-1.cambio_pct" data-f="pct1abs"></span> menos que en <span data-r="base"></span>. La caída no es igual en todas partes: en la capital, <span data-r="resumen.proyeccion_1o.capital.cambio_pct" data-f="pct1"></span>; en el resto de la región, <span data-r="resumen.proyeccion_1o.resto.cambio_pct" data-f="pct1"></span>; en el área Sur, <span data-r="resumen.proyeccion_1o.por_area_cambio_pct.Sur" data-f="pct1"></span>.</p>
+          <p>Comprobación con un dato que el modelo no usa: para <span data-r="resumen.proyeccion_1o.comprobacion_fuera_de_muestra.curso"></span> prevé <span data-r="resumen.proyeccion_1o.comprobacion_fuera_de_muestra.previsto" data-f="int"></span> alumnos y la cifra provisional publicada por el Instituto de Estadística es <span data-r="resumen.proyeccion_1o.comprobacion_fuera_de_muestra.publicado" data-f="int"></span> (<span data-r="resumen.proyeccion_1o.comprobacion_fuera_de_muestra.error_pct" data-f="pct1"></span>). Es un solo punto y además provisional, pero no se ajustó nada para acertarlo.</p>
+        </div>
+        <figure class="tarjeta grafico-fig">
+          <figcaption class="grafico-titulo">1.º de primaria en la Comunidad de Madrid, por curso</figcaption>
+          <div class="grafico" id="graf-region"></div>
+          <details class="desplegable-mini"><summary>Ver los datos en una tabla</summary><div class="tabla-scroll" id="tabla-region"></div></details>
+        </figure>
+      </div>
+      <h3>Dónde más cambia (municipios con 100 alumnos de 1.º o más)</h3>
+      <div class="dos-columnas ranking">
+        <div><h4>Más caída hasta <span data-r="resumen.ranking.curso"></span></h4><ol id="rk-caen" class="lista-rk"></ol></div>
+        <div><h4>Suben o casi no cambian</h4><ol id="rk-suben" class="lista-rk"></ol></div>
+      </div>
+      <p class="nota">De los <span data-r="resumen.ranking.municipios"></span> municipios con 100 alumnos de 1.º o más, caen <span data-r="resumen.ranking.caen"></span>. En <span data-r="resumen.ranking.caida_segura"></span> la caída es clara incluso en el extremo alto del intervalo; la subida es clara en <span data-r="resumen.ranking.subida_segura"></span>. Las subidas están donde llegan familias, que es justo donde el método tiende a quedarse corto: podrían ser mayores.</p>
+    </div>
+  </section>
+
+  <section id="metodo" class="bloque" aria-labelledby="t-metodo" data-cap="funciona">
+    <div class="contenedor">
+      <p class="kicker">Método y error</p>
+      <h2 id="t-metodo">Cómo se calcula y cuánto se equivoca</h2>
+      <div class="dos-columnas">
+        <div>
+          <h3>La idea</h3>
+          <p>Un niño que empieza 1.º de primaria en el curso 2030/31 nació en 2024, y los nacimientos de 2024 ya están publicados. Pero no basta con contar nacidos: los nacimientos se registran donde vive la madre y los alumnos donde está el colegio, hay familias que se mudan con niños pequeños y pueblos que escolarizan a los de su comarca. Contando solo nacidos, el error mediano en los municipios grandes es del <span data-r="resumen.backtest_1o.mdape.grande.3.nacidos" data-f="pct1abs"></span> a tres cursos.</p>
+          <p>Por eso cada municipio lleva su propio factor, medido en su matrícula de infantil (3 a 5 años): cuántos alumnos tiene por cada niño nacido allí. Ese factor recoge la llegada y salida de familias y la escolarización entre municipios vecinos. La previsión es nacidos seis años antes × factor del municipio × una corrección regional que iguala la escala de infantil con la de 1.º.</p>
+          <p>Las previsiones se ponen a prueba con origen móvil: se calcula como si estuviéramos en un curso pasado, usando solo lo que se sabía entonces, y se compara con lo que pasó después. Ninguna previsión usa datos posteriores a su fecha; hay un test que lo comprueba.</p>
+          <p>Probé diez variantes y me quedé con la de menor error mediano medio a 2-6 cursos en los municipios con 50 alumnos de 1.º o más. Ese criterio y tres de las variantes los añadí después de ver los primeros resultados, y la elección se hizo sobre la misma muestra que se mide: sus errores son algo optimistas. Las comprobaciones que no intervinieron en la elección son el dato de <span data-r="resumen.proyeccion_1o.comprobacion_fuera_de_muestra.curso"></span>, la serie regional desde 1999 y la cobertura de los intervalos calculada sin la base que se evalúa.</p>
+        </div>
+        <div>
+          <h3>El error, medido</h3>
+          <p>Error mediano en 1.º de primaria, en % de los alumnos reales, según con cuántos cursos de antelación se hace la previsión. «Nada cambia» es suponer que el curso que viene habrá los mismos alumnos que este.</p>
+          <div class="tabla-scroll"><table class="tabla compacta" id="tabla-error"></table></div>
+          <p class="nota">Grupos fijos según los alumnos de 1.º en <span data-r="curso_inicial"></span>: grande, 250 o más; mediano, de 50 a 249; pequeño, menos de 50. Cursos contrastados: de <span data-r="curso_inicial"></span> a <span data-r="base"></span>.</p>
+        </div>
+      </div>
+
+      <h3>Dónde falla</h3>
+      <ul class="lista-fallos">
+        <li>En los municipios pequeños. Con menos de 50 alumnos de 1.º, dos o tres familias mueven mucho el porcentaje: el error mediano es del <span data-r="resumen.backtest_1o.mdape.pequeño.1.radar" data-f="pct1abs"></span> al <span data-r="resumen.backtest_1o.mdape.pequeño.6.radar" data-f="pct1abs"></span>. Por eso sus intervalos son muy anchos (ancho mediano del <span data-r="resumen.ancho_intervalo_ultimo_curso_pct.pequeño" data-f="pctabs"></span> de la previsión en <span data-r="cursos_p1.-1"></span>, frente al <span data-r="resumen.ancho_intervalo_ultimo_curso_pct.grande" data-f="pctabs"></span> en los grandes) y conviene leerlos junto a su zona. En infantil, en los pequeños, el método no mejora a suponer que nada cambia.</li>
+        <li>En los municipios que ganan familias jóvenes. Cuantos más niños de 0 a 4 años tiene censados por cada nacido, más se queda corto (correlación de Spearman de <span data-r="resumen.donde_falla.spearman_error_con_signo_vs_ninos_0_4" data-f="dec"></span> entre esa razón y el error con signo, en <span data-r="resumen.donde_falla.municipios"></span> municipios). En los medianos, a cinco y seis cursos, el sesgo llega al <span data-r="resumen.backtest_1o.sesgo_radar.mediano.6" data-f="pct"></span>.</li>
+        <li>En los que escolarizan a niños de toda la comarca, como Buitrago del Lozoya (error medio del <span data-r="peor_error"></span> a 2-4 cursos).</li>
+        <li>Cuando cambia el ciclo migratorio. Los intervalos municipales salen de <span data-r="curso_inicial"></span>-<span data-r="base"></span>, años de migración estable. En la serie regional, con la razón alumnos/nacidos congelada, el error mediano llegó, según la antelación, hasta el <span data-r="resumen.region_serie_larga.por_periodo_razon_regional.2009-2015.mdape_max" data-f="pct1abs"></span> en 2009-2015, tras la crisis, cuando se fueron familias; con el ciclo estable de 2016 en adelante no pasó del <span data-r="resumen.region_serie_larga.por_periodo_razon_regional.2016-en adelante.mdape_max" data-f="pct1abs"></span>.</li>
+        <li>No prevé el total de primaria ni la red pública y la concertada por separado, y no baja a los distritos de la capital: el catálogo no publica nacimientos por distrito.</li>
+      </ul>
+      <p>Sumar por áreas reduce el error: sumando las previsiones de cada área territorial (Capital, Norte, Sur, Este y Oeste), el error total baja al <span data-r="resumen.backtest_1o.wape_areas.5.radar" data-f="pct1abs"></span> a cinco cursos, frente al <span data-r="resumen.backtest_1o.wape_areas.5.ingenuo" data-f="pct1abs"></span> de suponer que nada cambia. Los intervalos del 80 % se calibraron con los errores del pasado; calculados sin la base que se evalúa, contienen al real en el <span data-r="resumen.cobertura_intervalos_1o_pct.todos" data-f="pct1abs"></span> de los casos.</p>
+    </div>
+  </section>
+
+  <section id="uso" class="bloque alterno" aria-labelledby="t-uso">
+    <div class="contenedor">
+      <p class="kicker">Para quién y cómo se usaría</p>
+      <h2 id="t-uso">Una herramienta para planificar plazas, no un estudio</h2>
+      <div class="tres-columnas">
+        <div class="tarjeta">
+          <h3>Ayuntamientos</h3>
+          <p>Las concejalías de Educación y de Familia necesitan saber con varios cursos de margen si sobrarán o faltarán plazas en sus colegios y escuelas infantiles: para reconvertir aulas, decidir el uso de un edificio o negociar con la Consejería una ampliación o un cierre de unidades. La ficha de cada municipio da la cifra, su rango y cómo habría acertado en el pasado.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Consejería de Educación</h3>
+          <p>La planificación de la red (unidades por centro, cupos de profesorado, conciertos, inversiones) se decide por zonas y con años de antelación. El radar ofrece una primera estimación común y abierta para los <span data-r="resumen.proyeccion_1o.municipios_con_colegio"></span> municipios con colegio, que se puede contrastar con los datos internos de escolarización de la propia Consejería.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Reutilizadores</h3>
+          <p>Periodistas, AMPAs, centros privados y concertados o consultoras pueden usar las tablas y el código sin pedir permiso: todo es abierto y se puede rehacer desde cero con una orden. Las cifras también se pueden leer desde otros programas con la <a href="#reutiliza">API abierta y el servidor MCP</a>.</p>
+        </div>
+      </div>
+      <div class="dos-columnas">
+        <div>
+          <h3>Cómo se actualiza cada año</h3>
+          <ol class="pasos">
+            <li>Cuando la Consejería publica la matrícula del curso nuevo (la del curso <span data-r="base"></span> se actualizó en el catálogo el <span data-r="fecha_primaria"></span>) y el Instituto de Estadística los nacimientos del año (los de <span data-r="nac_ultimo_anio"></span>, el <span data-r="fecha_nacidos"></span>), se ejecuta <code>python -m radar todo</code>.</li>
+            <li>El programa vuelve a descargar los ficheros oficiales, deja constancia de la URL, la fecha y la huella SHA-256 de cada uno, mueve la base al último curso, añade un curso más al backtest y regenera las previsiones, los intervalos, esta web y su API.</li>
+            <li>La web es un único directorio de ficheros estáticos: se publica copiándolo a cualquier servidor, incluido el del propio portal de datos abiertos.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Coste</h3>
+          <ul class="pasos">
+            <li>Datos: 0 €. Todo sale del catálogo de datos abiertos de la Comunidad de Madrid, con licencia CC BY.</li>
+            <li>Infraestructura: 0 € si se aloja como web estática; no hay servidor, base de datos ni claves.</li>
+            <li>Cálculo: menos de un minuto en un portátil, con Python y dos librerías libres (pandas y numpy).</li>
+            <li>Mantenimiento: una actualización al año, revisar que el portal no haya cambiado el formato y leer las alarmas de la ficha. Lo estimo en unas horas al año.</li>
+          </ul>
+          <p class="nota">Viabilidad comercial: el núcleo es abierto y gratuito; lo que tendría valor de servicio es bajarlo a zonas de escolarización o a centros con datos que no son públicos, e integrarlo en las herramientas de planificación de un ayuntamiento o de la Consejería. Nadie lo usa todavía: es un prototipo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reutiliza" class="bloque" aria-labelledby="t-reutiliza" data-cap="datos">
+    <div class="contenedor">
+      <p class="kicker">Reutiliza los datos</p>
+      <h2 id="t-reutiliza">API abierta y servidor MCP: las mismas cifras, para tus programas y tu asistente de IA</h2>
+      <p class="lead">Todo lo que enseña esta web está también en ficheros JSON: la previsión de cada municipio con su intervalo del 80 %, el error del backtest y los avisos de fiabilidad de su ficha. Sin claves ni registro, con licencia CC BY 4.0 y generados por el mismo programa que la web, así que nunca dan cifras distintas.</p>
+
+      <div class="dos-columnas reutiliza">
+        <div>
+          <h3>API abierta</h3>
+          <p>Rutas bajo <code class="url">https://radar-natalidad-madrid.vercel.app/api/v1/</code></p>
+          <dl class="rutas">
+            <div><dt><a href="api/v1/index.json"><code>index.json</code></a></dt><dd>Metadatos, licencias, fuentes oficiales y lista de municipios.</dd></div>
+            <div><dt><a href="api/v1/region.json"><code>region.json</code></a></dt><dd>Toda la región: serie, previsión con intervalo y ranking de cambios.</dd></div>
+            <div><dt><a href="api/v1/municipios/28058.json" id="ruta-municipio"><code>municipios/{código INE}.json</code></a></dt><dd>Un municipio: serie, previsión de 1.º y de infantil con intervalos, error del backtest y avisos.</dd></div>
+            <div><dt><a href="api/v1/sdm/observaciones_1o.json"><code>sdm/observaciones_1o.json</code></a></dt><dd>Las previsiones de 1.º también en el estándar Smart Data Models (FIWARE): una observación estadística SDMX por municipio y curso, con su intervalo, lista para plataformas NGSI-LD. <a href="https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/docs/SMART_DATA_MODELS.md">Qué modelo y por qué</a>.</dd></div>
+          </dl>
+          <div class="codigo">
+            <div class="codigo-cab"><span>Terminal</span><button type="button" class="copiar" data-copia="cod-curl">Copiar</button></div>
+            <pre><code id="cod-curl">curl https://radar-natalidad-madrid.vercel.app/api/v1/municipios/28079.json</code></pre>
+          </div>
+          <figure class="respuesta-caja">
+            <figcaption class="respuesta-cab"><span>Respuesta para <strong id="probar-nombre">Madrid</strong>, el municipio elegido en el mapa</span><a id="respuesta-abrir" href="api/v1/municipios/28079.json">Abrir el JSON</a></figcaption>
+            <pre class="respuesta" id="respuesta" tabindex="0" aria-label="Respuesta JSON de la API" hidden></pre>
+            <p class="nota" id="respuesta-estado">La respuesta se carga al llegar a esta sección y cambia al elegir otro municipio.</p>
+          </figure>
+          <p><a href="https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/docs/API.md">Documentación de la API: esquema completo y ejemplos</a></p>
+          <p class="nota">Si reutilizas las cifras, cita «Radar de natalidad municipal, a partir de datos abiertos de la Comunidad de Madrid (datos.comunidad.madrid)». Datos con licencia CC BY 4.0 y código con licencia MIT.</p>
+        </div>
+        <div>
+          <h3>Servidor MCP para asistentes de IA</h3>
+          <p>Con el servidor <code>radar-natalidad</code>, cualquier asistente compatible con MCP consulta el radar y contesta con la cifra, su intervalo y los avisos de la ficha. Es de solo lectura y lee esta misma API.</p>
+          <ul class="herramientas">
+            <li><code>buscar_municipio(texto)</code> encuentra un municipio por nombre o código INE.</li>
+            <li><code>prevision_municipio(municipio, nivel)</code> da la previsión de 1.º o de infantil, curso a curso, con su intervalo.</li>
+            <li><code>fiabilidad_municipio(municipio)</code> cuenta cuánto ha acertado el método en ese municipio y en los de su tamaño.</li>
+            <li><code>mayores_cambios(n, sentido)</code> lista dónde más baja o sube 1.º de primaria.</li>
+          </ul>
+          <p>Para arrancarlo, desde una copia del repositorio con <code>pip install -r requirements-mcp.txt</code>:</p>
+          <div class="codigo">
+            <div class="codigo-cab"><span>Terminal</span><button type="button" class="copiar" data-copia="cod-mcp">Copiar</button></div>
+            <pre><code id="cod-mcp">python /ruta/al/repo/mcp_server/server.py</code></pre>
+          </div>
+          <p>En el fichero de configuración MCP de tu asistente:</p>
+          <div class="codigo">
+            <div class="codigo-cab"><span>configuración MCP (JSON)</span><button type="button" class="copiar" data-copia="cod-desktop">Copiar</button></div>
+            <pre><code id="cod-desktop">{
+  "mcpServers": {
+    "radar-natalidad": {
+      "command": "python",
+      "args": ["/ruta/al/repo/mcp_server/server.py"]
+    }
+  }
+}</code></pre>
+          </div>
+          <figure class="ejemplo-mcp">
+            <figcaption>Ejemplo con datos reales</figcaption>
+            <p class="pregunta">«¿Cuántos niños empezarán 1.º de primaria en Fuenlabrada?»</p>
+            <p class="llamada">El asistente llama a <code>prevision_municipio(municipio="Fuenlabrada", nivel="1o")</code>, que responde, entre otras líneas:</p>
+            <pre class="respuesta-mcp" id="ejemplo-mcp"></pre>
+          </figure>
+          <p><a href="https://github.com/antonmareo10/datamad-radar-natalidad/blob/master/mcp_server/README.md">Instalación del servidor MCP y ejemplo completo</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="datos" class="bloque alterno" aria-labelledby="t-datos">
+    <div class="contenedor">
+      <p class="kicker">Datos y licencias</p>
+      <h2 id="t-datos">De dónde sale cada cifra</h2>
+      <p>Todos los ficheros se descargan de su URL oficial en el catálogo de la Comunidad de Madrid. La fecha es la de la descarga que generó esta versión.</p>
+      <p class="desliza" aria-hidden="true">desliza →</p>
+      <div class="tabla-scroll"><table class="tabla" id="tabla-fuentes"></table></div>
+      <p class="nota">Código con licencia MIT (<a href="https://github.com/antonmareo10/datamad-radar-natalidad">repositorio en GitHub</a>). Tablas derivadas con licencia CC BY 4.0, citando como fuente original a la Comunidad de Madrid (datos.comunidad.madrid). Los límites municipales son la capa «Municipios y Distritos de Madrid (2020)» del mismo catálogo (CC BY); los 21 distritos de la capital se funden en uno y las líneas se simplifican para el mapa. Datos generados el <span data-r="generado"></span>.</p>
+    </div>
+  </section>
+</main>
+
+<aside class="proximo pizarra" id="proximo" aria-label="Próximo paso" hidden>
+  <a href="#uso"><span class="proximo-etq">Próximo paso propuesto</span><span class="proximo-txt">Piloto en el sur</span></a>
+  <button type="button" id="proximo-cerrar" aria-label="Cerrar este aviso">×</button>
+</aside>
+
+<footer class="pie" id="quien">
+  <div class="contenedor">
+    <p>Radar de natalidad municipal · Proyecto para DATAMAD 2026 de Antonio González Fernández. Código con licencia MIT en <a href="https://github.com/antonmareo10/datamad-radar-natalidad">github.com/antonmareo10/datamad-radar-natalidad</a>; tablas derivadas CC BY 4.0. Las cifras las recalcula <code>python -m radar todo</code> y las vigilan los tests.</p>
+  </div>
+</footer>
+
+<script src="datos/radar.js"></script>
+<script src="app.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/scrollama.min.js"></script>
+<script src="movimiento.js"></script>
+</body>
+</html>
