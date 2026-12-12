@@ -334,7 +334,7 @@ export class AssistantMount {
         let report = Stamp.report(result?.text || "", userText, SESSION.results.slice(from));
         if (report && !report.ok) {
           trace?.note("forecast_check", { verdict: "fail", draft: 1, figures: report.figures, problems: report.problems });
-          const second = await run(AssistantMount.repairRequest(report), { ...options, _turnControl: undefined });
+          const second = await run(AssistantMount.repairRequest(report, SESSION.results.slice(from)), { ...options, _turnControl: undefined });
           const again = Stamp.report(second?.text || "", userText, SESSION.results.slice(from));
           if (again) {
             again.second_draft = { first_problems: report.problems };
@@ -353,9 +353,18 @@ export class AssistantMount {
     };
   }
 
-  /** What the agents are told when their answer fails the check: the reasons, as the check wrote them. */
-  static repairRequest(report) {
-    return `Check by code: your last answer did not pass. ${report.problems.join(" ")} Fix it now: make the calls that are missing (track_record_auditor has the measured error of past forecasts), then write the whole answer again for the visitor, in the visitor's language. Do not mention this check.`;
+  /**
+   * What the agents are told when their answer fails the check: the reasons, as the check
+   * wrote them, and, when the track record is what is missing, the exact request to make
+   * (the municipality and school year of the forecast that was read).
+   */
+  static repairRequest(report, results = []) {
+    const read = results.findLast(r => r?.municipality?.name && (r.forecast?.course || r.to?.course));
+    const missing = report.track_record_stated === false;
+    const how = missing && read
+      ? `Call track_record_auditor now with the request "${read.municipality.name}, ${read.forecast?.course || read.to.course}" and put its error figure, with its condition, in the answer.`
+      : "Make the calls that are missing (track_record_auditor has the measured error of past forecasts).";
+    return `Check by code: your last answer did not pass. ${report.problems.join(" ")} ${how} Then write the whole answer again for the visitor, in the visitor's language, keeping the figures that were right. Do not mention this check.`;
   }
 
   /**
@@ -372,7 +381,10 @@ export class AssistantMount {
       return;
     }
     bubble.dataset.checked = report.verdict;
-    bubble.after(Stamp.element(report));
+    const stamp = Stamp.element(report);
+    bubble.after(stamp);
+    // The chat scrolled to the end of the answer before the stamp existed: bring it into view.
+    stamp.scrollIntoView?.({ block: "nearest" });
   }
 
   /** Show the runtime's consent card for another site, focus it, then give focus back. */
@@ -424,7 +436,9 @@ export class RecordedRuns {
       who.textContent = s.agent;
       const what = document.createElement("code");
       what.textContent = s.target;
-      li.append(who, ` ${s.kind === "agent" ? t.asked : s.kind === "write" ? t.page + ":" : t.called} `, what);
+      // The code check between two drafts is a step too: it is what sent the answer back.
+      if (s.kind === "check") li.append(who, ": ", s.target);
+      else li.append(who, ` ${s.kind === "agent" ? t.asked : s.kind === "write" ? t.page + ":" : t.called} `, what);
       if (s.args) {
         const a = document.createElement("span");
         a.textContent = ` ${s.args}`;

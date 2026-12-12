@@ -58,7 +58,15 @@ Siete recursos de seis datasets de https://datos.comunidad.madrid, descargados d
 - Previsiones de 1.º en el estándar Smart Data Models (modelo SDMX `Observation`): https://radar-natalidad-agents.vercel.app/api/v1/sdm/observaciones_1o.json
 - Documentación: https://github.com/antonmareo10/radar-natalidad-agents/blob/main/docs/API.md
 
-## Servidor MCP
+## Agentes en el navegador (open agentic web)
+
+- Manifiesto: https://radar-natalidad-agents.vercel.app/agent-manifest.json
+- Red de dos agentes (`radar_guide` y `track_record_auditor`): https://radar-natalidad-agents.vercel.app/radar_guide.network.json (URL de la red para otros sitios: https://radar-natalidad-agents.vercel.app/radar_guide)
+- Servidor MCP por HTTP, de solo lectura, con las mismas siete herramientas de lectura y `check_answer`: https://radar-natalidad-agents.vercel.app/api/mcp
+- Cómo usarlo (formato Agent Skills, en inglés): https://radar-natalidad-agents.vercel.app/skills/radar-natalidad/SKILL.md
+- Dos reglas: ninguna cifra sin su intervalo; ninguna previsión sin el error medido del método en cursos ya cerrados.
+
+## Servidor MCP local (Python)
 
 Servidor MCP de solo lectura `radar-natalidad`, en la carpeta `mcp_server/` del repositorio. Lee esta misma API y responde con la cifra, su intervalo del 80 % y los avisos de la ficha. Cuatro herramientas:
 

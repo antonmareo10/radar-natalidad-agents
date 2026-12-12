@@ -861,6 +861,7 @@ html:not(.demo) .agentes > .contenedor > h2 { max-width: 26ch; }
 .run-pasos code { background: none; padding: 0; color: var(--agente); font-weight: 600; }
 .run-pasos li.agent code:last-of-type { text-decoration: underline; text-decoration-style: dotted; }
 .run-pasos li.write { color: var(--falla); }
+.run-pasos li.check { color: var(--agente); font-weight: 600; }
 .run-pasos li span { color: var(--tinta-3); }
 .run-respuesta { max-width: 76ch; padding: 12px 14px; border-left: 3px solid var(--agente); background: var(--superficie); border-radius: 0 8px 8px 0; white-space: pre-wrap; }
 .run-meta { margin-bottom: 14px; }

@@ -31,6 +31,8 @@ ap.add_argument("--open-traces", action="store_true", help="also screenshot with
 ap.add_argument("--fill", action="append", default=[], help="css=value: fill a field of the page before asking")
 ap.add_argument("--width", type=int, default=1440)
 ap.add_argument("--height", type=int, default=1000)
+ap.add_argument("--scale", type=float, default=1, help="device scale factor (1.25 with 1536x864 gives 1920x1080 frames)")
+ap.add_argument("--frames", action="store_true", help="also keep a JPEG of the page about twice a second, with its time, in <out>/frames")
 ap.add_argument("questions", nargs="+")
 a = ap.parse_args()
 sys.stdout.reconfigure(encoding="utf-8")
@@ -75,16 +77,32 @@ ANSWER = """() => {
   return { answer: bubble ? bubble.innerText : null, badge: badge ? badge.querySelector('summary').innerText : null, verdict: bubble ? bubble.dataset.checked || null : null };
 }"""
 
+frames = []
+if a.frames:
+    (out / "frames").mkdir(exist_ok=True)
+
+
+def frame(page, turn, phase):
+    """Keep what the page shows now, with the time, so that a video can be cut from real frames."""
+    if not a.frames:
+        return
+    name = f"{len(frames):05d}.jpg"
+    page.screenshot(path=str(out / "frames" / name), type="jpeg", quality=92)
+    frames.append({"file": name, "t": round(time.time(), 3), "turn": turn, "phase": phase})
+    (out / "frames.json").write_text(json.dumps(frames), encoding="utf-8")
+
+
 record = {"site": a.site, "router": a.router, "model": a.model, "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "turns": []}
 errors = []
 
 
 def open_page(b):
-    ctx = b.new_context(locale=a.lang, viewport={"width": a.width, "height": a.height})
+    ctx = b.new_context(locale=a.lang, viewport={"width": a.width, "height": a.height}, device_scale_factor=a.scale)
     ctx.add_init_script(f"{SETUP}({json.dumps([a.router, a.model])})")
     page = ctx.new_page()
     page.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+    page.on("response", lambda r: errors.append(f"HTTP {r.status}: {r.url}") if r.status >= 400 else None)
     page.goto(a.site + ("&" if "?" in a.site else "?") + "ask")
     # Poll rather than wait_for_function: the site's Content-Security-Policy forbids eval.
     for _ in range(240):
@@ -109,7 +127,14 @@ with sync_playwright() as p:
         start = time.time()
         n_before = page.evaluate("window.__nsweb.trace.events.length")
         r_before = page.evaluate("() => window.__radarSession ? window.__radarSession.results.length : 0")
-        page.fill("#ns-input", q)
+        frame(page, i, "before")
+        if a.frames:
+            page.click("#ns-input")
+            for k in range(0, len(q), 4):
+                page.keyboard.type(q[k:k + 4])
+                frame(page, i, "typing")
+        else:
+            page.fill("#ns-input", q)
         page.click("#ns-send")
         page.wait_for_selector('.ns-inputbar[data-turn-active="true"]', timeout=20000)
         # Answer each consent card as asked.
@@ -122,10 +147,17 @@ with sync_playwright() as p:
                 for cand in page.query_selector_all(".ns-consent-actions button"):
                     if cand.inner_text().strip().lower().startswith(label):
                         page.screenshot(path=str(out / f"turn{i}_consent.png"))
+                        for _ in range(6):
+                            frame(page, i, "consent")
+                            page.wait_for_timeout(300)
                         cand.click()
                         break
-            page.wait_for_timeout(1000)
+            frame(page, i, "working")
+            page.wait_for_timeout(350 if a.frames else 1000)
         page.wait_for_timeout(1500)
+        for _ in range(4):
+            frame(page, i, "answer")
+            page.wait_for_timeout(250)
         secs = round(time.time() - start, 1)
         got = page.evaluate(ANSWER)
         trace = page.evaluate(f"({TRACE})({n_before})")

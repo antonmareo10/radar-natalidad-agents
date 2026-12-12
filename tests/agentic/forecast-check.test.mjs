@@ -41,6 +41,11 @@ test("rule 1: a figure the model worked out or invented is not traced", () => {
   assert.equal(asked.ok, true, JSON.stringify(asked.problems));
 });
 
+test("words the tools use themselves are not invented figures: children aged 0 to 4, the 80% interval", () => {
+  const r = check(`${GOOD} The number of children aged 0-4 has moved little compared with births.`);
+  assert.equal(r.ok, true, JSON.stringify(r.problems));
+});
+
 test("rule 2: a forecast without both ends of its interval fails", () => {
   const bare = check("Fuenlabrada is forecast to have about 1,150 first-grade pupils in 2030/31. Past forecasts were off by a median of 6.5%.");
   assert.equal(bare.interval_stated, false);

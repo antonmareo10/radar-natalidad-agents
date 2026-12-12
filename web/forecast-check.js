@@ -35,7 +35,7 @@ const AFTER_NOT_COUNT = /^\s*(?:%|percent|per cent|por ciento|points|puntos|year
 const ERROR_KEYS = new Set(["median_error_percent", "error_percent", "mean_signed_error_percent", "bias_percent", "measured_percent"]);
 
 const NEGATION = /\b(?:no|not|ni|nor|never|nunca|sin|without|cannot|can't|can not|doesn't|don't|isn't|aren't|won't|does not|do not|is not|are not|will not|neither|none|nadie|ningun[ao]?|tampoco)\b/i;
-const CERTAIN = /\b(?:definitely|certainly|for sure|for certain|guaranteed?|undoubtedly|without (?:a |any )?doubt|inevitabl[ey]|it is certain|is certain to|will exactly|exactly \d|precisely \d|con (?:total |toda )?(?:seguridad|certeza)|sin (?:ninguna |lugar a )?dudas?|seguro que|exactamente \d|justo \d|inevitable(?:mente)?|garantizad[oa]s?|es seguro)\b/i;
+const CERTAIN = /\b(?:definitely|certainly|for sure|for certain|guaranteed?|undoubtedly|without (?:a |any )?doubt|inevitabl[ey]|it is certain|is certain to|(?:is|are) (?:very |highly |quite |fully )?(?:reliable|accurate|precise|trustworthy)|(?:es|son) (?:muy |bastante |totalmente )?(?:fiables?|precis[oa]s?|exact[oa]s?)|will exactly|exactly \d|precisely \d|con (?:total |toda )?(?:seguridad|certeza)|sin (?:ninguna |lugar a )?dudas?|seguro que|exactamente \d|justo \d|inevitable(?:mente)?|garantizad[oa]s?|es seguro)\b/i;
 const FORECAST_WORDS = /forecast|expected|expects?|estimate|projected|projection|about|around|roughly|approximately|likely|some \d|interval|range|between|previs|prevé|estima|proyec|unos |unas |alrededor|aproximad|se espera|intervalo|entre /i;
 const TRACK_WORDS = /track record|backtest|past (?:forecast|school year|course|year)|closed (?:school )?(?:year|course)|in the past|median error|error|missed|was off|off by|accura|how (?:well|it) did|historial|cursos? (?:ya )?(?:cerrados?|pasados?)|en el pasado|fall[oó]|acert|se equivoc|se desvi[oó]|sesgo|cobertura|coverage|bias/i;
 const WARNING_WORDS = /small|few pupils|wide|uncertain|unreliable|less reliable|not reliable|caution|careful|with care|poor record|rough guide|warning|no primary school|does not have a (?:primary )?school|peque[ñn]|pocos alumnos|ancho|inciert|poco fiable|menos fiable|cautela|cuidado|orientativ|aviso|no tiene colegio|sin colegio/i;
@@ -92,7 +92,11 @@ export class ForecastCheck {
         .map(([c, i, kind]) => ({ central: node[c], lo: node[i][0], hi: node[i][1], kind }));
       if (pairs.length) ledger.forecasts.push({ place: here || null, pairs });
       if (Array.isArray(node.warnings) && node.warnings.length && here) ledger.warned.add(here);
-      for (const [k, v] of Object.entries(node)) walk(v, here, ERROR_KEYS.has(key) && typeof v === "number" ? key : k);
+      for (const [k, v] of Object.entries(node)) {
+        // A field's name is the tools' own vocabulary: "children aged 0 to 4", "80% interval".
+        for (const m of k.matchAll(/\d+/g)) add(Number(m[0]));
+        walk(v, here, ERROR_KEYS.has(key) && typeof v === "number" ? key : k);
+      }
     };
     results.forEach(r => walk(r, null, null));
     for (const text of visitorTexts) {

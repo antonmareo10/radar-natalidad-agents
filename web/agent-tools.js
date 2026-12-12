@@ -193,6 +193,8 @@ export class AgentTools {
     const base = block.alumnos_base;
     return {
       ok: true,
+      // First, so that a model reads it before the figures.
+      ...(stage === "first_grade" ? { track_record: this.recordPointer(m.municipio, p.curso) } : {}),
       municipality: { ...this.place(m), has_primary_school: true, size_group: GROUP[block.grupo] || block.grupo },
       stage: S.name,
       last_published: { course: m.base, pupils: base },
@@ -203,7 +205,6 @@ export class AgentTools {
       reading: AgentTools.reading(p, base, m.base),
       other_courses: rows.filter(x => x !== p).map(x => ({ course: x.curso, pupils: int(x.prevision), interval_80: [int(x.p10), int(x.p90)] })),
       warnings: this.warnings(m, stage),
-      ...(stage === "first_grade" ? { track_record: this.recordPointer(m.municipio, p.curso) } : {}),
       page: this.pageUrl(m.cmun),
       ...(others.length ? { other_matches: others } : {}),
       how_to_say_it: HOW_TO_SAY,
@@ -363,6 +364,7 @@ export class AgentTools {
     const lo = p.p10 - base, hi = p.p90 - base, mid = p.prevision - base;
     return {
       ok: true,
+      ...(where.municipality ? { track_record: this.recordPointer(where.municipality.name, p.curso) } : {}),
       ...where,
       stage: STAGE.first_grade.name,
       from: { course: this.data.baseCourse, pupils: base },
@@ -376,7 +378,6 @@ export class AgentTools {
       },
       reading: "Negative means fewer. An equivalence at that many pupils per classroom, not a count of real classrooms: pupils are spread over schools, and the radar has no data on school places.",
       warnings,
-      ...(where.municipality ? { track_record: this.recordPointer(where.municipality.name, p.curso) } : {}),
     };
   }
 
@@ -406,10 +407,13 @@ export class AgentTools {
     const { m } = r;
     if (!m.tiene_colegio) return this.noSchool(m);
     const rows = m.primero_primaria.prevision, f = m.fiabilidad;
-    let wanted = rows.at(-1).curso;
+    let wanted = rows.at(-1).curso, note = null;
     if (course != null && String(course).trim()) {
-      wanted = AgentTools.course(course);
-      if (!wanted || !rows.some(p => p.curso === wanted)) return { ok: false, reason: `Only these school years have a forecast: ${rows.map(p => p.curso).join(", ")}.` };
+      // A model often passes the last published year here. The record of the last forecast
+      // year is what it needs, so give that and say so, instead of refusing.
+      const asked = AgentTools.course(course);
+      if (asked && rows.some(p => p.curso === asked)) wanted = asked;
+      else note = `There is no forecast for "${String(course).slice(0, 20)}" (only for ${rows[0].curso} to ${rows.at(-1).curso}), so this is the track record for ${wanted}.`;
     }
     const h = rows.find(x => x.curso === wanted).h;
     const cell = k => {
@@ -421,8 +425,15 @@ export class AgentTools {
     }));
     const s = m.senal_llegada_familias;
     const check = this.data.region.primero_primaria.comprobacion_fuera_de_muestra;
+    const e = f.error_mediano_grupo_pct[String(h)];
+    const size = (GROUP[f.grupo] || f.grupo).split(" (")[0];
+    const own = f.error_propio
+      ? ` In ${m.municipio} itself, the ${f.error_propio.n} past forecasts made two or more years ahead were off by a median of ${f.error_propio.mediana_abs_pct}%.`
+      : "";
     return {
       ok: true,
+      ...(note ? { course_note: note } : {}),
+      in_one_sentence: `In school years that have already closed, forecasts made ${h} ${h === 1 ? "year" : "years"} ahead for ${size} municipalities were off by a median of ${e.radar}%, against ${e.ingenuo}% when assuming nothing changes.${own}`,
       municipality: { ...this.place(m), size_group: GROUP[f.grupo] || f.grupo },
       stage: STAGE.first_grade.name,
       forecast_for: { course: wanted, years_ahead: h },
@@ -440,7 +451,7 @@ export class AgentTools {
       ...(s ? { young_families: { children_aged_0_4_per_100_births: s.ninos_0_4_por_100_nacidos, census_year: s.anio_censo, reading: s.ninos_0_4_por_100_nacidos > 105 ? FAMILIES.up : s.ninos_0_4_por_100_nacidos < 95 ? FAMILIES.down : FAMILIES.flat } } : {}),
       regional_check_on_a_figure_the_model_never_saw: { course: check.curso, forecast_made: check.previsto, published: check.publicado, error_percent: check.error_pct, inside_the_interval: check.dentro_intervalo },
       warnings: this.warnings(m, "first_grade"),
-      how_to_say_it: "Say the error with its condition: which size of municipality and how many years ahead. Never say the method is accurate without the figure.",
+      how_to_say_it: "Give the error with its condition, as in_one_sentence does: which size of municipality and how many years ahead. Do not call the forecast reliable or accurate: give the figure and let the reader judge.",
     };
   }
 
