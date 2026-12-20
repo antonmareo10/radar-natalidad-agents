@@ -1,7 +1,8 @@
 // Mounts the radar's agents in a side panel of the page. Loaded with
 //   <script type="module" src="site.js"></script>
 // The runtime (runtime/, the browser runtime of the agentify-website skill, unchanged) boots
-// the first time the visitor opens the panel, so the page itself stays as fast as before.
+// once the page has loaded (after the load event, so the first paint is not delayed), and the
+// chat is ready the moment the visitor opens the panel.
 // After each answer, code checks it against what the tools returned in this page and prints
 // the result under the answer (ForecastCheck in forecast-check.js). No model takes part in
 // that check. The same code re-checks the recorded runs shown in the "agents" section.
@@ -209,6 +210,11 @@ export class AssistantMount {
     document.querySelector("#assistant-status").textContent = tx().idle;
     AssistantMount.examples();
     if (/[?&]ask(=|&|$)/.test(location.search)) setOpen(true);
+    // Boot the runtime as soon as the page has loaded, not on the first open. The chat and
+    // the key field are then in the page (hidden) from the start, so the panel shows them
+    // the moment it opens, with no wait.
+    if (document.readyState === "complete") AssistantMount.start();
+    else window.addEventListener("load", () => AssistantMount.start(), { once: true });
   }
 
   /** The example questions inside the panel: the ones in the page's "agents" section. */
