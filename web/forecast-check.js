@@ -30,9 +30,9 @@ const FORECAST_KEYS = [
 ];
 // What follows a number decides what it can be: "26%" is not a count of pupils, "6 years" is not either.
 const AFTER_PERCENT = /^\s*(?:%|percent|per cent|por ciento|points|puntos)/i;
-// A count of the method's own past forecasts ("its 15 past forecasts") is not a forecast of pupils,
-// even when it happens to equal one, as in a small town.
-const AFTER_NOT_COUNT = /^\s*(?:%|percent|per cent|por ciento|points|puntos|years?|school years?|courses?|cursos?|años?|times|veces|cohorts?|cohortes?|(?:past|earlier|previous|prior) forecasts?|forecasts? made|pron[oó]sticos? (?:pasados|anteriores|hechos)|previsiones? (?:pasadas|anteriores|hechas)|predicciones? (?:pasadas|anteriores|hechas))/i;
+// A count of the method's own past forecasts ("its 15 past forecasts", "across 15 forecasts made")
+// is not a forecast of pupils, even when it happens to equal one, as in a small town.
+const AFTER_NOT_COUNT = /^\s*(?:%|percent|per cent|por ciento|points|puntos|years?|school years?|courses?|cursos?|años?|times|veces|cohorts?|cohortes?|(?:(?:past|earlier|previous|prior) )?forecasts\b|(?:pron[oó]sticos|previsiones|predicciones)\b)/i;
 // Keys whose values are errors measured on closed school years.
 const ERROR_KEYS = new Set(["median_error_percent", "error_percent", "mean_signed_error_percent", "bias_percent", "measured_percent"]);
 
@@ -207,7 +207,7 @@ export class ForecastCheck {
     // followed by "%" or "years", a change is; and an error quoted as the method's past error
     // ("off by a median of 6.5%") is not a forecast even when a change happens to equal it.
     const reads = (t, kind) => {
-      const after = text.slice(t.index + t.text.length, t.index + t.text.length + 14);
+      const after = text.slice(t.index + t.text.length, t.index + t.text.length + 30);
       if (kind === "percent" ? !AFTER_PERCENT.test(after) : AFTER_NOT_COUNT.test(after)) return false;
       return !(ledger.errors.some(e => is(t, e)) && TRACK_WORDS.test(sentenceOf(t)));
     };

@@ -169,6 +169,9 @@ test("a count of past forecasts is not a forecast, even when it equals one (Anch
   const asked = ["How reliable is the forecast for a small town such as Anchuelo?"];
   const r = check(text, [small, smallRecord], asked);
   assert.equal(r.ok, true, JSON.stringify(r.problems));
+  // The same answer as another draft put it: "across 15 forecasts made two or more years ahead".
+  const again = check(text.replace("its 15 past forecasts made two or more years ahead missed by a median of 90.8%", "a median error of 90.8% across 15 forecasts made two or more years ahead"), [small, smallRecord], asked);
+  assert.equal(again.ok, true, JSON.stringify(again.problems));
   // A forecast of 15 pupils given alone still fails.
   const alone = check("Anchuelo is forecast to have about 15 first-grade pupils. Its 15 past forecasts missed by a median of 90.8%.", [small, smallRecord], asked);
   assert.ok(alone.problems.some(p => p.includes("without its 80% interval (15)")), JSON.stringify(alone.problems));
