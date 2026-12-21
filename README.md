@@ -91,8 +91,13 @@ calling the method "reliable") and was shown with a red stamp; the check's messa
 afterwards, so that run is not kept here.
 
 What they show, honestly: a small model does not always follow the two-agent protocol on its first try, and
-when it does, it may quote the flattering figure. The check catches both and the second draft is right. No
-hosted model has been tested yet.
+when it does, it may quote the flattering figure. The check catches both and the second draft is right.
+
+On 21 December 2026 the example questions ran live on a hosted model, Otari's default `alibaba/qwen3.8-flash`, at
+20 to 56 seconds an answer and about $0.03 in all. That run showed three false alarms in ForecastCheck (a count
+of the method's past forecasts read as a forecast of pupils, twice, and a track record written in Spanish), two
+answers in Spanish to English questions and one turn past the 90-second limit. All are fixed, the false alarms
+with tests, and on the rerun every question passed.
 
 ### What the check does not catch
 
