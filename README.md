@@ -131,7 +131,7 @@ It checks figures and wording by rule, not meaning. Known gaps, found by trying 
 Node 22 or later. No dependencies to install for the sites or the tests.
 
 ```bash
-npm test                 # 69 tests: tools, the check, the agents, section 6 (9 of them), the second site, MCP, the skill, the router
+npm test                 # 71 tests: tools, the check, the agents, section 6 (9 of them), the second site, MCP, the skill, the router
 npm run check:agents     # validates both networks against their manifests
 npm run serve            # the Radar on http://127.0.0.1:8471/ (same paths and headers as vercel.json)
 npm run serve:companion  # Mi cole en 2030 on http://localhost:8472/
