@@ -111,7 +111,7 @@ It checks figures and wording by rule, not meaning. Known gaps, found by trying 
   `radar_guide.network.json`; `agent-manifest.json`, `links.json` and the `.well-known` files publish it. All are
   served with CORS.
 - **Browser execution.** [`web/runtime/`](web/runtime/) is the skill's runtime, byte for byte, at upstream commit
-  `0fcb116` (12 December 2026). A test compares every file with
+  `02f289a` (20 December 2026). A test compares every file with
   [`tools/agentify/runtime.sha256`](tools/agentify/runtime.sha256).
 - **Pluggable inference.** The default router is hosted Otari; the settings also take OpenRouter or any
   OpenAI-compatible provider with the visitor's own key, which stays in the browser.
