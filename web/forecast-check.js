@@ -30,7 +30,9 @@ const FORECAST_KEYS = [
 ];
 // What follows a number decides what it can be: "26%" is not a count of pupils, "6 years" is not either.
 const AFTER_PERCENT = /^\s*(?:%|percent|per cent|por ciento|points|puntos)/i;
-const AFTER_NOT_COUNT = /^\s*(?:%|percent|per cent|por ciento|points|puntos|years?|school years?|courses?|cursos?|años?|times|veces|cohorts?|cohortes?)/i;
+// A count of the method's own past forecasts ("its 15 past forecasts") is not a forecast of pupils,
+// even when it happens to equal one, as in a small town.
+const AFTER_NOT_COUNT = /^\s*(?:%|percent|per cent|por ciento|points|puntos|years?|school years?|courses?|cursos?|años?|times|veces|cohorts?|cohortes?|(?:past|earlier|previous|prior) forecasts?|forecasts? made|pron[oó]sticos? (?:pasados|anteriores|hechos)|previsiones? (?:pasadas|anteriores|hechas)|predicciones? (?:pasadas|anteriores|hechas))/i;
 // Keys whose values are errors measured on closed school years.
 const ERROR_KEYS = new Set(["median_error_percent", "error_percent", "mean_signed_error_percent", "bias_percent", "measured_percent"]);
 
@@ -38,7 +40,7 @@ const NEGATION = /\b(?:no|not|ni|nor|never|nunca|sin|without|cannot|can't|can no
 const NO_DOUBT = /\b(?:there is |there's )?no doubt\b|\bwithout (?:a |any )?doubt\b|\bsin (?:ninguna |lugar a )?dudas?\b|\bno cabe duda\b|\bdo(?:es)? not lie\b|\bno mienten?\b/gi;
 const CERTAIN = /\b(?:definitely|certainly|for sure|for certain|guaranteed?|undoubtedly|no doubt|without (?:a |any )?doubt|sin (?:ninguna )?duda|no cabe duda|inevitabl[ey]|it is certain|is certain to|(?:is|are) (?:very |highly |quite |fully )?(?:reliable|accurate|precise|trustworthy)|(?:es|son) (?:muy |bastante |totalmente )?(?:fiables?|precis[oa]s?|exact[oa]s?)|will exactly|exactly \d|precisely \d|con (?:total |toda )?(?:seguridad|certeza)|sin (?:ninguna |lugar a )?dudas?|seguro que|exactamente \d|justo \d|inevitable(?:mente)?|garantizad[oa]s?|es seguro)\b/i;
 const FORECAST_WORDS = /forecast|expected|expects?|estimate|projected|projection|about|around|roughly|approximately|likely|some \d|interval|range|between|previs|prevé|estima|proyec|unos |unas |alrededor|aproximad|se espera|intervalo|entre /i;
-const TRACK_WORDS = /track record|backtest|past (?:forecast|school year|course|year)|closed (?:school )?(?:year|course)|in the past|median error|error|missed|was off|off by|accura|how (?:well|it) did|historial|cursos? (?:ya )?(?:cerrados?|pasados?)|en el pasado|fall[oó]|acert|se equivoc|se desvi[oó]|sesgo|cobertura|coverage|bias/i;
+const TRACK_WORDS = /track record|backtest|past (?:forecast|school year|course|year)|closed (?:school )?(?:year|course)|in the past|median error|error|missed|was off|off by|accura|how (?:well|it) did|historial|(?:cursos?|años) (?:ya )?(?:cerrados?|pasados?)|pron[oó]sticos? (?:pasados|anteriores)|previsiones? (?:pasadas|anteriores)|en el pasado|fall(?:[oó]|aron|an\b|aba|ado)|acert|se equivoc|se desvi[oó]|sesgo|cobertura|coverage|bias/i;
 const WARNING_WORDS = /small|few pupils|wide|uncertain|unreliable|less reliable|not reliable|caution|careful|with care|poor record|rough guide|warning|no primary school|does not have a (?:primary )?school|peque[ñn]|pocos alumnos|ancho|inciert|poco fiable|menos fiable|cautela|cuidado|orientativ|aviso|no tiene colegio|sin colegio/i;
 // A verdict is a sentence that says a school or a classroom should or will close: a modal or a
 // recommendation, then the closing. "School closures are for the authorities to decide" is not one.

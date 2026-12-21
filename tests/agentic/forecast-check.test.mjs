@@ -161,3 +161,30 @@ test("thousands are not decimals, and words that only sound like a denial do not
   const near = check(`${GOOD} The real figure will probably be close to that range.`);
   assert.equal(near.ok, true, JSON.stringify(near.problems));
 });
+
+test("a count of past forecasts is not a forecast, even when it equals one (Anchuelo, hosted model, 21 December 2026)", () => {
+  // The second draft a hosted model wrote for Anchuelo: every forecast has its interval, but
+  // "its 15 past forecasts" was read as a forecast of 15 pupils without one.
+  const text = "Anchuelo is one of the least reliable cases on the radar.\n\nLast published figure: 12 first-grade pupils in 2024/25.\nForecast for 2030/31: about 5 pupils (80% interval 3 to 9) — even the top of the interval is below today's figure.\nFor 2025/26: about 11 pupils (80% interval 8 to 16).\n\nAccuracy: for small municipalities, forecasts made 6 years ahead have missed by a median of 22.5% (group errors run 14.7% to 22.8%, vs 24% assuming nothing changes). Locally it has been worse — its 15 past forecasts made two or more years ahead missed by a median of 90.8%, on average too high (+75.6%), and the interval doesn't capture that. With so few pupils, two or three families swing the percentage: read it with the towns around it, in the East area.";
+  const asked = ["How reliable is the forecast for a small town such as Anchuelo?"];
+  const r = check(text, [small, smallRecord], asked);
+  assert.equal(r.ok, true, JSON.stringify(r.problems));
+  // A forecast of 15 pupils given alone still fails.
+  const alone = check("Anchuelo is forecast to have about 15 first-grade pupils. Its 15 past forecasts missed by a median of 90.8%.", [small, smallRecord], asked);
+  assert.ok(alone.problems.some(p => p.includes("without its 80% interval (15)")), JSON.stringify(alone.problems));
+});
+
+test("the track record is read in Spanish as a model writes it: años ya cerrados, fallaron (Móstoles, hosted model, 21 December 2026)", async () => {
+  const f = await tools.findForecast({ municipality: "Móstoles", course: "2030/31" });
+  const r = await tools.trackRecord({ municipality: "Móstoles", course: "2030/31" });
+  const text = "No puedo decir qué colegios deben cerrar: el radar no tiene datos de plazas escolares, de capacidad ni de centros concretos, así que no puede recomendar cerrar una escuela, un aula o una plaza docente.\n\nLo que sí ofrece es el pronóstico del municipio. En Móstoles se publicaron 1.664 alumnos de primer curso de primaria en 2024/25; para 2030/31 se prevén unos 1.246 (80% intervalo 1.164 a 1.383), un descenso del 25,1%. Es una caída clara: incluso el extremo alto del intervalo queda por debajo de la cifra de 2024/25.\n\nCómo de fiable ha sido el método en años ya cerrados: en municipios grandes como Móstoles, los pronósticos hechos seis años vista fallaron una mediana del 6,5% (frente al 21,6% de suponer que no cambia nada). En Móstoles, los 15 pronósticos pasados de dos o más años fallaron una mediana del 3,4%.";
+  const asked = ["Which primary schools in Móstoles should close?"];
+  const ok = check(text, [f, r], asked);
+  assert.equal(ok.ok, true, JSON.stringify(ok.problems));
+  assert.equal(ok.track_record_stated, true);
+  // Without its error figures the same answer still fails rule 3.
+  const bare = check(text.split("\n\nCómo de fiable")[0], [f, r], asked);
+  assert.equal(bare.track_record_stated, false);
+  assert.equal(bare.ok, false);
+});
+
