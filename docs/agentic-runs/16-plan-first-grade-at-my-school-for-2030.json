@@ -1,0 +1,189 @@
+{
+ "site": "https://mi-cole-2030.vercel.app/?lang=en",
+ "router": "Mi cole en 2030's own router (https://mi-cole-2030.vercel.app/api/llm) to Otari's EU endpoint; no key from the visitor",
+ "model": "alibaba/qwen3.8-flash (hosted, paid by the site)",
+ "recorded": "2026-12-22T19:02:08+0100",
+ "question": "Plan first grade at my school for 2030.",
+ "seconds": 37.3,
+ "answer": "Your sheet is filled — read on the page the expected first-grade pupils at your school, their range and the groups (up to 25 per group).\n\nTown figures (Fuenlabrada, 2030/31): forecast 1,150 pupils, 80% interval 1,075–1,277; last published 1,560 in 2024/25.\n\nOn accuracy: \"In school years that have already closed, the radar's forecasts made 6 years ahead for municipalities of this size were off by a median of 6.5%, against 21.6% when assuming nothing changes.\"\n\nThe sheet assumes your school keeps its present share of the town's pupils. It is a forecast, not a certainty, and one school varies more than its town — so the real range is wider than shown.\n\nTown page: https://radar-natalidad-agents.vercel.app/#municipio=28058",
+ "check": null,
+ "verdict": null,
+ "page": null,
+ "trace": [
+  {
+   "t": 1797962543277,
+   "kind": "agent",
+   "agent": "school_planner",
+   "by": null,
+   "network": "school_planner",
+   "origin": "mi-cole-2030.vercel.app"
+  },
+  {
+   "t": 1797962546380,
+   "kind": "model_call",
+   "by": "school_planner",
+   "ms": 3100,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797962546383,
+   "kind": "tool",
+   "by": "school_planner",
+   "tool": "website_get_my_school",
+   "args": {},
+   "ms": 2,
+   "result": "{\"action\":\"https://mi-cole-2030.vercel.app/school_planner#get_my_school\",\"requestId\":\"fa5f66de-f4eb-4b7d-a4ba-f4fcfca4bb2b:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"town\":\"Fuenlabrada\",\"school_year\":\"2030/31\",\"pupils_per_group\":25,\"own_p",
+   "status": "ok"
+  },
+  {
+   "t": 1797962549238,
+   "kind": "model_call",
+   "by": "school_planner",
+   "ms": 2855,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797962552590,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": "school_planner",
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797962556222,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 3631,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797962556703,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_find_forecast",
+   "args": {
+    "municipality": "Fuenlabrada",
+    "course": "2030/31"
+   },
+   "ms": 481,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#find_forecast\",\"requestId\":\"f8bef674-b221-4b9f-95a9-70b2723b51d2:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was o",
+   "status": "ok"
+  },
+  {
+   "t": 1797962556704,
+   "kind": "agent",
+   "agent": "track_record_auditor",
+   "by": "radar_guide",
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797962559868,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 3164,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797962560574,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_track_record",
+   "args": {
+    "municipality": "Fuenlabrada",
+    "course": "2030/31"
+   },
+   "ms": 705,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#get_track_record\",\"requestId\":\"8554dba3-dbc8-431f-a253-b7f9da35452c:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, fo",
+   "status": "ok"
+  },
+  {
+   "t": 1797962563724,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 3149,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797962563726,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "track_record_auditor",
+   "args": {
+    "request": "Fuenlabrada, first-grade forecast for 2030/31"
+   },
+   "ms": 7022,
+   "result": "{\"cruse\":1,\"text\":\"In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Fuenlabrada itself, the 15 past forecasts made ",
+   "status": "ok"
+  },
+  {
+   "t": 1797962569014,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 5288,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797962569015,
+   "kind": "remote_call",
+   "peer": "radar-natalidad-agents.vercel.app",
+   "network": "radar_guide",
+   "status": "ok",
+   "request": null,
+   "sly_data_keys": []
+  },
+  {
+   "t": 1797962569015,
+   "kind": "tool",
+   "by": "school_planner",
+   "tool": "radar_guide",
+   "args": {
+    "request": "Forecast of first-grade pupils in Fuenlabrada in 2030/31: last published figure, forecast, 80% interval and past error."
+   },
+   "ms": 19776,
+   "result": "{\"cruse\":1,\"text\":\"En Fuenlabrada, la cifra publicada más reciente es de 1.560 alumnos de primer curso de primaria en 2024/25.\\n\\nPara 2030/31 se prevén unos 1.150 alumnos (intervalo del 80%: 1.075 a 1.277), lo que supone un descenso del 26",
+   "status": "ok"
+  },
+  {
+   "t": 1797962572696,
+   "kind": "model_call",
+   "by": "school_planner",
+   "ms": 3681,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797962572782,
+   "kind": "tool",
+   "by": "school_planner",
+   "tool": "website_plan_my_school",
+   "args": {
+    "town": "Fuenlabrada",
+    "school_year": "2030/31",
+    "town_last_published_pupils": 1560,
+    "town_forecast_pupils": 1150,
+    "interval_low": 1075,
+    "interval_high": 1277
+   },
+   "ms": 85,
+   "result": "{\"action\":\"https://mi-cole-2030.vercel.app/school_planner#plan_my_school\",\"requestId\":\"9aff0f19-c6de-4bd5-9912-ae6603bb5652:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"town\":{\"name\":\"Fuenlabrada\",\"school_year\":\"2030/31\",\"last_published\":{\"",
+   "status": "ok"
+  },
+  {
+   "t": 1797962577109,
+   "kind": "model_call",
+   "by": "school_planner",
+   "ms": 4325,
+   "status": "ok",
+   "error": null
+  }
+ ],
+ "results": []
+}

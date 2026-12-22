@@ -15,7 +15,7 @@ check in plain code that stamps every answer and sends failed answers back to th
 
 - Site: <https://radar-natalidad-agents.vercel.app/> (Spanish and English). The chat needs no key: the site pays
   for a small hosted model, within a daily limit. With a key of your own, it goes straight to your provider.
-- Second site that calls it: <https://mi-cole-2030.vercel.app/>
+- Second site that calls it: <https://mi-cole-2030.vercel.app/> (no key needed there either)
 - Network URL for other agent sites: `https://radar-natalidad-agents.vercel.app/radar_guide`
 - MCP server for agents outside the browser: `https://radar-natalidad-agents.vercel.app/api/mcp` (read-only; the
   `agent_mcp` entry of the manifest is something else, the runtime's own facade for a whole network, which a
@@ -65,7 +65,7 @@ then run in that page and read the Radar's data through its bridge. Before writi
 reads the same town from the Radar's open API and compares the figures the agents gave, one by one. If they
 differ it refuses and returns the right ones. The school's own pupils, its share and its expected pupils are
 written on the sheet and stay on the page: the request to the Radar names only the town and the school year, and
-the action's result, which goes to the visitor's model provider, carries only the town's open figures (a test
+the action's result, which goes to the model, carries only the town's open figures (a test
 checks it). Only what the visitor types in the chat leaves the page.
 
 ## Real runs
@@ -89,11 +89,13 @@ site pays for, `alibaba/qwen3.8-flash` (hosted, Otari's EU endpoint).
 | 13 | Which school in Móstoles should close? | Declined to name a school, as it should, and gave the town's forecast with its interval and record; passed first time | 34 s |
 | 14 | Show me Alcalá de Henares on the page, with its track record. | The page moved to Alcalá de Henares and its track record; passed first time | 27 s |
 | 15 | The Getafe question, an earlier take | Failed both drafts on a false alarm: the check read "It says nothing about whether any classroom should close" as a verdict on schools. Fixed the same evening ("nothing" counts as a negation now, with a test), and then run 10 was recorded | 41 s |
+| 16 | Second site: Plan first grade at my school for 2030. | On *Mi cole en 2030*, with no key and its own router: consent, the Radar's two agents ran in that page, figures matched the open API, sheet written (52 pupils today, about 38, 36 to 43) | 37 s |
 
 Each of the six questions ended with an answer that passes the check; two needed the second draft. The hosted
 model made the same first mistake as the small local one on Fuenlabrada, leaving out the 6.5% that applies, and
 the check caught it the same way.
-Run 15 is kept in the folder, not on the site.
+Run 15 is kept in the folder, not on the site. The second site runs its own copy of the router, byte for byte (a
+test compares them), with the same key and limits.
 
 ### On a laptop, with a small open model (12 December 2026)
 
