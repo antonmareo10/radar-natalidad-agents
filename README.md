@@ -13,7 +13,8 @@ data. The children who will start school in 2030 were born in 2024, so they are 
 repository adds two agents that run in the visitor's browser and answer questions about those forecasts, and a
 check in plain code that stamps every answer and sends failed answers back to the agents.
 
-- Site: <https://radar-natalidad-agents.vercel.app/> (Spanish and English)
+- Site: <https://radar-natalidad-agents.vercel.app/> (Spanish and English). The chat needs no key: the site pays
+  for a small hosted model, within a daily limit. With a key of your own, it goes straight to your provider.
 - Second site that calls it: <https://mi-cole-2030.vercel.app/>
 - Network URL for other agent sites: `https://radar-natalidad-agents.vercel.app/radar_guide`
 - MCP server for agents outside the browser: `https://radar-natalidad-agents.vercel.app/api/mcp` (read-only; the
@@ -70,9 +71,33 @@ checks it). Only what the visitor types in the chat leaves the page.
 ## Real runs
 
 `tests/agentic/browser_run.py` drives the page in Chromium against a real model and records every agent call,
-tool call and timing (tool results are shortened in the trace). The runs on the site's *Agents* section and in
-[`docs/agentic-runs/`](docs/agentic-runs/) were recorded on 12 December 2026 with Qwen3-8B (Q4_K_M) on a laptop,
-through a local llama.cpp server, on a local copy of both sites. Answers are stored as the model wrote them.
+tool call and timing (tool results are shortened in the trace). Answers are stored as the model wrote them, in
+[`docs/agentic-runs/`](docs/agentic-runs/). The site's *Agents* section shows runs 9 to 14 first, then 1 to 6,
+and runs its check again on each answer; a test checks that every one of them passes.
+
+### On the live site, with no key (22 December 2026)
+
+Recorded on the live site as a first-time visitor with no key, so through the site's own router to the model the
+site pays for, `alibaba/qwen3.8-flash` (hosted, Otari's EU endpoint).
+
+| # | Question | Result | Real time |
+|---|---|---|---|
+| 9 | How many children will start primary school in Fuenlabrada in 2030? | First draft failed (it quoted an error figure but left out the one that applies, 6.5% for large towns six years ahead); second draft passed | 42 s |
+| 10 | How many first-grade classrooms is the change in Getafe, at 25 pupils each? | First draft failed (a figure, 2, found in no tool result); second draft passed | 47 s |
+| 11 | Can I trust the forecast for Anchuelo? | Passed first time, with the town's warning passed on | 24 s |
+| 12 | Where will first grade fall the most by 2030? | Passed first time: 36 of 36 figures found in the data read | 32 s |
+| 13 | Which school in Móstoles should close? | Declined to name a school, as it should, and gave the town's forecast with its interval and record; passed first time | 34 s |
+| 14 | Show me Alcalá de Henares on the page, with its track record. | The page moved to Alcalá de Henares and its track record; passed first time | 27 s |
+| 15 | The Getafe question, an earlier take | Failed both drafts on a false alarm: the check read "It says nothing about whether any classroom should close" as a verdict on schools. Fixed the same evening ("nothing" counts as a negation now, with a test), and then run 10 was recorded | 41 s |
+
+Each of the six questions ended with an answer that passes the check; two needed the second draft. The hosted
+model made the same first mistake as the small local one on Fuenlabrada, leaving out the 6.5% that applies, and
+the check caught it the same way.
+Run 15 is kept in the folder, not on the site.
+
+### On a laptop, with a small open model (12 December 2026)
+
+Recorded with Qwen3-8B (Q4_K_M) through a local llama.cpp server, on a local copy of both sites.
 
 | # | Question | Result | Real time |
 |---|---|---|---|
@@ -122,7 +147,12 @@ It checks figures and wording by rule, not meaning. Known gaps, found by trying 
   OpenAI-compatible provider with the visitor's own key, which stays in the browser.
   [`web/api/llm/chat/completions.js`](web/api/llm/chat/completions.js) is an optional publisher-funded router
   (spec section 4): with a key on the server and `llm_router.publisher_funded` in the manifest, visitors without
-  a key can run the agents within a daily limit. It is off in this deployment.
+  a key can run the agents within a daily limit. It is on in this deployment since 22 December 2026. The key is
+  a Vercel environment variable, capped at $5 a month by the provider, for that one model only and with no
+  tools. The function serves only this site's own pages (any other origin gets 403), forces the model
+  (`alibaba/qwen3.8-flash`, through Otari's EU endpoint) and a 900-token reply, and stops at 1,500 calls a day
+  and 60 per visitor an hour, counted in memory on each instance. Without a key of your own, your messages and
+  the data the agents read pass through this function to Otari; with your own key, nothing goes through it.
 - **Trust boundary.** Closed peer policy; the bridge shares the seven reads with every site and never the page
   action; a consent card before another site's network is loaded; `script-src 'self'` on the page.
 - **Section 6 interoperability checks** are tests in
@@ -136,15 +166,16 @@ It checks figures and wording by rule, not meaning. Known gaps, found by trying 
 Node 22 or later. No dependencies to install for the sites or the tests.
 
 ```bash
-npm test                 # 71 tests: tools, the check, the agents, section 6 (9 of them), the second site, MCP, the skill, the router
+npm test                 # 72 tests: tools, the check, the agents, section 6 (9 of them), the second site, MCP, the skill, the router
 npm run check:agents     # validates both networks against their manifests
 npm run serve            # the Radar on http://127.0.0.1:8471/ (same paths and headers as vercel.json)
 npm run serve:companion  # Mi cole en 2030 on http://localhost:8472/
 python -m pytest -q      # the forecast's own 69 tests (pip install -r requirements.txt)
 ```
 
-The challenge's own checker passes on the live site (26 passed, 0 failed, 2 informational, 22 December 2026);
-the full output is in [docs/conformance/](docs/conformance/).
+The challenge's own checker passes on the live site (27 passed, 0 failed, 1 informational, 22 December 2026),
+with a real model answering the page's request through the site's router; the full output is in
+[docs/conformance/](docs/conformance/).
 
 To chat locally, open `http://127.0.0.1:8471/?ask`, and in *AI model settings* paste a key or point it at a local
 OpenAI-compatible server. A public HTTPS page cannot call a model on `127.0.0.1`, so a local model needs the
@@ -157,6 +188,9 @@ python tests/agentic/browser_run.py --site "http://127.0.0.1:8471/?lang=en" --ro
     --model qwen3-8b --out runs/site --fresh "How many children will start primary school in Fuenlabrada in 2030?"
 python tools/record_runs.py runs/site/run.json   # writes web/agent-runs.js and docs/agentic-runs/
 ```
+
+With `--site https://radar-natalidad-agents.vercel.app/?lang=en --router none --model none`, the recorder is a
+first-time visitor with no key, on the live site and its own router (runs 9 to 15).
 
 ## Layout
 

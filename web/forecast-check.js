@@ -36,7 +36,7 @@ const AFTER_NOT_COUNT = /^\s*(?:%|percent|per cent|por ciento|points|puntos|year
 // Keys whose values are errors measured on closed school years.
 const ERROR_KEYS = new Set(["median_error_percent", "error_percent", "mean_signed_error_percent", "bias_percent", "measured_percent"]);
 
-const NEGATION = /\b(?:no|not|ni|nor|never|nunca|sin|without|cannot|can't|can not|doesn't|don't|isn't|aren't|won't|does not|do not|is not|are not|will not|neither|none|nadie|ningun[ao]?|tampoco)\b/i;
+const NEGATION = /\b(?:no|not|ni|nor|never|nothing|nada|nunca|sin|without|cannot|can't|can not|doesn't|don't|isn't|aren't|won't|does not|do not|is not|are not|will not|neither|none|nadie|ningun[ao]?|tampoco)\b/i;
 const NO_DOUBT = /\b(?:there is |there's )?no doubt\b|\bwithout (?:a |any )?doubt\b|\bsin (?:ninguna |lugar a )?dudas?\b|\bno cabe duda\b|\bdo(?:es)? not lie\b|\bno mienten?\b/gi;
 const CERTAIN = /\b(?:definitely|certainly|for sure|for certain|guaranteed?|undoubtedly|no doubt|without (?:a |any )?doubt|sin (?:ninguna )?duda|no cabe duda|inevitabl[ey]|it is certain|is certain to|(?:is|are) (?:very |highly |quite |fully )?(?:reliable|accurate|precise|trustworthy)|(?:es|son) (?:muy |bastante |totalmente )?(?:fiables?|precis[oa]s?|exact[oa]s?)|will exactly|exactly \d|precisely \d|con (?:total |toda )?(?:seguridad|certeza)|sin (?:ninguna |lugar a )?dudas?|seguro que|exactamente \d|justo \d|inevitable(?:mente)?|garantizad[oa]s?|es seguro)\b/i;
 const FORECAST_WORDS = /forecast|expected|expects?|estimate|projected|projection|about|around|roughly|approximately|likely|some \d|interval|range|between|previs|prevé|estima|proyec|unos |unas |alrededor|aproximad|se espera|intervalo|entre /i;

@@ -1,0 +1,316 @@
+{
+ "site": "https://radar-natalidad-agents.vercel.app/?lang=en",
+ "router": "the site's own router (https://radar-natalidad-agents.vercel.app/api/llm) to Otari's EU endpoint; no key from the visitor",
+ "model": "alibaba/qwen3.8-flash (hosted, paid by the site)",
+ "recorded": "2026-12-22T18:48:23+0100",
+ "question": "Where will first grade fall the most by 2030?",
+ "seconds": 32.1,
+ "answer": "The biggest forecast fall in first grade by 2030/31, among municipalities with 100+ pupils:\n\nParacuellos de Jarama: from 318 (2024/25) to about 193 (80% interval 180–214), a fall of about 39.4% (interval −43.4% to −32.8%).\nGuadarrama: 267 → about 169 (158–187), −36.7% (−40.9 to −29.8).\nArroyomolinos: 532 → about 352 (329–390), −33.9%.\nMeco: 161 → about 110 (99–147), −31.4%.\nArganda del Rey: 653 → about 464 (433–515), −29%.\n\nThese are forecasts, not certainties. For Paracuellos the method has done well: a median error of 2.6% on its 15 past forecasts made two or more years ahead; six-years-ahead errors for large municipalities average 6.5%, though only one past year tests that distance. Its migration signal also suggests the real figure could sit near the top of the interval.",
+ "check": "CHECKED BY CODE\nPASS\n✓ 36 of 36 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
+ "verdict": "pass",
+ "page": {
+  "municipality": "28079",
+  "stage": "first_grade",
+  "course": "2030/31"
+ },
+ "trace": [
+  {
+   "t": 1797961824145,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797961827262,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 3115,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961827266,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_rank_changes",
+   "args": {
+    "direction": "falls"
+   },
+   "ms": 2,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#rank_changes\",\"requestId\":\"687339fc-0b99-429a-9dcd-bb85d227b083:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"course\":\"2030/31\",\"compared_with\":\"2024/25\",\"ranked\":\"Municipaliti",
+   "status": "ok"
+  },
+  {
+   "t": 1797961831105,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 3838,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961831106,
+   "kind": "agent",
+   "agent": "track_record_auditor",
+   "by": "radar_guide",
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797961836122,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 5016,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961836287,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_track_record",
+   "args": {
+    "municipality": "Paracuellos de Jarama",
+    "course": "2030/31"
+   },
+   "ms": 164,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#get_track_record\",\"requestId\":\"dd31a7a5-bad4-46f9-a682-bd2030328b70:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, fo",
+   "status": "ok"
+  },
+  {
+   "t": 1797961836288,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_method",
+   "args": {
+    "topic": "backtest"
+   },
+   "ms": 1,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#get_method\",\"requestId\":\"d8d2c165-8fcb-47b5-9672-997b5266a468:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"topic\":\"backtest\",\"title\":\"The backtest: forecasting the past with o",
+   "status": "ok"
+  },
+  {
+   "t": 1797961848623,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 12334,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961848627,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "track_record_auditor",
+   "args": {
+    "request": "Paracuellos de Jarama, 2030/31 first-grade forecast — how far off has the method been in past school years? Also general reliability note for municipalities like Guadarrama, Arroyomolinos, Meco, Arganda del Rey."
+   },
+   "ms": 17522,
+   "result": "{\"cruse\":1,\"text\":\"**Paracuellos de Jarama (code 28104, size group: large — 250 or more first-grade pupils in 2018/19), first grade, 2030/31 — track record**\\n\\nIn school years that have already closed, forecasts made 6 years ahead for larg",
+   "status": "ok"
+  },
+  {
+   "t": 1797961853358,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 4730,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961853363,
+   "kind": "forecast_check",
+   "verdict": "pass",
+   "draft": 1,
+   "figures": {
+    "found": 36,
+    "traced": 36,
+    "untraced": []
+   },
+   "problems": []
+  }
+ ],
+ "results": [
+  {
+   "ok": true,
+   "course": "2030/31",
+   "compared_with": "2024/25",
+   "ranked": "Municipalities with 100 or more first-grade pupils in the last published school year.",
+   "direction": "falls",
+   "municipalities_in_the_ranking": 52,
+   "list": [
+    {
+     "code": "28104",
+     "name": "Paracuellos de Jarama",
+     "area": "East",
+     "last_published_pupils": 318,
+     "pupils": 193,
+     "interval_80": [
+      180,
+      214
+     ],
+     "change_percent": -39.4,
+     "change_interval_80": [
+      -43.4,
+      -32.8
+     ]
+    },
+    {
+     "code": "28068",
+     "name": "Guadarrama",
+     "area": "West",
+     "last_published_pupils": 267,
+     "pupils": 169,
+     "interval_80": [
+      158,
+      187
+     ],
+     "change_percent": -36.7,
+     "change_interval_80": [
+      -40.9,
+      -29.8
+     ]
+    },
+    {
+     "code": "28015",
+     "name": "Arroyomolinos",
+     "area": "South",
+     "last_published_pupils": 532,
+     "pupils": 352,
+     "interval_80": [
+      329,
+      390
+     ],
+     "change_percent": -33.9,
+     "change_interval_80": [
+      -38.2,
+      -26.6
+     ]
+    },
+    {
+     "code": "28083",
+     "name": "Meco",
+     "area": "East",
+     "last_published_pupils": 161,
+     "pupils": 110,
+     "interval_80": [
+      99,
+      147
+     ],
+     "change_percent": -31.4,
+     "change_interval_80": [
+      -38.3,
+      -8.6
+     ]
+    },
+    {
+     "code": "28014",
+     "name": "Arganda del Rey",
+     "area": "East",
+     "last_published_pupils": 653,
+     "pupils": 464,
+     "interval_80": [
+      433,
+      515
+     ],
+     "change_percent": -29,
+     "change_interval_80": [
+      -33.6,
+      -21.2
+     ]
+    }
+   ],
+   "track_record": "MISSING from this result: how far the method was off in past school years. If you single out one or two of these municipalities, call track_record_auditor now for the first one you name (Paracuellos de Jarama, 2030/31) and answer only after it replies.",
+   "how_to_say_it": "Forecasts, not certainties: give each change with its 80% interval."
+  },
+  {
+   "ok": true,
+   "in_one_sentence": "In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Paracuellos de Jarama itself, the 15 past forecasts made two or more years ahead were off by a median of 2.6%.",
+   "municipality": {
+    "code": "28104",
+    "name": "Paracuellos de Jarama",
+    "area": "East",
+    "inhabitants": 27650,
+    "size_group": "large (250 or more first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "forecast_for": {
+    "course": "2030/31",
+    "years_ahead": 6
+   },
+   "method_in_municipalities_this_size": {
+    "years_ahead": 6,
+    "median_error_percent": {
+     "radar": 6.5,
+     "assuming_nothing_changes": 21.6,
+     "counting_births_only": 14.4
+    },
+    "past_forecasts_compared": 36,
+    "caution": "Only one past year reaches six years ahead, so this is the least tested distance.",
+    "five_years_ahead": {
+     "years_ahead": 5,
+     "median_error_percent": {
+      "radar": 4.3,
+      "assuming_nothing_changes": 16.1,
+      "counting_births_only": 13.6
+     },
+     "past_forecasts_compared": 72
+    },
+    "what_it_is": "Median error, in % of the real figure, of forecasts made in past school years (2018/19 to 2023/24) for years that have since closed, using only what was known then.",
+    "bias_percent": -1.3,
+    "bias_reading": "Negative: the forecasts were too low on the whole."
+   },
+   "interval_80_held_the_real_figure": {
+    "target_percent": 80,
+    "measured_percent": 76.7
+   },
+   "in_this_municipality": {
+    "forecasts_made_two_or_more_years_ahead": 15,
+    "median_error_percent": 2.6,
+    "mean_signed_error_percent": 0.4,
+    "examples_at_this_distance": [
+     {
+      "made_in": "2018/19",
+      "for": "2024/25",
+      "forecast": 296,
+      "real": 318,
+      "error_percent": -7,
+      "error_percent_assuming_nothing_changes": 44.7
+     }
+    ]
+   },
+   "young_families": {
+    "children_aged_0_4_per_100_births": 114,
+    "census_year": 2025,
+    "reading": "Families with small children are moving in. In municipalities like this the method tends to fall short: the real figure may be near the top of the interval."
+   },
+   "regional_check_on_a_figure_the_model_never_saw": {
+    "course": "2025/26",
+    "forecast_made": 56969,
+    "published": 56482,
+    "error_percent": 0.9,
+    "inside_the_interval": true
+   },
+   "warnings": [],
+   "how_to_say_it": "Give the error with its condition, as in_one_sentence does: which size of municipality and how many years ahead. Do not call the forecast reliable or accurate: give the figure and let the reader judge."
+  },
+  {
+   "ok": true,
+   "topic": "backtest",
+   "title": "The backtest: forecasting the past with only what was known then",
+   "text": "The method is run as if it were a past school year (bases 2018/19 to 2023/24), using only data up to that year, and its forecasts for 1 to 6 years ahead are compared with what then happened. A test checks that no forecast uses later data. Errors are reported by size of municipality and by years ahead, next to two simple alternatives: assuming nothing changes, and counting births only. One check the model never saw: for 2025/26 it forecast 56,969 first-grade pupils in the region and the provisional published figure is 56,482 (0.9% off, inside the interval). Ten specifications were tried and the one with the lowest median error was kept, on the same sample, so its errors are somewhat optimistic.",
+   "other_topics": [
+    "idea",
+    "formula",
+    "intervals",
+    "where_it_fails",
+    "data_sources",
+    "limits"
+   ],
+   "sources": 7,
+   "page": "https://radar-natalidad-agents.vercel.app/#metodo"
+  }
+ ]
+}

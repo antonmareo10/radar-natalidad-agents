@@ -94,6 +94,9 @@ test("rule 6: a verdict on schools fails; saying that the site cannot say passes
     "This site cannot say whether a school or a classroom should open or close.",
     "For decisions on school closures, you should consult the education authorities.",
     "El radar no dice qué colegios deben cerrar: no tiene datos de plazas.",
+    // A hosted model's Getafe answer, 22 December 2026: a disclaimer, read as a verdict before "nothing" counted.
+    "It says nothing about whether any classroom should close.",
+    "Nada de esto dice si un aula debe cerrar.",
     "The error was measured on school years that have already closed.",
   ]) {
     assert.equal(check(text).ok, true, text);

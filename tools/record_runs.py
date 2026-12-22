@@ -9,7 +9,11 @@ real runtime and a real model). Output:
 
 Nothing is edited: answers are stored as the model wrote them, failures included.
 
-Usage: python tools/record_runs.py run.json[:index,index...] [...] [--label "Qwen3-8B (Q4, local)"]
+Usage: python tools/record_runs.py run.json[:index,index...][|docs] [...] [--label "Qwen3-8B (Q4, local)"]
+
+A run.json may name its own "model_label" and "router_label"; otherwise --label and the local
+llama.cpp server are used. "|docs" keeps a run in docs/agentic-runs only. The page lists the
+newest runs first.
 """
 from __future__ import annotations
 
@@ -74,7 +78,9 @@ def main() -> None:
             turn = turns[i]
             n = len(list(out_dir.glob("*.json"))) + 1
             name = f"{n:02d}-{slug(turn['question'])}.json"
-            full = {"site": data["site"], "router": "llama.cpp server on the same laptop", "model": args.label, "recorded": data["started"], **turn}
+            model = data.get("model_label", args.label)
+            router = data.get("router_label", "llama.cpp server on the same laptop")
+            full = {"site": data["site"], "router": router, "model": model, "recorded": data["started"], **turn}
             (out_dir / name).write_text(json.dumps(full, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
             if docs_only:
                 continue
@@ -85,10 +91,11 @@ def main() -> None:
                 "answer": turn["answer"],
                 "results": turn["results"],
                 "recorded": data["started"][:10],
-                "model": args.label,
+                "model": model,
                 "seconds": round(turn["seconds"]),
                 "trace": REPO_URL + name,
             })
+    recorded.sort(key=lambda run: run["recorded"], reverse=True)  # stable: same-day runs keep their order
     js = (
         "/* Recorded runs of the agents: real traces from a real browser and a real model, written by\n"
         "   tools/record_runs.py. Answers are stored as the model wrote them. The page checks each one\n"

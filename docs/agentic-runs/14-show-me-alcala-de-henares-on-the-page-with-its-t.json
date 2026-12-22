@@ -1,0 +1,307 @@
+{
+ "site": "https://radar-natalidad-agents.vercel.app/?lang=en",
+ "router": "the site's own router (https://radar-natalidad-agents.vercel.app/api/llm) to Otari's EU endpoint; no key from the visitor",
+ "model": "alibaba/qwen3.8-flash (hosted, paid by the site)",
+ "recorded": "2026-12-22T18:48:23+0100",
+ "question": "Show me Alcalá de Henares on the page, with its track record.",
+ "seconds": 27.1,
+ "answer": "Done — Alcalá de Henares is open on the page with its track record table next to the map: https://radar-natalidad-agents.vercel.app/#municipio=28005\n\nWhat it shows for first grade (age 6):\n\nLast published: 1,718 pupils in 2024/25.\nForecast 2030/31: about 1,630 pupils (80% interval 1,523 to 1,810), a change of −5.1% (interval −11.3% to +5.3%).\n\nTrack record: for large municipalities at six years ahead the method was off by a median of 6.5%, against 21.6% if nothing were assumed to change. In Alcalá itself, the 15 past forecasts made two or more years ahead were off by a median of 2.1%.\n\nWarning: only one past year reaches six years ahead, so this is the least tested distance. The direction is uncertain — the interval includes no change. This is a forecast, not a certainty.",
+ "check": "CHECKED BY CODE\nPASS\n✓ 15 of 15 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ states the error measured on closed years\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
+ "verdict": "pass",
+ "page": {
+  "municipality": "28005",
+  "stage": "first_grade",
+  "course": "2030/31"
+ },
+ "trace": [
+  {
+   "t": 1797961896219,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797961900084,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 3862,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961900265,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_show_on_page",
+   "args": {
+    "municipality": "Alcalá de Henares",
+    "view": "track_record"
+   },
+   "ms": 179,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#show_on_page\",\"requestId\":\"412e88fc-7c53-45a1-99d9-f1d51896e74a:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"showing\":{\"municipality\":\"Alcalá de Henares\",\"view\":\"track_record\"",
+   "status": "ok"
+  },
+  {
+   "t": 1797961900266,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_find_forecast",
+   "args": {
+    "municipality": "Alcalá de Henares"
+   },
+   "ms": 1,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#find_forecast\",\"requestId\":\"42bc118b-7af2-4cef-acf4-8a77174ea727:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was o",
+   "status": "ok"
+  },
+  {
+   "t": 1797961900267,
+   "kind": "agent",
+   "agent": "track_record_auditor",
+   "by": "radar_guide",
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797961904936,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 4669,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961904938,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_track_record",
+   "args": {
+    "municipality": "Alcalá de Henares"
+   },
+   "ms": 1,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#get_track_record\",\"requestId\":\"c9476ab5-7de4-4d92-8f26-ff96c7f09704:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, fo",
+   "status": "ok"
+  },
+  {
+   "t": 1797961904939,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_method",
+   "args": {
+    "topic": "backtest"
+   },
+   "ms": 1,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#get_method\",\"requestId\":\"7ead4c1a-fa5d-45f7-8323-9f8902a74329:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"topic\":\"backtest\",\"title\":\"The backtest: forecasting the past with o",
+   "status": "ok"
+  },
+  {
+   "t": 1797961915319,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 10380,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961915321,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "track_record_auditor",
+   "args": {
+    "request": "Alcalá de Henares — reliability of the method and how far past forecasts were off; also the furthest school year forecast"
+   },
+   "ms": 15055,
+   "result": "{\"cruse\":1,\"text\":\"**Alcalá de Henares (código 28005, área Este, 203.208 habitantes; grupo «grande», 250+ alumnos de 1º de primaria en 2018/19).** Etapa prevista: 1º de primaria (niños de 6 años).\\n\\nSobre la fiabilidad y el error de las pr",
+   "status": "ok"
+  },
+  {
+   "t": 1797961920156,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 4834,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961920161,
+   "kind": "forecast_check",
+   "verdict": "pass",
+   "draft": 1,
+   "figures": {
+    "found": 15,
+    "traced": 15,
+    "untraced": []
+   },
+   "problems": []
+  }
+ ],
+ "results": [
+  {
+   "ok": true,
+   "track_record": "MISSING from this result: how far the method was off in past school years. Call track_record_auditor now for Alcalá de Henares, 2030/31, and answer only after it replies. Do not send the visitor to ask for it.",
+   "municipality": {
+    "code": "28005",
+    "name": "Alcalá de Henares",
+    "area": "East",
+    "inhabitants": 203208,
+    "has_primary_school": true,
+    "size_group": "large (250 or more first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "last_published": {
+    "course": "2024/25",
+    "pupils": 1718
+   },
+   "forecast": {
+    "course": "2030/31",
+    "years_ahead": 6,
+    "pupils": 1630,
+    "interval_80": [
+     1523,
+     1810
+    ],
+    "change_percent": -5.1,
+    "change_interval_80": [
+     -11.3,
+     5.3
+    ],
+    "these_children_were_born_in": 2024,
+    "births_that_year": 1412
+   },
+   "reading": "Uncertain direction: the 80% interval includes no change from 2024/25.",
+   "other_courses": [
+    {
+     "course": "2025/26",
+     "pupils": 1642,
+     "interval_80": [
+      1553,
+      1777
+     ]
+    },
+    {
+     "course": "2026/27",
+     "pupils": 1651,
+     "interval_80": [
+      1561,
+      1795
+     ]
+    },
+    {
+     "course": "2027/28",
+     "pupils": 1570,
+     "interval_80": [
+      1479,
+      1710
+     ]
+    },
+    {
+     "course": "2028/29",
+     "pupils": 1634,
+     "interval_80": [
+      1530,
+      1802
+     ]
+    },
+    {
+     "course": "2029/30",
+     "pupils": 1650,
+     "interval_80": [
+      1542,
+      1826
+     ]
+    }
+   ],
+   "warnings": [],
+   "page": "https://radar-natalidad-agents.vercel.app/#municipio=28005",
+   "how_to_say_it": "A forecast, not a certainty. Give the pupils with both ends of the 80% interval, and say how far the method was off in past school years."
+  },
+  {
+   "ok": true,
+   "in_one_sentence": "In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Alcalá de Henares itself, the 15 past forecasts made two or more years ahead were off by a median of 2.1%.",
+   "municipality": {
+    "code": "28005",
+    "name": "Alcalá de Henares",
+    "area": "East",
+    "inhabitants": 203208,
+    "size_group": "large (250 or more first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "forecast_for": {
+    "course": "2030/31",
+    "years_ahead": 6
+   },
+   "method_in_municipalities_this_size": {
+    "years_ahead": 6,
+    "median_error_percent": {
+     "radar": 6.5,
+     "assuming_nothing_changes": 21.6,
+     "counting_births_only": 14.4
+    },
+    "past_forecasts_compared": 36,
+    "caution": "Only one past year reaches six years ahead, so this is the least tested distance.",
+    "five_years_ahead": {
+     "years_ahead": 5,
+     "median_error_percent": {
+      "radar": 4.3,
+      "assuming_nothing_changes": 16.1,
+      "counting_births_only": 13.6
+     },
+     "past_forecasts_compared": 72
+    },
+    "what_it_is": "Median error, in % of the real figure, of forecasts made in past school years (2018/19 to 2023/24) for years that have since closed, using only what was known then.",
+    "bias_percent": -1.3,
+    "bias_reading": "Negative: the forecasts were too low on the whole."
+   },
+   "interval_80_held_the_real_figure": {
+    "target_percent": 80,
+    "measured_percent": 76.7
+   },
+   "in_this_municipality": {
+    "forecasts_made_two_or_more_years_ahead": 15,
+    "median_error_percent": 2.1,
+    "mean_signed_error_percent": -0.4,
+    "examples_at_this_distance": [
+     {
+      "made_in": "2018/19",
+      "for": "2024/25",
+      "forecast": 1721,
+      "real": 1718,
+      "error_percent": 0.2,
+      "error_percent_assuming_nothing_changes": 17.6
+     }
+    ]
+   },
+   "young_families": {
+    "children_aged_0_4_per_100_births": 105,
+    "census_year": 2025,
+    "reading": "The number of small children moves little compared with births."
+   },
+   "regional_check_on_a_figure_the_model_never_saw": {
+    "course": "2025/26",
+    "forecast_made": 56969,
+    "published": 56482,
+    "error_percent": 0.9,
+    "inside_the_interval": true
+   },
+   "warnings": [],
+   "how_to_say_it": "Give the error with its condition, as in_one_sentence does: which size of municipality and how many years ahead. Do not call the forecast reliable or accurate: give the figure and let the reader judge."
+  },
+  {
+   "ok": true,
+   "topic": "backtest",
+   "title": "The backtest: forecasting the past with only what was known then",
+   "text": "The method is run as if it were a past school year (bases 2018/19 to 2023/24), using only data up to that year, and its forecasts for 1 to 6 years ahead are compared with what then happened. A test checks that no forecast uses later data. Errors are reported by size of municipality and by years ahead, next to two simple alternatives: assuming nothing changes, and counting births only. One check the model never saw: for 2025/26 it forecast 56,969 first-grade pupils in the region and the provisional published figure is 56,482 (0.9% off, inside the interval). Ten specifications were tried and the one with the lowest median error was kept, on the same sample, so its errors are somewhat optimistic.",
+   "other_topics": [
+    "idea",
+    "formula",
+    "intervals",
+    "where_it_fails",
+    "data_sources",
+    "limits"
+   ],
+   "sources": 7,
+   "page": "https://radar-natalidad-agents.vercel.app/#metodo"
+  }
+ ]
+}

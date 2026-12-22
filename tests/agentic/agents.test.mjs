@@ -256,3 +256,15 @@ test("the stamp lists only the rules that apply to the answer", () => {
   assert.deepEqual(rows(nothing), ["0/0", "v+"]);
   assert.deepEqual(rows({ ...nothing, figures: { found: 7, traced: 6, untraced: ["410"] }, interval_stated: true, track_record_stated: false, says_it_is_a_forecast: true, warning_passed_on: false, verdict_on_schools: ["x"] }), ["6/7", "i+", "t-", "f+", "w-", "v-"]);
 });
+
+test("the page's recorded runs: the newest first, and every answer passes the check the page runs again", async () => {
+  const { RUNS } = await import("../../web/agent-runs.js");
+  assert.ok(RUNS.length >= 6);
+  assert.match(RUNS[0].model, /hosted, paid by the site/);
+  const dates = RUNS.map(r => r.recorded);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  for (const run of RUNS) {
+    const report = Stamp.report(run.answer, run.question, run.results);
+    assert.equal(report.ok, true, `${run.recorded} ${run.question}: ${JSON.stringify(report.problems)}`);
+  }
+});

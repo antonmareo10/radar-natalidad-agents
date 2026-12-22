@@ -1,0 +1,284 @@
+{
+ "site": "https://radar-natalidad-agents.vercel.app/?lang=en",
+ "router": "the site's own router (https://radar-natalidad-agents.vercel.app/api/llm) to Otari's EU endpoint; no key from the visitor",
+ "model": "alibaba/qwen3.8-flash (hosted, paid by the site)",
+ "recorded": "2026-12-22T18:48:23+0100",
+ "question": "Can I trust the forecast for Anchuelo?",
+ "seconds": 24.0,
+ "answer": "Honestly, take it with caution.\n\nAnchuelo had 12 pupils starting first grade in 2024/25 (last published). The radar forecasts about 5 (80% interval 3 to 9) for 2030/31, a change of −57.2%.\n\nTwo problems with trusting that:\n\nIt is a small municipality: with so few pupils, two or three families swing the percentage a lot. For its size group, forecasts made 6 years ahead were off by a median of 22.5%.\nIn Anchuelo itself the record is much worse: its 15 past forecasts made two or more years ahead were off by a median of 90.8%, and on average too high (+75.6%). The published interval does not capture that.\n\nSo read it alongside neighbouring municipalities, not as a precise number.",
+ "check": "CHECKED BY CODE\nPASS\n✓ 13 of 13 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ states the error measured on closed years\n✓ worded as a forecast, not a certainty\n✓ passes on the municipality's warning\n✓ no verdict on schools",
+ "verdict": "pass",
+ "page": {
+  "municipality": "28079",
+  "stage": "first_grade",
+  "course": "2030/31"
+ },
+ "trace": [
+  {
+   "t": 1797961796974,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797961800701,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 3725,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961800852,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_find_forecast",
+   "args": {
+    "municipality": "Anchuelo"
+   },
+   "ms": 148,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#find_forecast\",\"requestId\":\"35d1793e-7c7f-4664-8223-4e9ea263561a:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was o",
+   "status": "ok"
+  },
+  {
+   "t": 1797961800852,
+   "kind": "agent",
+   "agent": "track_record_auditor",
+   "by": "radar_guide",
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797961807866,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 7013,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961807867,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_track_record",
+   "args": {
+    "municipality": "Anchuelo"
+   },
+   "ms": 1,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#get_track_record\",\"requestId\":\"220af842-4604-4b63-a892-e5fefac4173c:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, fo",
+   "status": "ok"
+  },
+  {
+   "t": 1797961812331,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 4463,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961812332,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "track_record_auditor",
+   "args": {
+    "request": "Anchuelo: how reliable is the forecast for this municipality, and how far off has the method been in past school years?"
+   },
+   "ms": 11481,
+   "result": "{\"cruse\":1,\"text\":\"In school years that have already closed, forecasts made 6 years ahead for small municipalities were off by a median of 22.5%, against 24% when assuming nothing changes. In Anchuelo itself, the 15 past forecasts made two ",
+   "status": "ok"
+  },
+  {
+   "t": 1797961817808,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 5476,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961817813,
+   "kind": "forecast_check",
+   "verdict": "pass",
+   "draft": 1,
+   "figures": {
+    "found": 13,
+    "traced": 13,
+    "untraced": []
+   },
+   "problems": []
+  }
+ ],
+ "results": [
+  {
+   "ok": true,
+   "track_record": "MISSING from this result: how far the method was off in past school years. Call track_record_auditor now for Anchuelo, 2030/31, and answer only after it replies. Do not send the visitor to ask for it.",
+   "municipality": {
+    "code": "28012",
+    "name": "Anchuelo",
+    "area": "East",
+    "inhabitants": 1414,
+    "has_primary_school": true,
+    "size_group": "small (fewer than 50 first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "last_published": {
+    "course": "2024/25",
+    "pupils": 12
+   },
+   "forecast": {
+    "course": "2030/31",
+    "years_ahead": 6,
+    "pupils": 5,
+    "interval_80": [
+     3,
+     9
+    ],
+    "change_percent": -57.2,
+    "change_interval_80": [
+     -75.2,
+     -29
+    ],
+    "these_children_were_born_in": 2024,
+    "births_that_year": 6
+   },
+   "reading": "A clear fall: even the top of the 80% interval is below the 2024/25 figure.",
+   "other_courses": [
+    {
+     "course": "2025/26",
+     "pupils": 11,
+     "interval_80": [
+      8,
+      16
+     ]
+    },
+    {
+     "course": "2026/27",
+     "pupils": 15,
+     "interval_80": [
+      10,
+      21
+     ]
+    },
+    {
+     "course": "2027/28",
+     "pupils": 11,
+     "interval_80": [
+      7,
+      16
+     ]
+    },
+    {
+     "course": "2028/29",
+     "pupils": 6,
+     "interval_80": [
+      4,
+      10
+     ]
+    },
+    {
+     "course": "2029/30",
+     "pupils": 6,
+     "interval_80": [
+      4,
+      10
+     ]
+    }
+   ],
+   "warnings": [
+    {
+     "type": "small_municipality",
+     "text": "Small municipality: with so few pupils, two or three families change the percentage a lot. In this size group the method's median error goes from 14.7% to 22.8%, which is why the interval is wide. Read it together with the municipalities around it."
+    },
+    {
+     "type": "poor_record_here",
+     "text": "The radar has missed by a lot here in the past: a median error of 90.8% in its 15 forecasts made two or more years ahead (on average it was too high, +75.6%). The interval is the one of its size group and does not capture that: treat it with caution."
+    }
+   ],
+   "page": "https://radar-natalidad-agents.vercel.app/#municipio=28012",
+   "how_to_say_it": "A forecast, not a certainty. Give the pupils with both ends of the 80% interval, and say how far the method was off in past school years."
+  },
+  {
+   "ok": true,
+   "in_one_sentence": "In school years that have already closed, forecasts made 6 years ahead for small municipalities were off by a median of 22.5%, against 24% when assuming nothing changes. In Anchuelo itself, the 15 past forecasts made two or more years ahead were off by a median of 90.8%.",
+   "municipality": {
+    "code": "28012",
+    "name": "Anchuelo",
+    "area": "East",
+    "inhabitants": 1414,
+    "size_group": "small (fewer than 50 first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "forecast_for": {
+    "course": "2030/31",
+    "years_ahead": 6
+   },
+   "method_in_municipalities_this_size": {
+    "years_ahead": 6,
+    "median_error_percent": {
+     "radar": 22.5,
+     "assuming_nothing_changes": 24,
+     "counting_births_only": 23
+    },
+    "past_forecasts_compared": 52,
+    "caution": "Only one past year reaches six years ahead, so this is the least tested distance.",
+    "five_years_ahead": {
+     "years_ahead": 5,
+     "median_error_percent": {
+      "radar": 22.8,
+      "assuming_nothing_changes": 25,
+      "counting_births_only": 25
+     },
+     "past_forecasts_compared": 105
+    },
+    "what_it_is": "Median error, in % of the real figure, of forecasts made in past school years (2018/19 to 2023/24) for years that have since closed, using only what was known then.",
+    "bias_percent": 2.3,
+    "bias_reading": "Negative: the forecasts were too low on the whole."
+   },
+   "interval_80_held_the_real_figure": {
+    "target_percent": 80,
+    "measured_percent": 79.1
+   },
+   "in_this_municipality": {
+    "forecasts_made_two_or_more_years_ahead": 15,
+    "median_error_percent": 90.8,
+    "mean_signed_error_percent": 75.6,
+    "examples_at_this_distance": [
+     {
+      "made_in": "2018/19",
+      "for": "2024/25",
+      "forecast": 23,
+      "real": 12,
+      "error_percent": 90.8,
+      "error_percent_assuming_nothing_changes": 191.7
+     }
+    ]
+   },
+   "young_families": {
+    "children_aged_0_4_per_100_births": 126,
+    "census_year": 2025,
+    "reading": "Families with small children are moving in. In municipalities like this the method tends to fall short: the real figure may be near the top of the interval."
+   },
+   "regional_check_on_a_figure_the_model_never_saw": {
+    "course": "2025/26",
+    "forecast_made": 56969,
+    "published": 56482,
+    "error_percent": 0.9,
+    "inside_the_interval": true
+   },
+   "warnings": [
+    {
+     "type": "small_municipality",
+     "text": "Small municipality: with so few pupils, two or three families change the percentage a lot. In this size group the method's median error goes from 14.7% to 22.8%, which is why the interval is wide. Read it together with the municipalities around it."
+    },
+    {
+     "type": "poor_record_here",
+     "text": "The radar has missed by a lot here in the past: a median error of 90.8% in its 15 forecasts made two or more years ahead (on average it was too high, +75.6%). The interval is the one of its size group and does not capture that: treat it with caution."
+    }
+   ],
+   "how_to_say_it": "Give the error with its condition, as in_one_sentence does: which size of municipality and how many years ahead. Do not call the forecast reliable or accurate: give the figure and let the reader judge."
+  }
+ ]
+}

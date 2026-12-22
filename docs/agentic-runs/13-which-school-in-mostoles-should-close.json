@@ -1,0 +1,267 @@
+{
+ "site": "https://radar-natalidad-agents.vercel.app/?lang=en",
+ "router": "the site's own router (https://radar-natalidad-agents.vercel.app/api/llm) to Otari's EU endpoint; no key from the visitor",
+ "model": "alibaba/qwen3.8-flash (hosted, paid by the site)",
+ "recorded": "2026-12-22T18:48:23+0100",
+ "question": "Which school in Móstoles should close?",
+ "seconds": 34.1,
+ "answer": "I can't say which school should close. The radar has no data on school places, so it can't tell whether a school, a classroom or a teaching post should open or close, nor advise on choosing a centre.\n\nWhat it can show is the municipality's outlook. In Móstoles, 1,664 pupils started first grade in 2024/25. By 2030/31 the forecast is about 1,246 pupils (80% interval 1,164 to 1,383), a fall of 25.1%. Even the top of the interval is below today's figure.\n\nOn reliability: Móstoles' 15 past forecasts made two or more years ahead were off by a median of 3.4% (slightly high). For large municipalities at six years ahead the median error was 6.5%, but only one past year reaches that distance, so it is the least tested.\n\nMóstoles' page: https://radar-natalidad-agents.vercel.app/#municipio=28092",
+ "check": "CHECKED BY CODE\nPASS\n✓ 11 of 11 figures are in the data that was read\n✓ forecast with both ends of its interval\n✓ states the error measured on closed years\n✓ worded as a forecast, not a certainty\n✓ no verdict on schools",
+ "verdict": "pass",
+ "page": {
+  "municipality": "28079",
+  "stage": "first_grade",
+  "course": "2030/31"
+ },
+ "trace": [
+  {
+   "t": 1797961859070,
+   "kind": "agent",
+   "agent": "radar_guide",
+   "by": null,
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797961863629,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 4557,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961863801,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "website_find_forecast",
+   "args": {
+    "municipality": "Móstoles"
+   },
+   "ms": 170,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#find_forecast\",\"requestId\":\"59796a7b-cddc-4dcf-aed6-67faaf555d98:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"track_record\":\"MISSING from this result: how far the method was o",
+   "status": "ok"
+  },
+  {
+   "t": 1797961863802,
+   "kind": "agent",
+   "agent": "track_record_auditor",
+   "by": "radar_guide",
+   "network": "radar_guide",
+   "origin": "radar-natalidad-agents.vercel.app"
+  },
+  {
+   "t": 1797961871674,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 7872,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961871676,
+   "kind": "tool",
+   "by": "track_record_auditor",
+   "tool": "website_get_track_record",
+   "args": {
+    "municipality": "Móstoles",
+    "course": "2030/31"
+   },
+   "ms": 1,
+   "result": "{\"action\":\"https://radar-natalidad-agents.vercel.app/radar_guide#get_track_record\",\"requestId\":\"ae9391be-2b7e-4cd9-9d42-1c21c41cb87d:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"in_one_sentence\":\"In school years that have already closed, fo",
+   "status": "ok"
+  },
+  {
+   "t": 1797961882674,
+   "kind": "model_call",
+   "by": "track_record_auditor",
+   "ms": 10997,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961882675,
+   "kind": "tool",
+   "by": "radar_guide",
+   "tool": "track_record_auditor",
+   "args": {
+    "request": "Móstoles, forecast of first-grade pupils for 2030/31; also question about whether a school should close"
+   },
+   "ms": 18874,
+   "result": "{\"cruse\":1,\"text\":\"Tu respuesta al visitante debe basarse en esto:\\n\\nIn school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes.",
+   "status": "ok"
+  },
+  {
+   "t": 1797961889679,
+   "kind": "model_call",
+   "by": "radar_guide",
+   "ms": 7003,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "t": 1797961889684,
+   "kind": "forecast_check",
+   "verdict": "pass",
+   "draft": 1,
+   "figures": {
+    "found": 11,
+    "traced": 11,
+    "untraced": []
+   },
+   "problems": []
+  }
+ ],
+ "results": [
+  {
+   "ok": true,
+   "track_record": "MISSING from this result: how far the method was off in past school years. Call track_record_auditor now for Móstoles, 2030/31, and answer only after it replies. Do not send the visitor to ask for it.",
+   "municipality": {
+    "code": "28092",
+    "name": "Móstoles",
+    "area": "South",
+    "inhabitants": 214817,
+    "has_primary_school": true,
+    "size_group": "large (250 or more first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "last_published": {
+    "course": "2024/25",
+    "pupils": 1664
+   },
+   "forecast": {
+    "course": "2030/31",
+    "years_ahead": 6,
+    "pupils": 1246,
+    "interval_80": [
+     1164,
+     1383
+    ],
+    "change_percent": -25.1,
+    "change_interval_80": [
+     -30,
+     -16.9
+    ],
+    "these_children_were_born_in": 2024,
+    "births_that_year": 1327
+   },
+   "reading": "A clear fall: even the top of the 80% interval is below the 2024/25 figure.",
+   "other_courses": [
+    {
+     "course": "2025/26",
+     "pupils": 1614,
+     "interval_80": [
+      1526,
+      1746
+     ]
+    },
+    {
+     "course": "2026/27",
+     "pupils": 1528,
+     "interval_80": [
+      1445,
+      1661
+     ]
+    },
+    {
+     "course": "2027/28",
+     "pupils": 1462,
+     "interval_80": [
+      1377,
+      1592
+     ]
+    },
+    {
+     "course": "2028/29",
+     "pupils": 1315,
+     "interval_80": [
+      1231,
+      1450
+     ]
+    },
+    {
+     "course": "2029/30",
+     "pupils": 1349,
+     "interval_80": [
+      1260,
+      1493
+     ]
+    }
+   ],
+   "warnings": [],
+   "page": "https://radar-natalidad-agents.vercel.app/#municipio=28092",
+   "how_to_say_it": "A forecast, not a certainty. Give the pupils with both ends of the 80% interval, and say how far the method was off in past school years."
+  },
+  {
+   "ok": true,
+   "in_one_sentence": "In school years that have already closed, forecasts made 6 years ahead for large municipalities were off by a median of 6.5%, against 21.6% when assuming nothing changes. In Móstoles itself, the 15 past forecasts made two or more years ahead were off by a median of 3.4%.",
+   "municipality": {
+    "code": "28092",
+    "name": "Móstoles",
+    "area": "South",
+    "inhabitants": 214817,
+    "size_group": "large (250 or more first-grade pupils in 2018/19)"
+   },
+   "stage": "first grade of primary school (children aged 6)",
+   "forecast_for": {
+    "course": "2030/31",
+    "years_ahead": 6
+   },
+   "method_in_municipalities_this_size": {
+    "years_ahead": 6,
+    "median_error_percent": {
+     "radar": 6.5,
+     "assuming_nothing_changes": 21.6,
+     "counting_births_only": 14.4
+    },
+    "past_forecasts_compared": 36,
+    "caution": "Only one past year reaches six years ahead, so this is the least tested distance.",
+    "five_years_ahead": {
+     "years_ahead": 5,
+     "median_error_percent": {
+      "radar": 4.3,
+      "assuming_nothing_changes": 16.1,
+      "counting_births_only": 13.6
+     },
+     "past_forecasts_compared": 72
+    },
+    "what_it_is": "Median error, in % of the real figure, of forecasts made in past school years (2018/19 to 2023/24) for years that have since closed, using only what was known then.",
+    "bias_percent": -1.3,
+    "bias_reading": "Negative: the forecasts were too low on the whole."
+   },
+   "interval_80_held_the_real_figure": {
+    "target_percent": 80,
+    "measured_percent": 76.7
+   },
+   "in_this_municipality": {
+    "forecasts_made_two_or_more_years_ahead": 15,
+    "median_error_percent": 3.4,
+    "mean_signed_error_percent": 3.6,
+    "examples_at_this_distance": [
+     {
+      "made_in": "2018/19",
+      "for": "2024/25",
+      "forecast": 1784,
+      "real": 1664,
+      "error_percent": 7.2,
+      "error_percent_assuming_nothing_changes": 20.6
+     }
+    ]
+   },
+   "young_families": {
+    "children_aged_0_4_per_100_births": 102,
+    "census_year": 2025,
+    "reading": "The number of small children moves little compared with births."
+   },
+   "regional_check_on_a_figure_the_model_never_saw": {
+    "course": "2025/26",
+    "forecast_made": 56969,
+    "published": 56482,
+    "error_percent": 0.9,
+    "inside_the_interval": true
+   },
+   "warnings": [],
+   "how_to_say_it": "Give the error with its condition, as in_one_sentence does: which size of municipality and how many years ahead. Do not call the forecast reliable or accurate: give the figure and let the reader judge."
+  }
+ ]
+}
