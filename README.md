@@ -97,7 +97,7 @@ On 21 December 2026 the example questions ran live on a hosted model, Otari's de
 20 to 56 seconds an answer and about $0.03 in all. That run showed three false alarms in ForecastCheck (a count
 of the method's past forecasts read as a forecast of pupils, twice, and a track record written in Spanish), two
 answers in Spanish to English questions and one turn past the 90-second limit. All are fixed, the false alarms
-with tests, and on the rerun every question passed.
+with tests, and after the fixes every question passed.
 
 ### What the check does not catch
 
@@ -142,6 +142,9 @@ npm run serve            # the Radar on http://127.0.0.1:8471/ (same paths and h
 npm run serve:companion  # Mi cole en 2030 on http://localhost:8472/
 python -m pytest -q      # the forecast's own 69 tests (pip install -r requirements.txt)
 ```
+
+The challenge's own checker passes on the live site (26 passed, 0 failed, 2 informational, 22 December 2026);
+the full output is in [docs/conformance/](docs/conformance/).
 
 To chat locally, open `http://127.0.0.1:8471/?ask`, and in *AI model settings* paste a key or point it at a local
 OpenAI-compatible server. A public HTTPS page cannot call a model on `127.0.0.1`, so a local model needs the
