@@ -85,7 +85,10 @@ test("the network is valid: two agents, each with its own website actions, the f
   assert.equal(loaded.manifest.peer_policy.mode, "closed");
   assert.deepEqual(loaded.manifest.allowed_peers, []);
   assert.deepEqual(loaded.manifest.networks[0].sample_queries, loaded.config.metadata.sample_queries);
-  assert.equal(loaded.manifest.llm_router.base_url, "https://api.otari.ai/api/v1");
+  // The site pays for a small hosted model through its own narrow router; a visitor's own key goes to Otari.
+  assert.equal(loaded.manifest.llm_router.base_url, "https://radar-natalidad-agents.vercel.app/api/llm");
+  assert.equal(loaded.manifest.llm_router.publisher_funded, true);
+  assert.equal(loaded.manifest.llm_router.byok_router, "https://api.otari.ai/api/v1");
 });
 
 test("the build check passes for both sites, with only the intended warning (no CRUSE)", async () => {

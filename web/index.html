@@ -188,7 +188,7 @@
       <div class="ag-rejilla">
         <figure class="ag-esquema" aria-labelledby="ag-esq-pie">
           <ol class="ag-pasos">
-            <li class="ag-caja ag-visitante"><b data-en="You ask">Tú preguntas</b><span data-en="in this page's chat, in English or Spanish, with your own model key">en el chat de esta página, en español o en inglés, con tu propia clave de modelo</span></li>
+            <li class="ag-caja ag-visitante"><b data-en="You ask">Tú preguntas</b><span data-en="in this page's chat, in English or Spanish, with no key or with your own">en el chat de esta página, en español o en inglés, sin clave o con la tuya</span></li>
             <li class="ag-caja ag-agente"><b><code>radar_guide</code></b><span data-en="reads the forecasts and moves the page">lee las previsiones y mueve la página</span>
               <ul class="ag-tools"><li>find_forecast</li><li>get_region_outlook</li><li>rank_changes</li><li>count_classrooms</li><li class="ag-escribe" data-en="show_on_page · changes the page">show_on_page · cambia la página</li></ul></li>
             <li class="ag-caja ag-agente"><b><code>track_record_auditor</code></b><span data-en="knows how far off the method has been, and nothing else">sabe cuánto se ha equivocado el método, y nada más</span>
@@ -584,7 +584,7 @@
     <button id="assistant-close" type="button" aria-label="Cerrar · Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
   </div>
   <p class="assistant-lead" data-en="One agent reads the forecasts and moves this page; the other tells it how far off the method has been. A program checks every answer against the data before you rely on it.">Un agente lee las previsiones y mueve esta página; el otro le dice cuánto se ha equivocado el método. Un programa comprueba cada respuesta contra los datos antes de que te fíes de ella.</p>
-  <p class="assistant-note" data-en="Your messages and the data the agents read go to the AI provider you choose below, with your own key, which stays in this browser.">Tus mensajes y los datos que leen los agentes van al proveedor de IA que elijas abajo, con tu propia clave, que se queda en este navegador.</p>
+  <p class="assistant-note" data-en="Without a key of your own, your messages and the data the agents read go through this site's server to a hosted model (Otari) that the site pays for, within a daily limit. With your own key, set below, they go straight to the provider you choose, and the key stays in this browser.">Sin clave propia, tus mensajes y los datos que leen los agentes pasan por el servidor de esta web hacia un modelo alojado (Otari) que paga la web, con un límite diario. Con tu propia clave, que se pone abajo, van directos al proveedor que elijas y la clave se queda en este navegador.</p>
   <p id="assistant-status" role="status"></p>
   <div class="assistant-ejemplos" id="assistant-ejemplos"></div>
   <div id="agent-app">
