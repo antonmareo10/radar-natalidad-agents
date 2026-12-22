@@ -153,7 +153,9 @@ It checks figures and wording by rule, not meaning. Known gaps, found by trying 
   a Vercel environment variable, capped at $5 a month by the provider, for that one model only and with no
   provider-side tools. The function serves only this site's own pages (any other origin gets 403), forces the model
   (`alibaba/qwen3.8-flash`, through Otari's EU endpoint) and a 900-token reply, and stops at 1,500 calls a day
-  and 60 per visitor an hour, counted in memory on each instance. Without a key of your own, your messages and
+  and 200 per visitor an hour, counted in memory on each instance. Past a limit, or with the provider out of
+  credit, it still answers with status 200: a chat reply that asks for the visitor's own key, as the challenge's
+  FAQ of 17 December allows (the conformance check counts a 429 or 5xx from the page's router as a site down). Without a key of your own, your messages and
   the data the agents read pass through this function to Otari; with your own key, nothing goes through it.
 - **Trust boundary.** Closed peer policy; the bridge shares the seven reads with every site and never the page
   action; a consent card before another site's network is loaded; `script-src 'self'` on the page.
