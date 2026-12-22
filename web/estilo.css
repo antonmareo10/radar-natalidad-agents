@@ -854,6 +854,7 @@ html:not(.demo) .agentes > .contenedor > h2 { max-width: 26ch; }
 .run { border: 1.5px solid var(--linea); border-radius: var(--radio); background: var(--fondo); }
 .run[open] { border-color: var(--agente); }
 .run > summary { cursor: pointer; padding: 12px 16px; font-weight: 650; }
+.run-modelo { margin-left: 6px; font-weight: 400; font-size: 0.85rem; color: var(--tinta-3); white-space: nowrap; }
 .run > *:not(summary) { margin-left: 16px; margin-right: 16px; }
 .run-pasos { list-style: none; margin: 0 16px 12px; padding: 10px 12px; display: grid; gap: 4px; counter-reset: paso; border-radius: 8px; background: var(--superficie); border: 1px solid var(--linea-suave); font-size: 0.84rem; color: var(--tinta-2); }
 .run-pasos li { counter-increment: paso; overflow-wrap: anywhere; }

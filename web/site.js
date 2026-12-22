@@ -42,6 +42,7 @@ const TEXT = {
     run_meta: (r) => `Grabada el ${r.recorded} con ${r.model}. ${r.seconds} s de espera real, que aquí no ves.`,
     run_steps: "Lo que hicieron los agentes",
     run_none: "Aún no hay ejecuciones grabadas en esta copia.",
+    run_model: r => /hosted/.test(r.model) ? "modelo alojado, sin clave" : "modelo pequeño en un portátil",
     asked: "preguntó a",
     called: "llamó a",
     page: "cambió la página",
@@ -76,6 +77,7 @@ const TEXT = {
     run_meta: (r) => `Recorded on ${r.recorded} with ${r.model}. ${r.seconds} s of real waiting, cut here.`,
     run_steps: "What the agents did",
     run_none: "This copy has no recorded runs yet.",
+    run_model: r => /hosted/.test(r.model) ? "hosted model, no key" : "small model on a laptop",
     asked: "asked",
     called: "called",
     page: "changed the page",
@@ -463,6 +465,11 @@ export class RecordedRuns {
     el.open = open;
     const summary = document.createElement("summary");
     summary.textContent = run.question;
+    // The same question can be recorded with two models: say which one, before it is opened.
+    const model = document.createElement("span");
+    model.className = "run-modelo";
+    model.textContent = t.run_model(run);
+    summary.append(" ", model);
     el.append(summary);
 
     const steps = document.createElement("ol");
