@@ -120,7 +120,7 @@ afterwards, so that run is not kept here.
 What they show, honestly: a small model does not always follow the two-agent protocol on its first try, and
 when it does, it may quote the flattering figure. The check catches both and the second draft is right.
 
-On 21 December 2026 the example questions ran live on a hosted model, Otari's default `alibaba/qwen3.8-flash`, at
+On 21 December 2026 test questions ran live on a hosted model, Otari's default `alibaba/qwen3.8-flash`, at
 20 to 56 seconds an answer and about $0.03 in all. That run showed three false alarms in ForecastCheck (a count
 of the method's past forecasts read as a forecast of pupils, twice, and a track record written in Spanish), two
 answers in Spanish to English questions and one turn past the 90-second limit. All are fixed, the false alarms
@@ -151,7 +151,7 @@ It checks figures and wording by rule, not meaning. Known gaps, found by trying 
   (spec section 4): with a key on the server and `llm_router.publisher_funded` in the manifest, visitors without
   a key can run the agents within a daily limit. It is on in this deployment since 22 December 2026. The key is
   a Vercel environment variable, capped at $5 a month by the provider, for that one model only and with no
-  tools. The function serves only this site's own pages (any other origin gets 403), forces the model
+  provider-side tools. The function serves only this site's own pages (any other origin gets 403), forces the model
   (`alibaba/qwen3.8-flash`, through Otari's EU endpoint) and a 900-token reply, and stops at 1,500 calls a day
   and 60 per visitor an hour, counted in memory on each instance. Without a key of your own, your messages and
   the data the agents read pass through this function to Otari; with your own key, nothing goes through it.
