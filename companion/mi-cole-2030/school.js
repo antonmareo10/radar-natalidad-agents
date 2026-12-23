@@ -61,6 +61,18 @@ export class SchoolPlan {
   }
 
   /**
+   * The radar's measured error for a row, as a sentence an agent quotes word for word.
+   *
+   * :param row: The radar's figures (radarRow).
+   * :return: The sentence, or null when the radar publishes no error for that distance.
+   */
+  static pastErrorSentence(row) {
+    const e = row.past_error;
+    if (!e) return null;
+    return `In school years that have already closed, the radar's forecasts made ${e.years_ahead} ${e.years_ahead === 1 ? "year" : "years"} ahead for municipalities of this size were off by a median of ${e.radar}%, against ${e.assuming_nothing_changes}% when assuming nothing changes.`;
+  }
+
+  /**
    * Compare the figures an agent passed with the radar's open data.
    *
    * :return: The names of the figures that differ; empty when all four match.

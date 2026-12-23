@@ -108,7 +108,7 @@ export class SiteActions {
       ok: true,
       town: { name: row.town, school_year: row.course, last_published: row.last_published, forecast_pupils: row.forecast, interval_80: row.interval_80 },
       checked: `The town's figures match the radar's open data (${source}).`,
-      ...(row.past_error ? { past_error: `In school years that have already closed, the radar's forecasts made ${row.past_error.years_ahead} ${row.past_error.years_ahead === 1 ? "year" : "years"} ahead for municipalities of this size were off by a median of ${row.past_error.radar}%, against ${row.past_error.assuming_nothing_changes}% when assuming nothing changes.` } : {}),
+      ...(row.past_error ? { past_error: SchoolPlan.pastErrorSentence(row) } : {}),
       // The school's own pupils, its share and its expected pupils are on the page and stay there:
       // this result goes to the visitor's model provider, so it carries only the town's open figures.
       sheet: "Written on the page: the school's expected first-grade pupils with their range, and the groups. You do not have those figures and must not state or estimate them: tell the visitor to read them on the sheet.",

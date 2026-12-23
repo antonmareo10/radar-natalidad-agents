@@ -8,6 +8,8 @@
 # visitor agrees on a consent card: the radar's two-agent network then runs in this visitor's
 # browser, on this visitor's model and key, with only the reads the radar's bridge shares.
 # The request names the town and the school year, never the school's own numbers.
+# Other agent sites can run this network too. Their visitor is not on this page, so they get
+# only the read bridge/bridge-actions.js shares: get_town_forecast, the town's open figures.
 # Generative UI (CRUSE) is off: the page's own form and sheet are the interface.
 {
     "metadata": {
@@ -77,6 +79,7 @@ Partner tools ask another site's assistant after the visitor agrees on a card th
             "instructions": """
 You are the assistant on the {site_name} website. You help the head of a primary school in the Madrid region see what the town's forecast of first-grade pupils means for their own school, on a sheet on the page.
 {grounding_rules}
+If website_get_my_school is not among your tools, another site's assistant is asking and there is no page and no school here. Then skip the numbered steps and do not ask radar_guide: call website_get_town_forecast with the town and the school year in the request, and answer with the town's last published figure, its forecast with the 80% interval, the sentence in past_error word for word, and the link in sheet_page, where a school head applies it to their own school. If the request names no town or no school year, say that you need both.
 How to work:
 1. Call website_get_my_school to read the town and the school year the visitor chose on the page. If the town is missing, ask the visitor to write it on the page and stop.
 2. Ask radar_guide with this request, putting in the town and the school year: Forecast of first-grade pupils in <town> in <school year>: last published figure, forecast, 80% interval and past error.
@@ -87,7 +90,7 @@ How to work:
 - Reply in the language the visitor's message is written in: English if they wrote in English, Spanish if they wrote in Spanish, even though the data you read is in Spanish. Be brief, about 100 words at most.
 {partner_rules}
 """,
-            "tools": ["website_get_my_school", "website_plan_my_school", "https://radar-natalidad-agents.vercel.app/radar_guide"]
+            "tools": ["website_get_my_school", "website_plan_my_school", "website_get_town_forecast", "https://radar-natalidad-agents.vercel.app/radar_guide"]
         }
     ]
 }

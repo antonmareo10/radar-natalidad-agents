@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { installFakeBrowser } from "./support/fake_browser.mjs";
+import { diskFetch, installFakeBrowser } from "./support/fake_browser.mjs";
 
 installFakeBrowser();
 const { Engine } = await import("../../web/runtime/engine.js");
@@ -241,4 +241,49 @@ test("§6.7: a composition cycle and an over-budget request are stopped with vis
   assert.ok(partner.length >= 1);
   assert.ok(!partner[0].tools.includes("school_planner"), "the call back is not offered");
   assert.ok(events(out2.trace, "composition_skip", "note").some(e => e.target === `${COLE}/school_planner`));
+});
+
+test("any other agent site can run Mi cole en 2030's network and gets its one shared read, the town's open figures", async () => {
+  const OTHER = "https://another-agent-site.example";
+  const ASK = "Forecast of first-grade pupils in Fuenlabrada in 2030/31.";
+  const router = new MockRouter(KEY, ASK, 1, 0);
+  router.read("website_get_town_forecast", { town: "Fuenlabrada", school_year: "2030/31" });
+  const web = new ExampleWeb(router, new URL(ROUTER).origin, KEY);
+  web.serve(COLE, COMPANION);
+  // A caller the companion has never heard of: one agent whose only tool is the companion's network.
+  const manifest = await json(`${COMPANION}agent-manifest.json`);
+  delete manifest.actions;
+  web.replace(`${OTHER}/agent-manifest.json`, { ...manifest, allowed_peers: [COLE] });
+  const network = await json(`${COMPANION}school_planner.network.json`);
+  const front = { ...network.tools.find(t => t.name === "school_planner"), tools: [`${COLE}/school_planner`] };
+  web.replace(`${OTHER}/school_planner.network.json`, { ...network, link_labels: { [`${COLE}/school_planner`]: "Mi cole en 2030" }, tools: [front] });
+  web.replace(`${OTHER}/links.json`, { version: 1, networks: { school_planner: {} } });
+  // The bridge's read asks the radar's open API; here it is read from this repository.
+  const { BridgeActions } = await import("../../companion/mi-cole-2030/bridge/bridge-actions.js");
+  const real = BridgeActions.fetchImpl;
+  const asked = [];
+  BridgeActions.fetchImpl = input => {
+    asked.push(String(input));
+    return diskFetch()(String(input).replace(`${RADAR}/`, new URL("../../web/", import.meta.url).href));
+  };
+  let out;
+  try {
+    out = await run({ router, web }, { origin: OTHER, message: "What will first grade look like in Fuenlabrada?" });
+  } finally {
+    BridgeActions.fetchImpl = real;
+  }
+  assert.equal(out.cards.length, 1);
+  assert.equal(out.cards[0].peerLabel, "Mi cole en 2030");
+  assert.equal(web.frames[0].src, `${COLE}/bridge/action-bridge.html`);
+  assert.deepEqual(web.frames[0].shared, ["get_town_forecast"]);
+  assert.deepEqual(web.frames.flatMap(f => f.executed || []), ["get_town_forecast"]);
+  // The companion's agent ran in the other site's page with the shared read and neither page action.
+  const partner = router.partnerChats();
+  assert.deepEqual(partner[0].websiteTools, ["website_get_town_forecast"]);
+  assert.match(partner.at(-1).lastToolResult, /"forecast_pupils":1150/);
+  assert.match(partner.at(-1).lastToolResult, /"interval_80":\[1075,1277\]/);
+  assert.match(out.result.text, /^CALLER_FINAL: PARTNER_ANSWER: website_get_town_forecast said status succeeded; result keys ok,town,/);
+  assert.deepEqual(asked, [`${RADAR}/api/v1/index.json`, `${RADAR}/api/v1/municipios/28058.json`]);
+  assert.deepEqual(web.dialogs, []);
+  assert.deepEqual(web.unexpected, []);
 });

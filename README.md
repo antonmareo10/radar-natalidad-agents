@@ -67,6 +67,8 @@ differ it refuses and returns the right ones. The school's own pupils, its share
 written on the sheet and stay on the page: the request to the Radar names only the town and the school year, and
 the action's result, which goes to the model, carries only the town's open figures (a test
 checks it). Only what the visitor types in the chat leaves the page.
+It also shares one public read with every agent site through its own bridge: `get_town_forecast` gives the Radar's
+published first-grade forecast for a town and school year, with its 80% interval and past error.
 
 ## Real runs
 

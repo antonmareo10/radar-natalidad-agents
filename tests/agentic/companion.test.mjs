@@ -1,6 +1,7 @@
 // The second site (companion/mi-cole-2030): its sheet's arithmetic, its plan action, which
 // checks the figures an agent passes against the radar's open data before writing anything,
-// and its network. Run: node --test "tests/agentic/*.test.mjs"
+// its network, and the one read its bridge shares with other agent sites.
+// Run: node --test "tests/agentic/*.test.mjs"
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -9,8 +10,10 @@ import { diskFetch, installFakeBrowser } from "./support/fake_browser.mjs";
 installFakeBrowser();
 const { ActionRegistry } = await import("../../web/runtime/actions.js");
 const { AgentNetwork, validateNetwork } = await import("../../web/runtime/kernel.js");
+const { websiteToolRefusal } = await import("../../web/runtime/runner.js");
 const { SchoolPlan } = await import("../../companion/mi-cole-2030/school.js");
 const { SiteActions, registerActions } = await import("../../companion/mi-cole-2030/site-actions.js");
+const { BridgeActions, registerActions: registerBridge } = await import("../../companion/mi-cole-2030/bridge/bridge-actions.js");
 const { RADAR } = await import("../../companion/mi-cole-2030/config.js");
 
 const COMPANION = new URL("../../companion/mi-cole-2030/", import.meta.url);
@@ -24,6 +27,7 @@ SiteActions.fetchImpl = input => {
   asked.push(String(input));
   return diskFetch()(String(input).replace(`${RADAR}/`, WEB.href));
 };
+BridgeActions.fetchImpl = SiteActions.fetchImpl;
 
 /** A page with a form and a sheet that records what was drawn. */
 function fakePage(form) {
@@ -152,17 +156,70 @@ test("the network is valid, calls only the radar, and tells the agent to keep th
   const network = new AgentNetwork(config, "school_planner");
   assert.deepEqual(validateNetwork(network).errors, []);
   const planner = network.getAgentSpec("school_planner");
-  assert.deepEqual(planner.tools, ["website_get_my_school", "website_plan_my_school", `${RADAR}/radar_guide`]);
+  assert.deepEqual(planner.tools, ["website_get_my_school", "website_plan_my_school", "website_get_town_forecast", `${RADAR}/radar_guide`]);
   assert.deepEqual(manifest.allowed_peers, [RADAR]);
   assert.equal(manifest.peer_policy.mode, "closed");
   assert.deepEqual(config.link_labels, { [`${RADAR}/radar_guide`]: "Radar de natalidad" });
   assert.ok(planner.instructions.includes("Never put the school's name or the school's own pupils in a request to a partner"));
   assert.ok(planner.instructions.includes("Never work the school's figures out yourself"));
-  assert.deepEqual(manifest.actions.agentTools, ["get_my_school", "plan_my_school"]);
+  assert.deepEqual(manifest.actions.agentTools, ["get_my_school", "plan_my_school", "get_town_forecast"]);
+  assert.ok(planner.instructions.includes("If website_get_my_school is not among your tools, another site's assistant is asking"));
   const vercel = await json("vercel.json");
   const csp = vercel.headers.find(h => h.source.startsWith("/((?!")).headers.find(h => h.key === "Content-Security-Policy").value;
   assert.match(csp, /frame-src 'self' https:\/\/radar-natalidad-agents\.vercel\.app;/, "only the radar's bridge may be framed");
   assert.match(csp, /script-src 'self';/);
   const html = await readFile(new URL("index.html", COMPANION), "utf8");
   assert.deepEqual([...html.matchAll(/<script(?![^>]*\bsrc=)/g)], []);
+});
+
+test("the bridge shares one read with every site, the town's open figures, and never the page's actions", async () => {
+  const bridge = await json("bridge/agent-manifest.json");
+  assert.equal(bridge.actions.module, "./bridge-actions.js");
+  const manifest = await json("agent-manifest.json");
+  const shared = [];
+  await registerBridge({ register: d => shared.push(d) });
+  assert.deepEqual(shared.map(d => [d.name, d.effect, d.availability, d.callerOrigins]), [["get_town_forecast", "read", "bridge", ["*"]]]);
+  assert.ok(manifest.actions.agentTools.includes("get_town_forecast"));
+  // Another site's page gets the shared read and neither page action; this site's page gets the two page actions only.
+  const page = (await registry()).catalog({ base: BASE, network: "school_planner" });
+  assert.deepEqual(page.map(a => a.name), ["get_my_school", "plan_my_school"]);
+  const partner = { manifest, isTop: false };
+  assert.equal(websiteToolRefusal(partner, shared[0]), "");
+  for (const action of page) assert.match(websiteToolRefusal(partner, action), /only actions its bridge shares/);
+  assert.match(websiteToolRefusal({ manifest, isTop: true }, shared[0]), /not a local-only action/);
+
+  // It runs with no page: the form is not read and nothing is drawn.
+  delete globalThis.SchoolPage;
+  asked.length = 0;
+  const r = await shared[0].execute({ town: "fuenlabrada", school_year: "2030" });
+  assert.equal(r.ok, true, r.reason);
+  // The same figures plan_my_school checks against, from the radar's open file.
+  assert.deepEqual(r.town, { name: "Fuenlabrada", school_year: "2030/31", last_published: { course: r.town.last_published.course, pupils: 1560 }, forecast_pupils: 1150, interval_80: [1075, 1277] });
+  assert.match(r.past_error, /6 years ahead for municipalities of this size were off by a median of 6\.5%, against 21\.6%/);
+  assert.ok(r.forecast_school_years.includes("2030/31"));
+  assert.equal(r.source, `${RADAR}/api/v1/municipios/28058.json`);
+  assert.equal(r.radar_page, `${RADAR}/#municipio=28058`);
+  assert.match(r.sheet_page, /\/companion\/mi-cole-2030\/$/);
+  assert.deepEqual(asked, [`${RADAR}/api/v1/index.json`, `${RADAR}/api/v1/municipios/28058.json`]);
+  fakePage();
+  const planned = (await run(await registry(), "plan_my_school", FUENLABRADA)).result;
+  assert.deepEqual(r.town, planned.town);
+  assert.equal(r.past_error, planned.past_error);
+});
+
+test("the shared read refuses what the radar's open data cannot answer, and says why", async () => {
+  const read = args => BridgeActions.townForecast(args);
+  assert.match((await read({ town: "Fuenlabrada", school_year: "next year" })).reason, /is not a school year/);
+  assert.match((await read({ town: "Barcelona", school_year: "2030/31" })).reason, /no single town called "Barcelona"/);
+  assert.match((await read({ town: "La Acebeda", school_year: "2030/31" })).reason, /no primary school/);
+  const late = await read({ town: "Fuenlabrada", school_year: "2035/36" });
+  assert.equal(late.ok, false);
+  assert.match(late.reason, /no first-grade forecast for Fuenlabrada in 2035\/36\. It has one for .*2030\/31/);
+  const real = BridgeActions.fetchImpl;
+  BridgeActions.fetchImpl = async () => { throw new Error("offline"); };
+  try {
+    assert.deepEqual(await read({ town: "Fuenlabrada", school_year: "2030/31" }), { ok: false, reason: "The radar's open data could not be read, so there are no figures to give." });
+  } finally {
+    BridgeActions.fetchImpl = real;
+  }
 });

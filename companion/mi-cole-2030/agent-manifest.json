@@ -75,7 +75,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_my_school",
-      "plan_my_school"
+      "plan_my_school",
+      "get_town_forecast"
     ]
   }
 }
